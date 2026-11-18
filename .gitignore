@@ -221,3 +221,6 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# GitHub API response cache written by notebooks/
+data/cache/
