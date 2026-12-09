@@ -36,9 +36,10 @@ PER_PAGE = 100                      # largest page size the search endpoints all
 MAX_INDEXED_FILE_SIZE = 384 * 1024  # code search only indexes files smaller than 384 KB
 
 # Authenticated limits are 10 req/min for /search/code and 30 req/min for the other
-# search endpoints, and 5,000 req/hour for the rest of the REST API ("core").
+# search endpoints, 5,000 req/hour for the rest of the REST API ("core") and 5,000
+# points/hour for GraphQL (the queries used here cost 1 point each).
 # A little slack keeps us under the limit despite clock skew.
-MIN_SECONDS_BETWEEN_CALLS = {"code": 6.5, "issues": 2.2, "graphql": 1.0, "core": 0.75}
+MIN_SECONDS_BETWEEN_CALLS = {"code": 6.5, "issues": 2.2, "graphql": 0.75, "core": 0.75}
 
 
 class GitHubSearchError(RuntimeError):
