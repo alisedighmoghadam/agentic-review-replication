@@ -25,6 +25,8 @@ file are the most direct record of the Action touching a pull request:
 """
 from __future__ import annotations
 
+import csv
+import gzip
 import json
 import math
 import time
@@ -102,7 +104,10 @@ def run_tasks(items: List[Hashable], fn: Callable, describe: Callable = str, cli
             log(f"    ! {describe(item)}: {exc}; skipped (retried on the next run)")
         if i % progress_every == 0 or i == len(items):
             calls = f", API calls so far: {client.api_calls:,}" if client is not None else ""
-            log(f"    {i:,}/{len(items):,} done{calls}, {(time.monotonic() - start) / 60:.0f} min")
+            elapsed = time.monotonic() - start
+            left = elapsed / i * (len(items) - i)
+            log(f"    {i:,}/{len(items):,} done{calls}, {elapsed / 60:.0f} min"
+                + (f", ~{left / 3600:.1f} h left" if i < len(items) else ""))
     return results, failed
 
 
@@ -205,7 +210,8 @@ def plan_completion(rec: dict, keep=KEEP_CONCLUSIONS) -> Tuple[str, int]:
     if rec["complete"]:
         return rec["mode"], 0
     total = rec["total_count"]
-    kept_share = len(rec["runs"]) / max(rec["probe_n"], 1)
+    n_kept = rec["n_runs"] if "n_runs" in rec else len(rec["runs"])  # summary or full record
+    kept_share = n_kept / max(rec["probe_n"], 1)
     calls_all = math.ceil(total / RUNS_PER_PAGE)
     est_kept = total * kept_share
     calls_filtered = (len(keep) + math.ceil(est_kept / RUNS_PER_PAGE)
@@ -290,24 +296,26 @@ def _collect_windows(client: GitHubSearch, url: str, params: dict, start: dateti
     return out, capped
 
 
-def runs_frame_rows(records: Dict[Tuple[str, str], dict]) -> List[dict]:
-    """Flatten cached workflow records into one row per kept run."""
-    rows = []
-    for (repo, workflow_file), rec in records.items():
-        for run in rec.get("runs") or []:
-            rows.append(dict(run, repo=repo, workflow_file=workflow_file))
-    return rows
-
-
-# columns of the rows returned by ``resolve_runs`` (fixed, so an empty result still has them)
-RUN_COLUMNS = ["repo", "workflow_file", "run_id", "run_number", "run_attempt", "event",
-               "conclusion", "created_at", "actor", "head_repo", "head_branch", "head_sha",
-               "display_title", "run_prs", "pr_number", "match_method"]
+def load_record(cache_dir, repo: str, workflow_file: str) -> Optional[dict]:
+    """The cached record of one workflow file (with its runs), or None if not fetched yet."""
+    path = runs_cache_path(cache_dir, repo, workflow_file)
+    return json.loads(path.read_text(encoding="utf-8")) if path.exists() else None
 
 
 def needs_pr_index(run: dict) -> bool:
     """A PR-related run that the API did not link to a PR number."""
     return not run["run_prs"] and (run["event"] in PR_EVENTS or run["event"] in COMMENT_EVENTS)
+
+
+def summarize(rec: dict) -> dict:
+    """The record without its runs (only their counts), so millions of runs are not all held
+    in memory at once. The runs stay on disk; ``load_record`` reads them back."""
+    runs = rec.get("runs") or []
+    unlinked = [r["created_at"] for r in runs if needs_pr_index(r)]
+    out = {k: v for k, v in rec.items() if k != "runs"}
+    out.update(n_runs=len(runs), n_unlinked=len(unlinked),
+               oldest_unlinked=min(unlinked) if unlinked else None)
+    return out
 
 
 # --------------------------------------------------------------------------------------
@@ -457,18 +465,115 @@ def resolve_run(run: dict, matcher: Optional[PrMatcher]) -> Tuple[List[int], str
     return matcher.match(run)
 
 
-def resolve_runs(rows: List[dict], indexes: Dict[str, dict]) -> List[dict]:
-    """Add ``pr_number`` and ``match_method`` to every run row (one output row per PR;
-    ``pr_number`` is None for runs that could not be linked)."""
-    by_repo: Dict[str, List[dict]] = defaultdict(list)
-    for row in rows:
-        by_repo[row["repo"]].append(row)
-    out = []
-    for repo, repo_rows in by_repo.items():
-        index = indexes.get(repo)
-        matcher = PrMatcher(repo, index) if index and index.get("status") == "ok" else None
-        for row in repo_rows:
-            numbers, method = resolve_run(row, matcher)
-            for number in numbers or [None]:
-                out.append(dict(row, pr_number=number, match_method=method))
-    return out
+RUN_OUTPUT_COLUMNS = ["action_rank", "tool_id", "tool_name", "action", "repo", "workflow_path",
+                      "run_id", "run_number", "run_attempt", "event", "conclusion", "created_at",
+                      "actor", "head_repo", "head_branch", "head_sha", "display_title",
+                      "pr_number", "match_method", "run_url"]
+PR_OUTPUT_COLUMNS = ["action_rank", "tool_id", "tool_name", "action", "repo", "pr_number", "pr_url",
+                     "n_runs", "n_success", "n_failure", "n_cancelled", "n_other", "first_run_at",
+                     "last_run_at", "events", "workflow_paths", "match_methods"]
+_TOOL_FIELDS = ["action_rank", "tool_id", "tool_name", "action"]
+
+
+def link_and_save(workflows, records: Dict[Tuple[str, str], dict], runs_cache, index_cache,
+                  runs_csv, prs_csv, progress_every: int = 500,
+                  log: Callable[[str], None] = print) -> dict:
+    """Link every cached run to its PR and write both output files, one repository at a time
+    (memory stays small however many runs there are).
+
+    ``workflows`` has one row per (Action, repo, workflow file) with the columns
+    ``action_rank, tool_id, tool_name, action, repo, workflow_path, workflow_file``; a run is
+    written once for every Action whose workflow file it belongs to.
+
+    * ``runs_csv`` (gzip): one row per (Action, run, PR); ``pr_number`` empty if unlinked.
+    * ``prs_csv``: one row per (Action, repo, PR).
+
+    Returns counters for the summary tables: ``run_rows, pr_rows, unique_prs``,
+    ``methods[(event, match_method)]`` (runs), ``monthly[(month, action)]`` (runs) and
+    ``per_action[(action_rank, action)]`` (repos_with_runs, kept_runs, repos_with_prs, prs).
+    """
+    runs_csv, prs_csv = Path(runs_csv), Path(prs_csv)
+    users: Dict[Tuple[str, str], list] = defaultdict(list)  # workflow file -> Actions using it
+    for row in workflows[_TOOL_FIELDS + ["repo", "workflow_path", "workflow_file"]].itertuples(index=False):
+        if (row.repo, row.workflow_file) in records:
+            users[(row.repo, row.workflow_file)].append(row)
+    by_repo: Dict[str, List[str]] = defaultdict(list)
+    for repo, workflow_file in users:
+        by_repo[repo].append(workflow_file)
+
+    methods, monthly = Counter(), Counter()
+    per_action: Dict[tuple, dict] = defaultdict(lambda: {"repos_with_runs": set(), "kept_runs": 0,
+                                                          "repos_with_prs": set(), "prs": 0})
+    totals = Counter()
+    tmp_runs = runs_csv.with_name(runs_csv.name + ".tmp")
+    tmp_prs = prs_csv.with_name(prs_csv.name + ".tmp")
+    start = time.monotonic()
+    with gzip.open(tmp_runs, "wt", newline="", encoding="utf-8", compresslevel=6) as f_runs, \
+            open(tmp_prs, "w", newline="", encoding="utf-8") as f_prs:
+        w_runs, w_prs = csv.writer(f_runs), csv.writer(f_prs)
+        w_runs.writerow(RUN_OUTPUT_COLUMNS)
+        w_prs.writerow(PR_OUTPUT_COLUMNS)
+        for i, repo in enumerate(sorted(by_repo), 1):
+            index_file = pr_index_path(index_cache, repo)
+            index = json.loads(index_file.read_text(encoding="utf-8")) if index_file.exists() else None
+            matcher = PrMatcher(repo, index) if index and index.get("status") == "ok" else None
+            prs: Dict[tuple, dict] = {}
+            for workflow_file in sorted(by_repo[repo]):
+                rec = load_record(runs_cache, repo, workflow_file) or {}
+                for run in rec.get("runs") or []:
+                    numbers, method = resolve_run(run, matcher)
+                    methods[(run["event"], method)] += 1
+                    url = f"https://github.com/{repo}/actions/runs/{run['run_id']}"
+                    for u in users[(repo, workflow_file)]:
+                        tool = (u.action_rank, u.tool_id, u.tool_name, u.action)
+                        monthly[((run["created_at"] or "")[:7], u.action)] += 1
+                        stats = per_action[(u.action_rank, u.action)]
+                        stats["kept_runs"] += 1
+                        stats["repos_with_runs"].add(repo)
+                        for number in numbers or [None]:
+                            w_runs.writerow(list(tool) + [
+                                repo, u.workflow_path, run["run_id"], run["run_number"],
+                                run["run_attempt"], run["event"], run["conclusion"], run["created_at"],
+                                run["actor"], run["head_repo"], run["head_branch"], run["head_sha"],
+                                run["display_title"], number, method, url])
+                            totals["run_rows"] += 1
+                            if number is None:
+                                continue
+                            agg = prs.setdefault((tool, number), {
+                                "runs": set(), "success": 0, "failure": 0, "cancelled": 0, "other": 0,
+                                "first": run["created_at"], "last": run["created_at"],
+                                "events": set(), "paths": set(), "methods": set()})
+                            agg["runs"].add(run["run_id"])
+                            c = run["conclusion"]
+                            agg[c if c in ("success", "failure", "cancelled") else "other"] += 1
+                            agg["first"] = min(agg["first"], run["created_at"])
+                            agg["last"] = max(agg["last"], run["created_at"])
+                            agg["events"].add(run["event"])
+                            agg["paths"].add(u.workflow_path)
+                            agg["methods"].add(method)
+
+            for (tool, number), a in sorted(prs.items(), key=lambda kv: (kv[0][0][0], kv[0][1])):
+                w_prs.writerow(list(tool) + [
+                    repo, number, f"https://github.com/{repo}/pull/{number}", len(a["runs"]),
+                    a["success"], a["failure"], a["cancelled"], a["other"], a["first"], a["last"],
+                    ";".join(sorted(a["events"])), ";".join(sorted(a["paths"])),
+                    ";".join(sorted(a["methods"]))])
+                stats = per_action[(tool[0], tool[3])]
+                stats["prs"] += 1
+                stats["repos_with_prs"].add(repo)
+            totals["pr_rows"] += len(prs)
+            totals["unique_prs"] += len({number for _, number in prs})
+
+            if i % progress_every == 0 or i == len(by_repo):
+                elapsed = time.monotonic() - start
+                log(f"    {i:,}/{len(by_repo):,} repositories, {totals['run_rows']:,} run rows, "
+                    f"{totals['pr_rows']:,} PR rows, {elapsed / 60:.0f} min")
+    tmp_runs.replace(runs_csv)  # only complete files get the real names
+    tmp_prs.replace(prs_csv)
+    return {
+        "run_rows": totals["run_rows"], "pr_rows": totals["pr_rows"], "unique_prs": totals["unique_prs"],
+        "methods": methods, "monthly": monthly,
+        "per_action": {k: {"repos_with_runs": len(v["repos_with_runs"]), "kept_runs": v["kept_runs"],
+                           "repos_with_prs": len(v["repos_with_prs"]), "prs": v["prs"]}
+                       for k, v in per_action.items()},
+    }
