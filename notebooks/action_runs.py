@@ -39,6 +39,7 @@ from github_search import (_PERMANENT_GRAPHQL_ERRORS, MIN_SECONDS_BETWEEN_CALLS,
 
 RUNS_PER_PAGE = 100          # largest page size of the workflow-runs endpoint
 FILTERED_RESULTS_CAP = 1000  # with a status/created/... filter the endpoint returns <= 1,000 runs
+RUN_COUNT_CAP = 40000        # total_count never exceeds 40,000, however many runs there are
 ACTIONS_EPOCH = datetime(2019, 1, 1, tzinfo=timezone.utc)  # before GitHub Actions existed publicly
 
 # Conclusions of runs whose jobs were started. Not kept: "skipped" (every job's `if:` was
@@ -209,6 +210,8 @@ def plan_completion(rec: dict, keep=KEEP_CONCLUSIONS) -> Tuple[str, int]:
     est_kept = total * kept_share
     calls_filtered = (len(keep) + math.ceil(est_kept / RUNS_PER_PAGE)
                       + 6 * int(est_kept // FILTERED_RESULTS_CAP))  # date-window probes
+    if total >= RUN_COUNT_CAP:  # the real number of runs is unknown: only date windows are safe
+        return "filtered", calls_filtered
     return ("filtered", calls_filtered) if calls_filtered < calls_all else ("all", calls_all)
 
 
