@@ -224,3 +224,6 @@ __marimo__/
 
 # GitHub API response cache written by notebooks/
 data/cache/
+
+# macOS Finder metadata
+.DS_Store
