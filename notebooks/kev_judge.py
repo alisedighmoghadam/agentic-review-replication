@@ -414,23 +414,35 @@ def score_by_source(pred: pd.DataFrame, gold: pd.DataFrame) -> Tuple[pd.DataFram
     return table, info
 
 
+def package_output_file(out_dir, stem: str, stage1_model: str, stage2_model: str, run: int) -> Path:
+    """Where the package's pipeline_for_sample.py writes one run's final labels for one comment set."""
+    return (Path(out_dir) / stem /
+            f"Addressed_{stage2_model}_p=4.7({run})_based_Suggestion_{stage1_model}_p=3.12({run})(f).csv")
+
+
+def read_package_run(out_dir, stage1_model: str, stage2_model: str, run: int) -> Optional[pd.DataFrame]:
+    """One run's final labels for all 150 comments (comment_id, final_label), or None if a comment set is missing."""
+    parts = []
+    for stem in GOLD_SETS.values():
+        f = package_output_file(out_dir, stem, stage1_model, stage2_model, run)
+        if not f.exists():
+            return None
+        d = pd.read_csv(f, dtype=str)
+        parts.append(pd.DataFrame({"comment_id": d["Comment_URL"],
+                                   "final_label": d["Resolution_Formated"].str.strip()}))
+    return pd.concat(parts, ignore_index=True)
+
+
 def paper_judge_scores(package_root, gold: pd.DataFrame, stage1_model: str, stage2_model: str,
-                       runs: Sequence[int] = (1, 2, 3, 4, 5)) -> Tuple[pd.DataFrame, int]:
-    """The same scores for one of the paper's LLM pairs, from the package's own outputs, averaged over its runs."""
-    out_dir = Path(package_root) / "llm_analysis" / "output"
+                       runs: Sequence[int] = (1, 2, 3, 4, 5), out_dir=None) -> Tuple[pd.DataFrame, int]:
+    """The same scores for one LLM pair, from outputs in the package's format, averaged over its runs. `out_dir`
+    defaults to the package's own llm_analysis/output (the paper's runs)."""
+    out_dir = Path(out_dir) if out_dir is not None else Path(package_root) / "llm_analysis" / "output"
     tables = []
     for run in runs:
-        parts = []
-        for stem in GOLD_SETS.values():
-            f = (out_dir / stem /
-                 f"Addressed_{stage2_model}_p=4.7({run})_based_Suggestion_{stage1_model}_p=3.12({run})(f).csv")
-            if not f.exists():
-                break
-            d = pd.read_csv(f, dtype=str)
-            parts.append(pd.DataFrame({"comment_id": d["Comment_URL"],
-                                       "final_label": d["Resolution_Formated"].str.strip()}))
-        else:
-            tables.append(score_by_source(pd.concat(parts, ignore_index=True), gold)[0])
+        pred = read_package_run(out_dir, stage1_model, stage2_model, run)
+        if pred is not None:
+            tables.append(score_by_source(pred, gold)[0])
     if not tables:
         raise FileNotFoundError(f"no outputs for {stage1_model} -> {stage2_model} in {out_dir}")
     return sum(tables) / len(tables), len(tables)
