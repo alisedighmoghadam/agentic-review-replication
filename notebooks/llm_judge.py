@@ -16,8 +16,10 @@ Around the package, this module:
   * runs the five runs x three comment sets in parallel threads, one pipeline_for_review_file call each (the package
     runs them one after another), so vLLM can batch the requests;
   * scores the outputs with kev_judge's Table VII code.
+Notebook 07b reuses the same parts (served_model, run_files) to label the RQ2 sample.
 """
 import collections
+import contextlib
 import hashlib
 import importlib
 import json
@@ -369,7 +371,10 @@ class CallRecorder:
                 f.write(line + "\n")
             self.counts[f"calls_stage{record.get('stage')}"] += 1
             self.counts["completion_tokens"] += record.get("completion_tokens") or 0
-            self.counts["no_answer"] += 0 if record.get("content_chars") else 1
+            if record.get("error"):
+                self.counts["rejected"] += 1
+            else:
+                self.counts["no_answer"] += 0 if record.get("content_chars") else 1
             self.counts["cut_at_max_tokens"] += record.get("finish_reason") == "length"
 
 
@@ -399,24 +404,55 @@ def _record_call(model, prompt, seed, attempt, response, content, seconds) -> No
     })
 
 
+def _record_rejection(model, prompt, seed, attempt, error, seconds) -> None:
+    recorder = _ACTIVE["recorder"]
+    if recorder is None:
+        return
+    text = prompt if isinstance(prompt, str) else json.dumps(prompt, ensure_ascii=False)
+    recorder.add({
+        "time": _now(), "model": model, "stage": getattr(_ctx, "stage", None), "run": getattr(_ctx, "run", None),
+        "seed": seed, "attempt": attempt, "prompt_sha1": hashlib.sha1(text.encode("utf-8")).hexdigest(),
+        "prompt_chars": len(text), "finish_reason": "rejected", "error": str(error)[:500],
+        "latency_s": round(seconds, 2), "content_chars": 0, "reasoning_chars": 0, "reasoning": "",
+    })
+
+
 def _local_client_class(OpenAIClient):
+    import openai
+
     class LocalVLLMClient(OpenAIClient):
         """The package's OpenAIClient.call (the prompt as one user message, the registry's parameters), plus a
-        record of every call. When the model ends without a final answer it is asked again with another seed."""
+        record of every call. When the model ends without a final answer it is asked again with another seed.
+
+        vLLM refuses a request (HTTP 400) when the prompt plus max_tokens is longer than the context window. Such a
+        request is sent once more without max_tokens, so the answer can use whatever room the prompt leaves; if it
+        is refused again (the prompt alone is too long), the comment gets NO_ANSWER instead of stopping the run."""
 
         def call(self, model_name, input_data, is_messages=False, **kwargs):
             messages = input_data if is_messages else [{"role": "user", "content": input_data}]
             seed = kwargs.get("seed")
-            for attempt in range(EMPTY_RETRIES + 1):
+            without_max_tokens = False
+            attempt = 0
+            while attempt <= EMPTY_RETRIES:
                 args = dict(kwargs)
+                if without_max_tokens:
+                    args.pop("max_tokens", None)
                 if attempt and seed is not None:
                     args["seed"] = seed + 1000 * attempt
                 start = time.time()
-                response = self.client.chat.completions.create(model=model_name, messages=messages, **args)
+                try:
+                    response = self.client.chat.completions.create(model=model_name, messages=messages, **args)
+                except openai.BadRequestError as e:
+                    _record_rejection(model_name, input_data, args.get("seed"), attempt, e, time.time() - start)
+                    if not without_max_tokens and "max_tokens" in args:
+                        without_max_tokens = True
+                        continue
+                    return NO_ANSWER
                 content = dict(response.choices[0].message)["content"]   # exactly what the package reads
                 _record_call(model_name, input_data, args.get("seed"), attempt, response, content, time.time() - start)
                 if content and content.strip():
                     return content
+                attempt += 1
             return NO_ANSWER
 
     return LocalVLLMClient
@@ -533,13 +569,18 @@ def is_complete(status: pd.DataFrame, per_set: int = 50) -> bool:
     return bool((status["labelled"] >= per_set).all())
 
 
-def run_pipeline(pipeline, local_client, spec: ModelSpec, ws: Workspace, package_root, runs: Sequence[int] = RUNS,
-                 log=print, progress_every: float = 60) -> pd.DataFrame:
-    """The package's pipeline_for_review_file for every run x comment set, in parallel threads. Outputs go to
-    ws.output in the package's own layout; finished comments are skipped, so rerunning resumes."""
+def gold_files(package_root) -> Dict[str, Path]:
+    """Sun et al.'s three hand-labelled comment sets in the package: file stem -> input file."""
     inputs = Path(package_root).resolve() / "llm_analysis" / "input"
-    stems = list(kj.GOLD_SETS.values())
-    for stem in stems:   # made here: the package's own makedirs would race between threads
+    return {stem: inputs / f"{stem}.csv" for stem in kj.GOLD_SETS.values()}
+
+
+def run_files(pipeline, local_client, spec: ModelSpec, ws: Workspace, review_files: Dict[str, Path],
+              runs: Sequence[int] = RUNS, log=print, progress_every: float = 60):
+    """The package's pipeline_for_review_file for every run x review file, in parallel threads. Outputs go to
+    ws.output/<file stem>/ in the package's own layout; finished comments are skipped, so rerunning resumes.
+    Returns (the package's log, {(run, stem): error} for pipelines that stopped with an error)."""
+    for stem in review_files:   # made here: the package's own makedirs would race between threads
         (ws.output / stem).mkdir(parents=True, exist_ok=True)
     functions = {run: local_client.get_completion_function(spec.key, dict(spec.params, seed=run), "prompt")
                  for run in runs}
@@ -552,14 +593,15 @@ def run_pipeline(pipeline, local_client, spec: ModelSpec, ws: Workspace, package
         module.print = package_log
     errors = {}
 
-    def work(run, stem):
+    def work(run, stem, path):
         _ctx.run = run
         try:
-            pipeline.pipeline_for_review_file(str(inputs / f"{stem}.csv"), run)
+            pipeline.pipeline_for_review_file(str(path), run)
         except BaseException as e:   # reported after all threads finish
             errors[(run, stem)] = e
 
-    threads = [threading.Thread(target=work, args=(run, stem), daemon=True) for run in runs for stem in stems]
+    threads = [threading.Thread(target=work, args=(run, stem, path), daemon=True)
+               for run in runs for stem, path in review_files.items()]
     recorder, start, old_cwd = _ACTIVE["recorder"], time.time(), os.getcwd()
     os.chdir(ws.drive)   # the package writes to output/<comment set>/ relative to the working directory
     try:
@@ -581,14 +623,59 @@ def run_pipeline(pipeline, local_client, spec: ModelSpec, ws: Workspace, package
         raise
     finally:
         os.chdir(old_cwd)
+    return package_log, errors
+
+
+def raise_pipeline_errors(errors: dict, n_pipelines: int) -> None:
+    if errors:
+        first = next(iter(errors.values()))
+        raise RuntimeError(f"{len(errors)} of {n_pipelines} pipelines stopped with an error, e.g. "
+                           f"{type(first).__name__}: {first}. Run the cell again to continue where they stopped.")
+
+
+def run_pipeline(pipeline, local_client, spec: ModelSpec, ws: Workspace, package_root, runs: Sequence[int] = RUNS,
+                 log=print, progress_every: float = 60) -> pd.DataFrame:
+    """The package's pipeline for every run x hand-labelled comment set (run_files), then their status."""
+    files = gold_files(package_root)
+    package_log, errors = run_files(pipeline, local_client, spec, ws, files, runs, log, progress_every)
     status = output_status(ws, spec, runs)
     log(f"{spec.name}: {int(status['labelled'].sum())} labels written, {int(status['usable'].sum())} usable; "
         f"{package_log.parse_warnings} parse warnings from the package (details: {package_log.path})")
-    if errors:
-        first = next(iter(errors.values()))
-        raise RuntimeError(f"{len(errors)} of {len(threads)} pipelines stopped with an error, e.g. "
-                           f"{type(first).__name__}: {first}. Run the cell again to continue where they stopped.")
+    raise_pipeline_errors(errors, len(files) * len(runs))
     return status
+
+
+@contextlib.contextmanager
+def served_model(ws: Workspace, spec: ModelSpec, package_root, port: int = DEFAULT_PORT, low_memory: bool = False,
+                 session_info: Optional[dict] = None, record_path=None, final_status=None, log=print):
+    """Weights, vLLM server, the package's pipeline pointed at it, and a smoke test; yields (pipeline, local client,
+    session). On exit the server is stopped and the session (Hugging Face commit, server arguments, call counts and
+    `final_status()` if given) is appended to `record_path` (default results/run-<model>.json)."""
+    model_path = download_model(ws, spec, log)
+    cmd = serve_command(ws, spec, model_path, port, low_memory)
+    session = {"started": _now(), "hf_repo": spec.repo, "hf_commit": model_path.name, "low_memory": low_memory,
+               "serve_args": cmd[2:], "request_params": spec.params, **(session_info or {})}
+    _ACTIVE["recorder"] = CallRecorder(ws.logs / f"calls-{spec.name}.jsonl")
+    proc = start_vllm(ws, cmd, spec, port, log)
+    try:
+        base_url = f"http://127.0.0.1:{port}"
+        session["served_models"] = [m.get("id") for m in wait_vllm(base_url, proc, log=log).get("data", [])]
+        log(f"vLLM is serving {session['served_models']}")
+        pipeline, local_client = load_package_pipeline(package_root, base_url)
+        register_model(spec)
+        smoke_test(local_client, spec, log)
+        yield pipeline, local_client, session
+    finally:
+        stop_vllm(proc, log)
+        wait_gpu_free()
+        session.update(finished=_now(), calls=dict(_ACTIVE["recorder"].counts))
+        if final_status is not None:
+            session["status"] = final_status().to_dict(orient="records")
+        info_path = Path(record_path) if record_path else ws.results / f"run-{spec.name}.json"
+        info = json.loads(info_path.read_text()) if info_path.exists() else {"model": asdict(spec), "sessions": []}
+        info["sessions"].append(session)
+        info_path.write_text(json.dumps(info, indent=2, default=str))
+        _ACTIVE["recorder"] = None
 
 
 def run_model(ws: Workspace, spec: ModelSpec, package_root, runs: Sequence[int] = RUNS, port: int = DEFAULT_PORT,
@@ -599,30 +686,9 @@ def run_model(ws: Workspace, spec: ModelSpec, package_root, runs: Sequence[int] 
     if is_complete(status):
         log(f"{spec.name}: all {len(runs)} runs are already finished; nothing to do")
         return {"model": spec.name, "status": status}
-    model_path = download_model(ws, spec, log)
-    cmd = serve_command(ws, spec, model_path, port, low_memory)
-    session = {"started": _now(), "hf_repo": spec.repo, "hf_commit": model_path.name, "low_memory": low_memory,
-               "serve_args": cmd[2:], "request_params": spec.params, "runs": list(runs), **(extra or {})}
-    _ACTIVE["recorder"] = CallRecorder(ws.logs / f"calls-{spec.name}.jsonl")
-    proc = start_vllm(ws, cmd, spec, port, log)
-    try:
-        base_url = f"http://127.0.0.1:{port}"
-        session["served_models"] = [m.get("id") for m in wait_vllm(base_url, proc, log=log).get("data", [])]
-        log(f"vLLM is serving {session['served_models']}")
-        pipeline, local_client = load_package_pipeline(package_root, base_url)
-        register_model(spec)
-        smoke_test(local_client, spec, log)
+    with served_model(ws, spec, package_root, port, low_memory, session_info={"runs": list(runs), **(extra or {})},
+                      final_status=lambda: output_status(ws, spec, runs), log=log) as (pipeline, local_client, session):
         status = run_pipeline(pipeline, local_client, spec, ws, package_root, runs, log)
-    finally:
-        stop_vllm(proc, log)
-        wait_gpu_free()
-        session.update(finished=_now(), calls=dict(_ACTIVE["recorder"].counts),
-                       status=output_status(ws, spec, runs).to_dict(orient="records"))
-        info_path = ws.results / f"run-{spec.name}.json"
-        info = json.loads(info_path.read_text()) if info_path.exists() else {"model": asdict(spec), "sessions": []}
-        info["sessions"].append(session)
-        info_path.write_text(json.dumps(info, indent=2, default=str))
-        _ACTIVE["recorder"] = None
     return {"model": spec.name, "status": status, "session": session}
 
 
