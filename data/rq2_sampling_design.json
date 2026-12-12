@@ -1,0 +1,128 @@
+{
+  "settings": {
+    "seed": 834,
+    "repo_cap": 10,
+    "pilot_per_stratum": 30,
+    "require_success": true,
+    "reliable_links": [
+      "head_branch",
+      "head_sha",
+      "run_pull_requests",
+      "title"
+    ],
+    "margin": 0.05,
+    "design_effect": 1.2,
+    "target_comments_per_action": 461,
+    "created": "2026-12-12 11:39:59"
+  },
+  "inputs": {
+    "action_prs": {
+      "path": "../data/action_prs.csv",
+      "sha256": "8eabcd78727f261deb2fa2758ff73c9660430feb2f3f13d577f5319da4c90447"
+    },
+    "mature_repos": {
+      "path": "../data/mature_repos.csv",
+      "sha256": "28bd5caa55c552ee18720b0050bc0096da97179a5f0641d692b303f31a60d993"
+    }
+  },
+  "exclusions": [
+    {
+      "step": "all PRs the Action ran on (notebook 04)",
+      "The-PR-Agent/pr-agent": 13427,
+      "anc95/ChatGPT-CodeReview": 1745,
+      "anthropics/claude-code-action": 883688,
+      "google-github-actions/run-gemini-cli": 5488,
+      "openai/codex-action": 36616,
+      "all": 940964
+    },
+    {
+      "step": "repository uses more than one of the five Actions (as Sun et al.)",
+      "The-PR-Agent/pr-agent": 12551,
+      "anc95/ChatGPT-CodeReview": 1566,
+      "anthropics/claude-code-action": 866932,
+      "google-github-actions/run-gemini-cli": 4283,
+      "openai/codex-action": 23463,
+      "all": 908795
+    },
+    {
+      "step": "PR linked to the runs only by an uncertain match",
+      "The-PR-Agent/pr-agent": 12476,
+      "anc95/ChatGPT-CodeReview": 1564,
+      "anthropics/claude-code-action": 863464,
+      "google-github-actions/run-gemini-cli": 4256,
+      "openai/codex-action": 23158,
+      "all": 904918
+    },
+    {
+      "step": "the Action never finished successfully on the PR",
+      "The-PR-Agent/pr-agent": 10867,
+      "anc95/ChatGPT-CodeReview": 1479,
+      "anthropics/claude-code-action": 757956,
+      "google-github-actions/run-gemini-cli": 3280,
+      "openai/codex-action": 19004,
+      "all": 792586
+    }
+  ],
+  "strata": [
+    {
+      "action_rank": 1,
+      "action": "anthropics/claude-code-action",
+      "PRs (N_h)": 757956,
+      "repos": 4980,
+      "largest repo share": 0.02903334758218155,
+      "top-10 repos share": 0.10490450633018275,
+      "PRs within cap": 40722,
+      "repos within cap": 4980,
+      "pilot PRs": 30,
+      "weight N_h/N": 0.9563075805023051
+    },
+    {
+      "action_rank": 2,
+      "action": "openai/codex-action",
+      "PRs (N_h)": 19004,
+      "repos": 134,
+      "largest repo share": 0.11850136813302463,
+      "top-10 repos share": 0.5613028836034519,
+      "PRs within cap": 1126,
+      "repos within cap": 134,
+      "pilot PRs": 30,
+      "weight N_h/N": 0.023977208782390808
+    },
+    {
+      "action_rank": 3,
+      "action": "google-github-actions/run-gemini-cli",
+      "PRs (N_h)": 3280,
+      "repos": 61,
+      "largest repo share": 0.2152439024390244,
+      "top-10 repos share": 0.8079268292682927,
+      "PRs within cap": 399,
+      "repos within cap": 61,
+      "pilot PRs": 30,
+      "weight N_h/N": 0.004138352178817188
+    },
+    {
+      "action_rank": 4,
+      "action": "anc95/ChatGPT-CodeReview",
+      "PRs (N_h)": 1479,
+      "repos": 37,
+      "largest repo share": 0.1926977687626775,
+      "top-10 repos share": 0.7701149425287356,
+      "PRs within cap": 291,
+      "repos within cap": 37,
+      "pilot PRs": 30,
+      "weight N_h/N": 0.0018660435586800674
+    },
+    {
+      "action_rank": 5,
+      "action": "The-PR-Agent/pr-agent",
+      "PRs (N_h)": 10867,
+      "repos": 126,
+      "largest repo share": 0.08364774086684458,
+      "top-10 repos share": 0.39642955737554064,
+      "PRs within cap": 1110,
+      "repos within cap": 126,
+      "pilot PRs": 30,
+      "weight N_h/N": 0.013710814977806825
+    }
+  ]
+}
