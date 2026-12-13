@@ -1,0 +1,92 @@
+{
+  "settings": {
+    "target_comments_per_action": 461,
+    "human_baseline": true,
+    "max_prs_per_action": 5000,
+    "actions": null,
+    "action_bots": {
+      "anthropics/claude-code-action": [
+        "claude[bot]",
+        "github-actions[bot]"
+      ],
+      "openai/codex-action": [
+        "github-actions[bot]"
+      ],
+      "google-github-actions/run-gemini-cli": [
+        "github-actions[bot]"
+      ],
+      "anc95/ChatGPT-CodeReview": [
+        "github-actions[bot]"
+      ],
+      "The-PR-Agent/pr-agent": [
+        "github-actions[bot]"
+      ]
+    },
+    "other_bots": [
+      "amazon-q-developer[bot]",
+      "chatgpt-codex-connector[bot]",
+      "codacy-production[bot]",
+      "codecov[bot]",
+      "coderabbitai[bot]",
+      "codiumai-pr-agent-pro[bot]",
+      "copilot",
+      "copilot-pull-request-reviewer[bot]",
+      "cubic-dev-ai[bot]",
+      "cursor[bot]",
+      "deepsource-io[bot]",
+      "dependabot[bot]",
+      "devin-ai-integration[bot]",
+      "ellipsis-dev[bot]",
+      "gemini-code-assist[bot]",
+      "github-advanced-security[bot]",
+      "graphite-app[bot]",
+      "greptile-apps[bot]",
+      "korbit-ai[bot]",
+      "netlify[bot]",
+      "qodo-code-review[bot]",
+      "qodo-merge-pro[bot]",
+      "renovate[bot]",
+      "socket-security[bot]",
+      "sonarqubecloud[bot]",
+      "sourcery-ai[bot]",
+      "vercel[bot]"
+    ],
+    "run_window_hours": 6.0,
+    "file_level_actions": [
+      "anc95/ChatGPT-CodeReview"
+    ],
+    "fasttext_model": "https://dl.fbaipublicfiles.com/fasttext/supervised-models/lid.176.bin",
+    "package_md5": "93cabf0873330f4d75d570d5bf5f31b0"
+  },
+  "inputs": {
+    "pr_sample": {
+      "path": "../data/rq2_pr_sample.csv",
+      "sha256": "adfe20dfbc8d7ab64d69c22b7e4b44ecbfc614c468f5dae06f90a07ebafc2226"
+    },
+    "sampling_design": {
+      "path": "../data/rq2_sampling_design.json",
+      "sha256": "2d1fd9853a32eae92f42f8a64c7e809d01497f93aeae9888dc3479d80d94ae0f"
+    },
+    "fasttext_model": {
+      "path": "../data/cache/rq2/fasttext/lid.176.bin",
+      "sha256": "7e69ec5451bc261cc7844e49e4792a85d7f09c06789ec800fc4a44aec362764e"
+    }
+  },
+  "prs_checked": {
+    "The-PR-Agent/pr-agent": 934,
+    "anc95/ChatGPT-CodeReview": 291,
+    "anthropics/claude-code-action": 779,
+    "google-github-actions/run-gemini-cli": 399,
+    "openai/codex-action": 1126
+  },
+  "usable_comments": {
+    "Human": 388,
+    "The-PR-Agent/pr-agent": 812,
+    "anc95/ChatGPT-CodeReview": 73,
+    "anthropics/claude-code-action": 462,
+    "google-github-actions/run-gemini-cli": 232,
+    "openai/codex-action": 426
+  },
+  "api_calls_this_session": 9336,
+  "created": "2026-12-13 17:03:11"
+}
