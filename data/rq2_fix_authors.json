@@ -1,0 +1,147 @@
+{
+  "settings": {
+    "pr_commits_cap": 250,
+    "known_bots": [
+      "aikido-pr-checks[bot]",
+      "amazon-q-developer[bot]",
+      "chatgpt-codex-connector[bot]",
+      "claude[bot]",
+      "codacy-production[bot]",
+      "codeant-ai[bot]",
+      "codecov[bot]",
+      "coderabbitai[bot]",
+      "codiumai-pr-agent-pro[bot]",
+      "copilot",
+      "copilot-pull-request-reviewer[bot]",
+      "cubic-dev-ai[bot]",
+      "cursor[bot]",
+      "deepsource-io[bot]",
+      "dependabot[bot]",
+      "devin-ai-integration[bot]",
+      "ellipsis-dev[bot]",
+      "gemini-code-assist[bot]",
+      "gitar-bot[bot]",
+      "github-actions[bot]",
+      "github-advanced-security[bot]",
+      "github-code-quality[bot]",
+      "gitstream-cm[bot]",
+      "graphite-app[bot]",
+      "greptile-apps[bot]",
+      "kilo-code-bot[bot]",
+      "korbit-ai[bot]",
+      "macroscopeapp[bot]",
+      "netlify[bot]",
+      "qodo-code-review[bot]",
+      "qodo-merge-pro[bot]",
+      "renovate[bot]",
+      "sentry[bot]",
+      "socket-security[bot]",
+      "sonarqubecloud[bot]",
+      "sourcery-ai[bot]",
+      "vercel[bot]"
+    ],
+    "manual_fix_events": [
+      "issue_comment",
+      "pull_request_review",
+      "pull_request_review_comment",
+      "workflow_dispatch"
+    ],
+    "auto_fix_events": [
+      "pull_request",
+      "pull_request_target"
+    ],
+    "run_window_hours": 6.0,
+    "run_slack_before_minutes": 5.0,
+    "ai_tool_names": "claude(?:[ -](?:code|opus|sonnet|haiku|fable|mythos|\\d)[\\w .-]*)?|(?:openai[ -])?codex(?:[ -][\\w .-]*)?|chatgpt[\\w .-]*|gpt-?\\d[\\w .-]*|gemini(?:[ -][\\w .-]*)?|google-labs-jules|jules|(?:github[ -])?copilot(?:[ -][\\w .-]*)?|cursor(?:[ -]?agent)?|devin(?:[ -]ai)?|aider(?:[ -][\\w .-]*)?|windsurf|cascade|kiro|amazon q(?: developer)?|opencode|junie|amp|qwen[\\w .-]*|deepseek[\\w .-]*",
+    "ai_tool_domains": [
+      "aider.chat",
+      "ampcode.com",
+      "anthropic.com",
+      "codeium.com",
+      "cognition.ai",
+      "cursor.com",
+      "cursor.sh",
+      "devin.ai",
+      "kiro.dev",
+      "openai.com",
+      "opencode.ai",
+      "windsurf.com"
+    ],
+    "match_runs": true,
+    "pilot_prs_per_action": 3
+  },
+  "code": {
+    "commit": "182dbcee0e6e970ee7ceeaffa9e212ea41e1e615",
+    "notebooks_changed": true
+  },
+  "inputs": {
+    "comments": {
+      "path": "../data/rq2_comments.csv.gz",
+      "sha256": "9bcc9a552a77c78ea43980a7374e107ec52f5b5add700c2fe1824f74eed55781"
+    },
+    "exclusions": {
+      "path": "../data/rq2_exclusions.csv",
+      "sha256": "b680f8e730ee8c0341792f51f11ecf552fc7e3744bca7f766e3436fd73f9a58e"
+    },
+    "runs": {
+      "path": "../data/action_workflow_runs.csv.gz",
+      "sha256": "9dd2d3af7d89731f134b13e2cd3f4cb33c5914a87affacf456909552f5252611"
+    }
+  },
+  "comments": 2307,
+  "prs": 338,
+  "prs_unavailable": 0,
+  "prs_with_250_commits_or_more": 0,
+  "commit_details": 1660,
+  "fix_author": {
+    "Human": {
+      "human": 214,
+      "unknown": 126,
+      "none": 48
+    },
+    "The-PR-Agent/pr-agent": {
+      "human": 682,
+      "none": 63,
+      "unknown": 16,
+      "bot": 3
+    },
+    "anc95/ChatGPT-CodeReview": {
+      "none": 70,
+      "human": 3
+    },
+    "anthropics/claude-code-action": {
+      "human": 256,
+      "none": 98,
+      "unknown": 96,
+      "both": 4,
+      "bot": 2
+    },
+    "google-github-actions/run-gemini-cli": {
+      "human": 104,
+      "none": 84,
+      "unknown": 29
+    },
+    "openai/codex-action": {
+      "human": 258,
+      "unknown": 77,
+      "none": 74
+    }
+  },
+  "unknown_reasons": {
+    "reviewed commit not in the PR's commits (history rewritten, e.g. a force-push)": 302,
+    "1 commit(s) with no GitHub account": 20,
+    "2 commit(s) with no GitHub account": 20,
+    "4 commit(s) with no GitHub account": 2
+  },
+  "mismatches": {
+    "07 found a change, but no commit after the review touched the file (a merge commit did)": 25,
+    "07 found a change, but no commit after the review touched the file": 4,
+    "commits touched the file, but 07 found no change (changed back?)": 2
+  },
+  "bot_fix_trigger": {
+    "auto": 8,
+    "unknown": 1
+  },
+  "api_calls_this_session": 2341,
+  "created": "2026-12-14 13:25:29"
+}
