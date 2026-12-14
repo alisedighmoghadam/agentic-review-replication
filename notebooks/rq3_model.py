@@ -3,7 +3,9 @@
 Sun et al.'s method, from their package (address_feature_matrix/) and the paper's Section IV-C, applied to notebook
 08's features and notebook 07b's labels:
   1. Labels (shape_labels_and_feature_under_LLM.py): "Valid-Partially" and "Valid-Fully" are addressed (1),
-     "Valid-Unaddressed" is not (0). Other labels are left out.
+     "Valid-Unaddressed" is not (0). Other labels are left out. With rule "human" (not in the paper), an addressed
+     comment counts only when a person made at least one of the commits that changed the file after the review
+     (notebook 07c); those fixed by bots only, or whose fix authors are unknown, are left out.
   2. LDA topics of the comment text (lda_optuna_perplexity.py, extract_topic_with_LDA.py):
      - the text is reduced to spaCy lemmas, without code;
      - the number of topics (5-10) and the two priors are tuned with Optuna for the lowest perplexity (50 trials,
@@ -130,32 +132,101 @@ def load_labels(path) -> pd.DataFrame:
     return labels[["Comment_URL", "label"]].assign(label=lambda d: d["label"].fillna(""))
 
 
-def label_summary(features: pd.DataFrame, labels: pd.DataFrame) -> pd.DataFrame:
-    """Per source: comments, how many have a definite label (addressed or not), and the share addressed."""
+def load_exclusions(path) -> pd.DataFrame:
+    """Notebook 07c's rq2_exclusions.csv: comments by other tools' bots, credited to an Action by mistake."""
+    exclusions = pd.read_csv(path, dtype={"Comment_URL": str})
+    if "Comment_URL" not in exclusions.columns:
+        raise ValueError(f"{path} has no Comment_URL column; is it notebook 07c's rq2_exclusions.csv?")
+    return exclusions
+
+
+def drop_excluded(df: pd.DataFrame, exclusions: Optional[pd.DataFrame]) -> pd.DataFrame:
+    """`df` without the excluded comments."""
+    if exclusions is None or exclusions.empty:
+        return df
+    return df[~df["Comment_URL"].isin(exclusions["Comment_URL"])].reset_index(drop=True)
+
+
+# Notebook 07c's fix authors: who made the commits that changed the commented file after the review.
+FIX_AUTHOR_RULES = ("human", "any")
+PERSON_FIX = ("human", "both")          # at least one commit by a person
+FIX_AUTHOR_NAMES = {"human": "by a person", "both": "by a person", "bot": "bots only",
+                    "unknown": "fix author unknown", "none": "no commit touched the file"}
+
+
+def load_fix_authors(path) -> pd.DataFrame:
+    """Notebook 07c's rq2_fix_authors.csv.gz: Comment_URL and fix_author (human, bot, both, none or unknown)."""
+    fixes = pd.read_csv(path, usecols=["Comment_URL", "fix_author"], dtype={"Comment_URL": str, "fix_author": str})
+    if not fixes["Comment_URL"].is_unique:
+        raise ValueError(f"{path} has more than one row for some comments")
+    return fixes
+
+
+def _with_fix_author(d: pd.DataFrame, fix_authors: Optional[pd.DataFrame]) -> pd.DataFrame:
+    if fix_authors is None:
+        raise ValueError('FIX_AUTHOR_RULE = "human" needs notebook 07c\'s fix authors')
+    d = d.drop(columns=["fix_author"], errors="ignore").merge(fix_authors[["Comment_URL", "fix_author"]],
+                                                              on="Comment_URL", how="left")
+    d["fix_author"] = d["fix_author"].fillna("unknown")   # no record: the fix cannot be credited to anyone
+    return d
+
+
+def _check_rule(rule: str) -> None:
+    if rule not in FIX_AUTHOR_RULES:
+        raise ValueError(f"FIX_AUTHOR_RULE must be one of {FIX_AUTHOR_RULES}, not {rule!r}")
+
+
+def label_summary(features: pd.DataFrame, labels: pd.DataFrame, fix_authors: Optional[pd.DataFrame] = None,
+                  rule: str = "any") -> pd.DataFrame:
+    """Per source: comments, how many have a definite label (addressed or not), and the share addressed. With
+    rule "human", the Valid-Partially/Fully comments are split by notebook 07c's fix author, and only those with a
+    person's commit count as addressed; the others are left out."""
+    _check_rule(rule)
     d = features[["Comment_URL", "Source"]].merge(labels, on="Comment_URL", how="left")
     d["label"] = d["label"].fillna("")
+    if rule == "human":
+        d = _with_fix_author(d, fix_authors)
     rows = {}
     for source, g in d.groupby("Source", sort=False):
-        definite = g["label"].isin(ADDRESSED + NOT_ADDRESSED)
+        not_addressed = g["label"].isin(NOT_ADDRESSED)
         addressed = g["label"].isin(ADDRESSED)
-        rows[source] = {"comments": len(g), "Valid-Unaddressed": int(g["label"].isin(NOT_ADDRESSED).sum()),
-                        "Valid-Partially/Fully": int(addressed.sum()),
-                        "Valid-Uncertain (left out)": int((g["label"] == "2,-1").sum()),
-                        "None/General (left out)": int(g["label"].isin(["0", "1"]).sum()),
-                        "no usable label (left out)": int((~g["label"].isin(["0", "1", "2,-1", "2,0", "2,1", "2,2"])).sum()),
-                        "modelled": int(definite.sum()),
-                        "addressed %": round(addressed.sum() / definite.sum() * 100, 1) if definite.any() else math.nan}
+        row = {"comments": len(g), "Valid-Unaddressed": int(not_addressed.sum()),
+               "Valid-Partially/Fully": int(addressed.sum()),
+               "Valid-Uncertain (left out)": int((g["label"] == "2,-1").sum()),
+               "None/General (left out)": int(g["label"].isin(["0", "1"]).sum()),
+               "no usable label (left out)": int((~g["label"].isin(["0", "1", "2,-1", "2,0", "2,1", "2,2"])).sum())}
+        if rule == "human":
+            by = g.loc[addressed, "fix_author"]
+            row["addressed by a person"] = int(by.isin(PERSON_FIX).sum())
+            for kind in ("bot", "unknown", "none"):
+                row[f"addressed, {FIX_AUTHOR_NAMES[kind]} (left out)"] = int((by == kind).sum())
+            addressed = addressed & g["fix_author"].isin(PERSON_FIX)
+        modelled = int(not_addressed.sum() + addressed.sum())
+        row["modelled"] = modelled
+        row["addressed %"] = round(addressed.sum() / modelled * 100, 1) if modelled else math.nan
+        rows[source] = row
     out = pd.DataFrame(rows).T
     total = out.drop(columns="addressed %").sum()
-    total["addressed %"] = round(total["Valid-Partially/Fully"] / total["modelled"] * 100, 1) if total["modelled"] else math.nan
+    hits = total["addressed by a person"] if rule == "human" else total["Valid-Partially/Fully"]
+    total["addressed %"] = round(hits / total["modelled"] * 100, 1) if total["modelled"] else math.nan
     out.loc["all"] = total
     return out
 
 
-def modelling_set(features: pd.DataFrame, labels: pd.DataFrame) -> pd.DataFrame:
-    """The comments with a definite label, and Change_Label (1 = addressed)."""
+def modelling_set(features: pd.DataFrame, labels: pd.DataFrame, fix_authors: Optional[pd.DataFrame] = None,
+                  rule: str = "any") -> pd.DataFrame:
+    """The comments with a definite label, and Change_Label (1 = addressed).
+
+    rule "any" (the paper's): Valid-Partially/Fully is addressed and Valid-Unaddressed is not.
+    rule "human": Valid-Partially/Fully is addressed only when at least one commit that changed the file after the
+    review was a person's (notebook 07c's fix_author "human" or "both"). Those fixed by bots only, or whose fixes
+    cannot be credited ("unknown", "none"), are left out. Valid-Unaddressed stays not addressed."""
+    _check_rule(rule)
     d = features.merge(labels, on="Comment_URL", how="inner")
     d = d[d["label"].isin(ADDRESSED + NOT_ADDRESSED)].copy()
+    if rule == "human":
+        d = _with_fix_author(d, fix_authors)
+        d = d[d["label"].isin(NOT_ADDRESSED) | d["fix_author"].isin(PERSON_FIX)].copy()
     d["Change_Label"] = d["label"].isin(ADDRESSED).astype(int)
     return d.reset_index(drop=True)
 
