@@ -5,7 +5,8 @@ Sun et al.'s method, from their package (address_feature_matrix/) and the paper'
   1. Labels (shape_labels_and_feature_under_LLM.py): "Valid-Partially" and "Valid-Fully" are addressed (1),
      "Valid-Unaddressed" is not (0). Other labels are left out. With rule "human" (not in the paper), an addressed
      comment counts only when a person made at least one of the commits that changed the file after the review
-     (notebook 07c); those fixed by bots only, or whose fix authors are unknown, are left out.
+     (notebook 07c); those fixed by bots only are left out, and so are comments of any label whose fix author is
+     unknown.
   2. LDA topics of the comment text (lda_optuna_perplexity.py, extract_topic_with_LDA.py):
      - the text is reduced to spaCy lemmas, without code;
      - the number of topics (5-10) and the two priors are tuned with Optuna for the lowest perplexity (50 trials,
@@ -180,7 +181,8 @@ def label_summary(features: pd.DataFrame, labels: pd.DataFrame, fix_authors: Opt
                   rule: str = "any") -> pd.DataFrame:
     """Per source: comments, how many have a definite label (addressed or not), and the share addressed. With
     rule "human", the Valid-Partially/Fully comments are split by notebook 07c's fix author, and only those with a
-    person's commit count as addressed; the others are left out."""
+    person's commit count as addressed; the others are left out. Valid-Unaddressed comments whose fix author is
+    unknown are left out too, and "fix author unknown, all labels" counts both kinds."""
     _check_rule(rule)
     d = features[["Comment_URL", "Source"]].merge(labels, on="Comment_URL", how="left")
     d["label"] = d["label"].fillna("")
@@ -200,7 +202,11 @@ def label_summary(features: pd.DataFrame, labels: pd.DataFrame, fix_authors: Opt
             row["addressed by a person"] = int(by.isin(PERSON_FIX).sum())
             for kind in ("bot", "unknown", "none"):
                 row[f"addressed, {FIX_AUTHOR_NAMES[kind]} (left out)"] = int((by == kind).sum())
+            unknown = not_addressed & (g["fix_author"] == "unknown")
+            row["Valid-Unaddressed, fix author unknown (left out)"] = int(unknown.sum())
+            row["fix author unknown, all labels (left out)"] = int((by == "unknown").sum() + unknown.sum())
             addressed = addressed & g["fix_author"].isin(PERSON_FIX)
+            not_addressed = not_addressed & ~unknown
         modelled = int(not_addressed.sum() + addressed.sum())
         row["modelled"] = modelled
         row["addressed %"] = round(addressed.sum() / modelled * 100, 1) if modelled else math.nan
@@ -219,14 +225,17 @@ def modelling_set(features: pd.DataFrame, labels: pd.DataFrame, fix_authors: Opt
 
     rule "any" (the paper's): Valid-Partially/Fully is addressed and Valid-Unaddressed is not.
     rule "human": Valid-Partially/Fully is addressed only when at least one commit that changed the file after the
-    review was a person's (notebook 07c's fix_author "human" or "both"). Those fixed by bots only, or whose fixes
-    cannot be credited ("unknown", "none"), are left out. Valid-Unaddressed stays not addressed."""
+    review was a person's (notebook 07c's fix_author "human" or "both"). Those fixed by bots only, or with no commit
+    touching the file ("none"), are left out. Comments whose fix author is unknown are left out whatever their label,
+    so that the exclusion is the same for addressed and not addressed comments. Valid-Unaddressed with a known (or no)
+    fix author stays not addressed."""
     _check_rule(rule)
     d = features.merge(labels, on="Comment_URL", how="inner")
     d = d[d["label"].isin(ADDRESSED + NOT_ADDRESSED)].copy()
     if rule == "human":
         d = _with_fix_author(d, fix_authors)
-        d = d[d["label"].isin(NOT_ADDRESSED) | d["fix_author"].isin(PERSON_FIX)].copy()
+        d = d[(d["fix_author"] != "unknown")
+              & (d["label"].isin(NOT_ADDRESSED) | d["fix_author"].isin(PERSON_FIX))].copy()
     d["Change_Label"] = d["label"].isin(ADDRESSED).astype(int)
     return d.reset_index(drop=True)
 
