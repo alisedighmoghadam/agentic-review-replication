@@ -227,3 +227,8 @@ data/cache/
 
 # macOS Finder metadata
 .DS_Store
+
+# Data files over GitHub's 100 MB limit; they stay on the local machine
+data/action_prs.csv
+data/action_workflow_runs.csv.gz
+data/rq2_pr_sample.csv
