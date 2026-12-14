@@ -1,0 +1,13 @@
+Source,label,human,both,bot,none,unknown
+Actions,General,20,0,0,29,2
+Actions,None,38,1,0,40,19
+Actions,Valid-Fully,999,1,4,7,109
+Actions,Valid-Partially,47,1,0,1,28
+Actions,Valid-Unaddressed,141,1,1,312,51
+Actions,Valid-Uncertain,52,0,0,0,8
+Human,General,6,0,0,1,2
+Human,None,21,0,0,11,7
+Human,Valid-Fully,158,0,0,2,90
+Human,Valid-Partially,7,0,0,0,3
+Human,Valid-Unaddressed,17,0,0,32,15
+Human,Valid-Uncertain,3,0,0,0,7
