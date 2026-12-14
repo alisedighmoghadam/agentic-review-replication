@@ -1,0 +1,81 @@
+{
+  "settings": {
+    "linguist_repo": "github-linguist/linguist",
+    "linguist_sha": "ebda35ed17a8c60935e25f0a9845507b1417e479",
+    "manual_events": [
+      "discussion_comment",
+      "issue_comment",
+      "issues",
+      "pull_request_review",
+      "pull_request_review_comment",
+      "repository_dispatch",
+      "workflow_dispatch"
+    ],
+    "manual_pr_types": [
+      "assigned",
+      "labeled",
+      "review_request_removed",
+      "review_requested",
+      "unassigned",
+      "unlabeled"
+    ],
+    "feature_groups": {
+      "repo": [
+        "Repo_Total_File_Number",
+        "Repo_Total_File_Size",
+        "Repo_Total_PR_Number",
+        "Repo_Total_Issue_Number",
+        "Repo_Total_NonBot_Contributor_Number"
+      ],
+      "modification": [
+        "Author_Is_Anonymous",
+        "Author_Is_Bot",
+        "Author_Past_Commit_Count",
+        "Commit_Accumulated_Changed_File_Count",
+        "Commit_Accumulated_Total_Change_Line_Count",
+        "Commit_Accumulated_Total_Add_Line_Count",
+        "Commit_Accumulated_Total_Del_Line_Count",
+        "Commit_Base_Total_Line_Count",
+        "Is_Programming_File",
+        "File_Depth",
+        "File_Change_Line_Count",
+        "File_Add_Line_Count",
+        "File_Del_Line_Count",
+        "File_Base_Line_Count",
+        "Comment_Adds",
+        "Comment_Dels",
+        "Comment_Changes"
+      ],
+      "comment": [
+        "Timeline_Index",
+        "Cumulative_Prior_Text_Length",
+        "Text_Length",
+        "Has_Inline_Code",
+        "Has_Multiline_Code",
+        "Code_Total_Length",
+        "Code_Text_Ratio"
+      ]
+    }
+  },
+  "inputs": {
+    "comments": {
+      "path": "../data/rq2_comments.csv.gz",
+      "sha256": "9bcc9a552a77c78ea43980a7374e107ec52f5b5add700c2fe1824f74eed55781"
+    },
+    "runs": {
+      "path": "../data/action_workflow_runs.csv.gz",
+      "sha256": "9dd2d3af7d89731f134b13e2cd3f4cb33c5914a87affacf456909552f5252611"
+    }
+  },
+  "comments": {
+    "Human": 388,
+    "The-PR-Agent/pr-agent": 812,
+    "anc95/ChatGPT-CodeReview": 73,
+    "anthropics/claude-code-action": 462,
+    "google-github-actions/run-gemini-cli": 232,
+    "openai/codex-action": 426
+  },
+  "comments_with_problems": 487,
+  "api_calls_this_session": 3983,
+  "created": "2026-12-14 01:30:25"
+}
