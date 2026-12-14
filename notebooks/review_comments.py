@@ -72,6 +72,10 @@ OTHER_BOTS = frozenset(b.lower() for b in {
     "devin-ai-integration[bot]", "amazon-q-developer[bot]", "cubic-dev-ai[bot]", "graphite-app[bot]",
     "github-advanced-security[bot]", "dependabot[bot]", "renovate[bot]", "codecov[bot]", "sonarqubecloud[bot]",
     "deepsource-io[bot]", "codacy-production[bot]", "socket-security[bot]", "vercel[bot]", "netlify[bot]",
+    # Found among notebook 07's "own GitHub App" comments after its run (2026-12-14): other review and code-quality
+    # products. Notebook 07c lists their comments in data/rq2_exclusions.csv; later steps drop them.
+    "codeant-ai[bot]", "macroscopeapp[bot]", "kilo-code-bot[bot]", "github-code-quality[bot]",
+    "aikido-pr-checks[bot]", "gitar-bot[bot]", "sentry[bot]", "gitstream-cm[bot]",
 })
 # Sun et al.'s ID-1: one comment per file, attached to the last line of the file's change. Its reviewed change is the
 # file's whole change, not the lines around the comment.
@@ -641,6 +645,22 @@ def logins(comments: pd.DataFrame) -> pd.DataFrame:
         return pd.DataFrame(columns=["action", "login", "attribution", "comments", "usable"])
     return (a.groupby(["action", "login", "attribution"]).agg(comments=("usable", "size"), usable=("usable", "sum"))
             .reset_index().sort_values(["action", "comments"], ascending=[True, False]).reset_index(drop=True))
+
+
+EXCLUSION_COLUMNS = ["Comment_URL", "comment_id", "Source", "action", "repo", "pr_number", "login", "attribution",
+                     "reason"]
+
+
+def exclusions(usable: pd.DataFrame) -> pd.DataFrame:
+    """Comments already in data/rq2_comments.csv.gz that `classify_author` would no longer count as the Action's,
+    because their bot has since been added to OTHER_BOTS. Notebook 07c writes them to data/rq2_exclusions.csv, and
+    the steps after it (07c's RQ2 tables, 08b) drop them. Running notebook 07 again would leave them out itself."""
+    a = usable[usable["author"] == "action"]
+    low = a["login"].fillna("").str.lower()
+    own = [str(login) in ACTION_BOTS.get(action, ()) for login, action in zip(a["login"], a["action"])]
+    hit = a[low.isin(OTHER_BOTS).to_numpy() & ~pd.Series(own, index=a.index).to_numpy()].copy()
+    hit["reason"] = "another tool's bot (added to OTHER_BOTS after notebook 07 ran)"
+    return hit.reindex(columns=EXCLUSION_COLUMNS).sort_values(["action", "login", "Comment_URL"]).reset_index(drop=True)
 
 
 def context_problems(comments: pd.DataFrame) -> pd.DataFrame:
