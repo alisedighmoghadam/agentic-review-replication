@@ -67,11 +67,16 @@
       "opencode.ai",
       "windsurf.com"
     ],
+    "fix_author_rules": [
+      "after reviewed commit",
+      "by date"
+    ],
+    "no_account": "a person, unless fa.bot_or_tool",
     "match_runs": true,
     "pilot_prs_per_action": 3
   },
   "code": {
-    "commit": "182dbcee0e6e970ee7ceeaffa9e212ea41e1e615",
+    "commit": "adf4468cdcb9252934dd9ce9959b21128435a7f3",
     "notebooks_changed": true
   },
   "inputs": {
@@ -92,56 +97,145 @@
   "prs": 338,
   "prs_unavailable": 0,
   "prs_with_250_commits_or_more": 0,
-  "commit_details": 1660,
+  "commit_details": 1841,
   "fix_author": {
     "Human": {
-      "human": 214,
-      "unknown": 126,
-      "none": 48
+      "human": 315,
+      "none": 73
     },
     "The-PR-Agent/pr-agent": {
-      "human": 682,
-      "none": 63,
-      "unknown": 16,
-      "bot": 3
+      "human": 573,
+      "both": 118,
+      "none": 69,
+      "bot": 4
     },
     "anc95/ChatGPT-CodeReview": {
       "none": 70,
       "human": 3
     },
     "anthropics/claude-code-action": {
-      "human": 256,
-      "none": 98,
-      "unknown": 96,
+      "human": 326,
+      "none": 124,
       "both": 4,
       "bot": 2
     },
     "google-github-actions/run-gemini-cli": {
-      "human": 104,
-      "none": 84,
-      "unknown": 29
+      "human": 122,
+      "none": 95
     },
     "openai/codex-action": {
-      "human": 258,
-      "unknown": 77,
-      "none": 74
+      "human": 304,
+      "none": 92,
+      "both": 9,
+      "bot": 4
     }
   },
-  "unknown_reasons": {
-    "reviewed commit not in the PR's commits (history rewritten, e.g. a force-push)": 302,
-    "1 commit(s) with no GitHub account": 20,
-    "2 commit(s) with no GitHub account": 20,
-    "4 commit(s) with no GitHub account": 2
+  "fix_author_rule": {
+    "Human": {
+      "after reviewed commit": 287,
+      "by date": 101
+    },
+    "The-PR-Agent/pr-agent": {
+      "after reviewed commit": 753,
+      "by date": 11
+    },
+    "anc95/ChatGPT-CodeReview": {
+      "after reviewed commit": 73
+    },
+    "anthropics/claude-code-action": {
+      "after reviewed commit": 366,
+      "by date": 90
+    },
+    "google-github-actions/run-gemini-cli": {
+      "after reviewed commit": 190,
+      "by date": 27
+    },
+    "openai/codex-action": {
+      "after reviewed commit": 336,
+      "by date": 73
+    }
   },
+  "fix_author_by_date": {
+    "Human": {
+      "human": 76,
+      "none": 25
+    },
+    "The-PR-Agent/pr-agent": {
+      "none": 6,
+      "human": 5
+    },
+    "anc95/ChatGPT-CodeReview": {},
+    "anthropics/claude-code-action": {
+      "human": 64,
+      "none": 26
+    },
+    "google-github-actions/run-gemini-cli": {
+      "human": 16,
+      "none": 11
+    },
+    "openai/codex-action": {
+      "human": 54,
+      "none": 18,
+      "both": 1
+    }
+  },
+  "person_no_github_account": {
+    "Human": 26,
+    "The-PR-Agent/pr-agent": 4,
+    "anc95/ChatGPT-CodeReview": 0,
+    "anthropics/claude-code-action": 10,
+    "google-github-actions/run-gemini-cli": 2,
+    "openai/codex-action": 0
+  },
+  "comments_with_rewritten_commits_by_date": 260,
+  "still_unknown": {
+    "Human": {
+      "comments": 388,
+      "unknown": 0,
+      "unknown %": 0.0,
+      "reasons": {}
+    },
+    "The-PR-Agent/pr-agent": {
+      "comments": 764,
+      "unknown": 0,
+      "unknown %": 0.0,
+      "reasons": {}
+    },
+    "anc95/ChatGPT-CodeReview": {
+      "comments": 73,
+      "unknown": 0,
+      "unknown %": 0.0,
+      "reasons": {}
+    },
+    "anthropics/claude-code-action": {
+      "comments": 456,
+      "unknown": 0,
+      "unknown %": 0.0,
+      "reasons": {}
+    },
+    "google-github-actions/run-gemini-cli": {
+      "comments": 217,
+      "unknown": 0,
+      "unknown %": 0.0,
+      "reasons": {}
+    },
+    "openai/codex-action": {
+      "comments": 409,
+      "unknown": 0,
+      "unknown %": 0.0,
+      "reasons": {}
+    }
+  },
+  "unknown_reasons": {},
   "mismatches": {
-    "07 found a change, but no commit after the review touched the file (a merge commit did)": 25,
-    "07 found a change, but no commit after the review touched the file": 4,
+    "07 found a change, but no commit after the review touched the file": 64,
+    "07 found a change, but no commit after the review touched the file (a merge commit did)": 26,
     "commits touched the file, but 07 found no change (changed back?)": 2
   },
   "bot_fix_trigger": {
-    "auto": 8,
+    "auto": 140,
     "unknown": 1
   },
-  "api_calls_this_session": 2341,
-  "created": "2026-12-14 13:25:29"
+  "api_calls_this_session": 206,
+  "created": "2026-12-14 15:10:16"
 }

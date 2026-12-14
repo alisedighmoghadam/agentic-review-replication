@@ -7,22 +7,30 @@ paper's "addressed" meant a developer's change. This module asks GitHub who wrot
 
   GET /repos/{r}/pulls/{n}/commits     the PR's commits in the PR's order, oldest first. GitHub lists at most 250
                                        (`pr_commits_capped`).
-  GET /repos/{r}/commits/{sha}         author, committer, parents, message and changed files of every commit after
-                                       the PR's earliest reviewed commit. Long file lists are paged.
+  GET /repos/{r}/commits/{sha}         author, committer, parents, message and changed files of the commits that
+                                       may follow a comment (see commits_needed). Long file lists are paged.
 
-For each comment it walks the PR's commits after the comment's reviewed commit (Original_Commit_id), following
-renames of the commented file (Diff_path), and sorts the commits that touched the file:
+For each comment it takes the PR's commits that came after the comment (fix_author_rule):
+  * "after reviewed commit": those after the comment's reviewed commit (Original_Commit_id) in the PR's order;
+  * "by date": when the reviewed commit is no longer among the PR's commits (the branch was rebased or
+    force-pushed), those whose author date is after the comment. A rebase keeps a commit's author date and changes
+    its committer date, so rebased commits from before the comment are not taken. Commits authored before the
+    comment but committed after it (rebased, or amended) are counted in rewritten_commits and not taken.
+It then follows renames of the commented file (Diff_path) and sorts the commits that touched the file:
   * merge commits (two or more parents, e.g. "Merge main into branch") are skipped, but recorded in
     merge_commit_touched_file: they bring in work from other branches;
   * a commit is a bot's if its GitHub account is of type "Bot", its login ends in "[bot]", or the login is a known
     bot (KNOWN_BOTS: github-actions[bot], the Actions' accounts and notebook 07's OTHER_BOTS). The account is the
     commit's author, or its committer when the author has no GitHub account (GitHub's own "web-flow" committer
-    doesn't count). With neither, the commit's author is unknown;
+    doesn't count);
+  * a commit with no GitHub account at all is a person's, unless the git author's or committer's name or e-mail is
+    a known bot's or an AI tool's (bot_or_tool). Its author is unknown only if it has no name and no e-mail;
   * a "Co-authored-by:" trailer naming an AI coding tool (a person committing with an AI tool) is recorded in
     ai_coauthor_trailer. It does not make the commit a bot's; it is for a sensitivity check.
 
 fix_author: "human" (people's commits only, possibly with commits of unknown author), "bot" (bots' commits only),
-"both", "none" (no commit after the review touched the file) or "unknown" (unknown_reason says why).
+"both", "none" (no commit after the comment touched the file) or "unknown" (unknown_reason says why).
+fix_author_detail is "person, no GitHub account" when the person's part rests only on commits without an account.
 
 Every answer is cached under the cache folder (notebook 07c: data/cache/rq2/fix_authors/), so a rerun resumes
 without repeating calls. The tables at the end recompute notebook 07b's RQ2 tables with rq2_judge's own functions,
@@ -78,11 +86,15 @@ CHANGED = frozenset({"Modified", "Deleted", "Renamed-Modified", "Renamed-Only"})
 ID_COLUMNS = ["Comment_URL", "comment_id", "Source", "action", "repo", "pr_number", "login", "Original_Commit_id",
               "Diff_path", "New_path", "change_category"]
 FIX_COLUMNS = ID_COLUMNS + [
-    "fix_author", "unknown_reason", "fix_author_ai_as_bot", "human_commits", "bot_commits", "unknown_commits",
+    "fix_author", "fix_author_rule", "fix_author_detail", "unknown_reason", "fix_author_ai_as_bot", "human_commits",
+    "bot_commits", "unknown_commits", "no_account_commits", "no_account_people",
     "human_commits_ai_trailer", "ai_coauthor_trailer", "ai_coauthors", "human_logins", "bot_logins",
     "bot_is_reviewing_action", "bot_commit_dates", "merge_commit_touched_file", "touching_commits", "commits_after",
-    "pr_commits", "pr_commits_capped", "path_at_merge", "mismatch",
+    "rewritten_commits", "pr_commits", "pr_commits_capped", "path_at_merge", "mismatch",
     "bot_fix_trigger", "bot_fix_events", "bot_fix_run_ids", "bot_fix_run_actors", "bot_fix_in_action_run"]
+RULE_REVIEWED = "after reviewed commit"
+RULE_DATE = "by date"
+NO_ACCOUNT_PERSON = "person, no GitHub account"
 
 
 # --------------------------------------------------------------------------------------------------------------------
@@ -150,13 +162,19 @@ def _trim_file(f: dict) -> dict:
 class FixData:
     """The API calls of notebook 07c, each answer cached under cache_dir/<owner>/<repo>/."""
 
-    def __init__(self, client: GitHubSearch, cache_dir):
-        self.client = client
+    def __init__(self, client: Optional[GitHubSearch], cache_dir):
+        self.client = client          # None: the cache only (plan)
         self.cache = rc.Cache(cache_dir)
+
+    def pr_path(self, repo: str, number: int) -> Path:
+        return self.cache.path(repo, "pulls", f"{int(number)}_commits.json.gz")
+
+    def commit_path(self, repo: str, sha: str) -> Path:
+        return self.cache.path(repo, "commits", f"{sha}.json.gz")
 
     def pr_commits(self, repo: str, number: int) -> dict:
         """{"status": "ok", "commits": [...], "capped": bool} in the PR's order, or {"status": "unavailable"}."""
-        path = self.cache.path(repo, "pulls", f"{int(number)}_commits.json.gz")
+        path = self.pr_path(repo, number)
         rec = self.cache.get(path)
         if rec is not None:
             return rec
@@ -180,7 +198,7 @@ class FixData:
     def commit(self, repo: str, sha: str) -> dict:
         """A commit with all its changed files (pages of PER_PAGE, up to GitHub's 3,000), or
         {"status": "unavailable"}. `files_complete` is False if GitHub's limit cut the list."""
-        path = self.cache.path(repo, "commits", f"{sha}.json.gz")
+        path = self.commit_path(repo, sha)
         rec = self.cache.get(path)
         if rec is not None:
             return rec
@@ -218,17 +236,94 @@ def commits_after_review(pr: dict, reviewed: Iterable[str]) -> List[str]:
     return shas[min(found) + 1:] if found else []
 
 
+def _author_time(commit: dict):
+    return rc.parse_time((commit.get("git_author") or {}).get("date"))
+
+
+def _committer_time(commit: dict):
+    return rc.parse_time((commit.get("git_committer") or {}).get("date"))
+
+
+def commits_by_date(commits: Sequence[dict], t) -> Tuple[List[str], int, int]:
+    """The "by date" rule: (the SHAs authored after time t, in the PR's order; how many commits have no author date;
+    how many were authored before t but committed after it, i.e. rebased or amended, and are not taken)."""
+    after, undated, rewritten = [], 0, 0
+    for c in commits:
+        a = _author_time(c)
+        if a is None:
+            undated += 1
+        elif a > t:
+            after.append(c["sha"])
+        else:
+            committed = _committer_time(c)
+            rewritten += bool(committed is not None and committed > t)
+    return after, undated, rewritten
+
+
+def _comment_times(comments: pd.DataFrame) -> Dict[Tuple[str, int], List[Tuple[str, Optional[str]]]]:
+    """{(repo, number): [(reviewed commit, comment time), ...]}."""
+    out: Dict[Tuple[str, int], List[Tuple[str, Optional[str]]]] = {}
+    for repo, n, sha, t in zip(comments["repo"], comments["pr_number"].astype(int), comments["Original_Commit_id"],
+                               comments["created_at"]):
+        out.setdefault((repo, n), []).append((sha, t))
+    return out
+
+
+def commits_needed(pr: dict, reviewed_times: Sequence[Tuple[str, Optional[str]]]) -> List[str]:
+    """The commits whose details classify needs, in the PR's order: those after the earliest reviewed commit that
+    GitHub lists, and for comments whose reviewed commit it doesn't list, those authored after the earliest such
+    comment ("by date"). None if the commit list is unavailable; a PR with 250 commits or more gets no "by date"."""
+    if pr.get("status") != "ok":
+        return []
+    commits = pr.get("commits") or []
+    listed = {c["sha"] for c in commits}
+    need = set(commits_after_review(pr, [sha for sha, _ in reviewed_times]))
+    lost = [rc.parse_time(t) for sha, t in reviewed_times if sha not in listed]
+    lost = [t for t in lost if t is not None]
+    if lost and not pr.get("capped"):
+        need.update(commits_by_date(commits, min(lost))[0])
+    return [c["sha"] for c in commits if c["sha"] in need]
+
+
+def plan(data: FixData, comments: pd.DataFrame, keys: Optional[Sequence[Tuple[str, int]]] = None) -> pd.DataFrame:
+    """Without calling GitHub: per PR, whether its commit list is cached, and how many of the commit details classify
+    needs are not cached yet. Each costs one API call, or more for a commit that changed over 100 files. A PR whose
+    list is not cached costs at least one call more, and its details can't be counted yet."""
+    keys = list(keys) if keys is not None else pr_keys(comments)
+    times = _comment_times(comments)
+    rows = []
+    for repo, number in keys:
+        pr = data.cache.get(data.pr_path(repo, number))
+        row = {"repo": repo, "pr_number": number, "list cached": pr is not None}
+        if pr is not None:
+            needed = commits_needed(pr, times.get((repo, number), []))
+            row["commits needed"] = len(needed)
+            row["to fetch"] = sum(not data.commit_path(repo, sha).exists() for sha in needed)
+        rows.append(row)
+    return pd.DataFrame(rows, columns=["repo", "pr_number", "list cached", "commits needed", "to fetch"])
+
+
+def plan_summary(p: pd.DataFrame) -> pd.Series:
+    lists = int((~p["list cached"]).sum())
+    fetch_n = int(p["to fetch"].fillna(0).sum())
+    return pd.Series({"PRs": len(p), "PRs whose commit list is not cached": lists,
+                      "commit details needed": int(p["commits needed"].fillna(0).sum()),
+                      "commit details to fetch": fetch_n,
+                      "API calls (at least)": lists + fetch_n,
+                      "minutes (at least)": round((lists + fetch_n) * SECONDS_PER_CALL / 60, 1)})
+
+
 def fetch(data: FixData, comments: pd.DataFrame, keys: Optional[Sequence[Tuple[str, int]]] = None,
           log: Callable = print, progress_every: int = 25) -> Dict[Tuple[str, int], dict]:
-    """For each PR: its commit list and the details of every commit after its earliest reviewed commit.
+    """For each PR: its commit list and the details of the commits its comments need (commits_needed).
     Returns {(repo, number): {"pr": ..., "commits": {sha: ...}}}. Cached, so a rerun after an interruption resumes."""
     keys = list(keys) if keys is not None else pr_keys(comments)
-    reviewed = comments.groupby(["repo", "pr_number"])["Original_Commit_id"].apply(set).to_dict()
+    times = _comment_times(comments)
     out, details = {}, 0
     start, calls0 = time.monotonic(), data.client.api_calls
     for i, (repo, number) in enumerate(keys, 1):
         pr = data.pr_commits(repo, number)
-        later = commits_after_review(pr, reviewed.get((repo, number), set())) if pr["status"] == "ok" else []
+        later = commits_needed(pr, times.get((repo, number), []))
         out[(repo, number)] = {"pr": pr, "commits": {sha: data.commit(repo, sha) for sha in later}}
         details += len(later)
         if i % progress_every == 0 or i == len(keys):
@@ -265,14 +360,41 @@ def account_kind(login: str, user_type: Optional[str]) -> str:
     return "bot" if user_type == "Bot" or low.endswith("[bot]") or low in KNOWN_BOTS else "human"
 
 
+def bot_or_tool(name: Optional[str], email: Optional[str]) -> bool:
+    """A git identity (name, e-mail) that is a known bot's or an AI tool's: "[bot]" in either; the name, or the
+    login in a GitHub no-reply address (<id>+<login>@users.noreply.github.com), is a known bot with or without
+    "[bot]" (git config user.name "github-actions"); the name is an AI tool's (AI_TOOL_NAME); or the e-mail is at an
+    AI tool maker's domain (AI_TOOL_DOMAINS)."""
+    name_l, email_l = str(name or "").strip().lower(), str(email or "").strip().lower()
+    local, _, domain = email_l.partition("@")
+    login = local.split("+", 1)[-1] if domain == "users.noreply.github.com" else ""
+    if "[bot]" in name_l or "[bot]" in email_l:
+        return True
+    for who in (name_l, login):
+        if who and (who in KNOWN_BOTS or f"{who}[bot]" in KNOWN_BOTS):
+            return True
+    return bool(name_l and AI_TOOL_NAME.fullmatch(name_l)) or domain in AI_TOOL_DOMAINS
+
+
 def commit_account(rec: dict) -> Tuple[str, str, str]:
-    """(kind: "human" | "bot" | "unknown", login, which account: "author" | "committer" | "")."""
+    """(kind: "human" | "bot" | "unknown", who, basis: "author" | "committer" | "no account" | "").
+
+    The GitHub account of the commit's author, else of its committer (not web-flow). Without either, the commit is
+    a person's ("no account", who = the git author's name), unless the git author's or committer's identity is a bot's
+    or an AI tool's (bot_or_tool). With no name and no e-mail at all, the author is unknown."""
     author = rec.get("author")
     if author and author.get("login"):
         return account_kind(author["login"], author.get("type")), author["login"], "author"
     committer = rec.get("committer")
     if committer and committer.get("login") and committer["login"].lower() != WEB_FLOW:
         return account_kind(committer["login"], committer.get("type")), committer["login"], "committer"
+    ga, gc = rec.get("git_author") or {}, rec.get("git_committer") or {}
+    for p in (ga, gc):
+        if bot_or_tool(p.get("name"), p.get("email")):
+            return "bot", str(p.get("name") or p.get("email")), "no account"
+    who = str(ga.get("name") or "").strip()
+    if who or str(ga.get("email") or "").strip():
+        return "human", who or "(no name)", "no account"
     return "unknown", "", ""
 
 
@@ -327,11 +449,12 @@ def is_reviewing_bot(login: str, comment_login: Optional[str], action: str) -> b
 def classify(c: dict, record: Optional[dict]) -> dict:
     """One output row (FIX_COLUMNS, without the run columns) for comment `c`, from its PR's `record` (see fetch)."""
     row = {k: c.get(k) for k in ID_COLUMNS}
-    row.update(fix_author="unknown", unknown_reason="", fix_author_ai_as_bot="unknown", human_commits=0,
-               bot_commits=0, unknown_commits=0, human_commits_ai_trailer=0, ai_coauthor_trailer=False,
+    row.update(fix_author="unknown", fix_author_rule="", fix_author_detail="", unknown_reason="",
+               fix_author_ai_as_bot="unknown", human_commits=0, bot_commits=0, unknown_commits=0,
+               no_account_commits=0, no_account_people="", human_commits_ai_trailer=0, ai_coauthor_trailer=False,
                ai_coauthors="", human_logins="", bot_logins="", bot_is_reviewing_action=None, bot_commit_dates="",
-               merge_commit_touched_file=False, touching_commits="", commits_after=None, pr_commits=None,
-               pr_commits_capped=None, path_at_merge="", mismatch="")
+               merge_commit_touched_file=False, touching_commits="", commits_after=None, rewritten_commits=None,
+               pr_commits=None, pr_commits_capped=None, path_at_merge="", mismatch="")
     pr = (record or {}).get("pr")
     if pr is None:
         row["unknown_reason"] = "PR not fetched"
@@ -341,17 +464,26 @@ def classify(c: dict, record: Optional[dict]) -> dict:
         return row
     shas = [x["sha"] for x in pr["commits"]]
     row["pr_commits"], row["pr_commits_capped"] = len(shas), bool(pr.get("capped"))
-    if c["Original_Commit_id"] not in shas:
-        row["unknown_reason"] = ("reviewed commit not among the 250 commits GitHub lists" if pr.get("capped") else
-                                 "reviewed commit not in the PR's commits (history rewritten, e.g. a force-push)")
+    undated = 0
+    if c["Original_Commit_id"] in shas:
+        row["fix_author_rule"] = RULE_REVIEWED
+        after = shas[shas.index(c["Original_Commit_id"]) + 1:]
+    elif pr.get("capped"):
+        row["unknown_reason"] = "reviewed commit not among the 250 commits GitHub lists"
         return row
-    after = shas[shas.index(c["Original_Commit_id"]) + 1:]
+    else:
+        row["fix_author_rule"] = RULE_DATE
+        t = rc.parse_time(c.get("created_at"))
+        if t is None:
+            row["unknown_reason"] = "reviewed commit not in the PR's commits, and the comment has no time"
+            return row
+        after, undated, row["rewritten_commits"] = commits_by_date(pr["commits"], t)
     row["commits_after"] = len(after)
 
     path = c["Diff_path"]
     counts = {"human": 0, "bot": 0, "unknown": 0}
-    human_ai, coauthors, humans, bots, bot_dates, touching = 0, [], set(), set(), [], []
-    missing, cut = 0, 0
+    human_ai, coauthors, humans, people, bots, bot_dates, touching = 0, [], set(), set(), set(), [], []
+    missing, cut, no_account, person_no_account = 0, 0, 0, 0
     for sha in after:
         d = record["commits"].get(sha)
         if d is None or d.get("status") != "ok":
@@ -364,18 +496,24 @@ def classify(c: dict, record: Optional[dict]) -> dict:
         if len(d.get("parents") or []) >= 2:
             row["merge_commit_touched_file"] = True
             continue
-        kind, login, _ = commit_account(d)
+        kind, who, basis = commit_account(d)
         ai = ai_coauthors(d.get("message"))
         counts[kind] += 1
         touching.append(sha[:10])
         coauthors += ai
+        no_account += basis == "no account"
         if kind == "human":
-            humans.add(login)
             human_ai += bool(ai)
+            if basis == "no account":
+                people.add(who)
+                person_no_account += 1
+            else:
+                humans.add(who)
         elif kind == "bot":
-            bots.add(login)
+            bots.add(who)
             bot_dates.append(d["git_committer"].get("date") or d["git_author"].get("date") or "")
     row.update(human_commits=counts["human"], bot_commits=counts["bot"], unknown_commits=counts["unknown"],
+               no_account_commits=no_account, no_account_people="; ".join(sorted(people)),
                human_commits_ai_trailer=human_ai, ai_coauthor_trailer=bool(coauthors),
                ai_coauthors="; ".join(sorted(set(coauthors))), human_logins="; ".join(sorted(humans)),
                bot_logins="; ".join(sorted(bots)), bot_commit_dates="; ".join(bot_dates),
@@ -389,12 +527,16 @@ def classify(c: dict, record: Optional[dict]) -> dict:
         row["unknown_reason"] = "a later commit changed more files than GitHub lists (3,000)"
     elif pr.get("capped"):
         row["unknown_reason"] = "the PR has 250 or more commits; GitHub lists only 250"
+    elif undated:
+        row["unknown_reason"] = f"{undated} of the PR's commits have no author date"
     else:
         row["fix_author"] = fix_author_of(counts["human"], counts["bot"], counts["unknown"])
         row["fix_author_ai_as_bot"] = fix_author_of(counts["human"] - human_ai, counts["bot"] + human_ai,
                                                     counts["unknown"])
+        if row["fix_author"] in ("human", "both") and person_no_account == counts["human"]:
+            row["fix_author_detail"] = NO_ACCOUNT_PERSON
         if row["fix_author"] == "unknown":
-            row["unknown_reason"] = f"{counts['unknown']} commit(s) with no GitHub account"
+            row["unknown_reason"] = f"{counts['unknown']} commit(s) with no GitHub account, name or e-mail"
         changed = c.get("change_category") in CHANGED
         if changed and row["fix_author"] == "none":
             row["mismatch"] = ("07 found a change, but no commit after the review touched the file"
@@ -492,11 +634,32 @@ def by_change(fixes: pd.DataFrame) -> pd.DataFrame:
     return pd.crosstab([side, fixes["change_category"]], fixes["fix_author"])
 
 
+def _reason(s: pd.Series) -> pd.Series:
+    return (s.fillna("").str.replace(r"^\d+ (commit|of the PR)", r"n \1", regex=True)
+            .str.replace(r"details of \d+", "details of n", regex=True))
+
+
 def reasons(fixes: pd.DataFrame) -> pd.DataFrame:
+    """Why fix authors are still unknown, per source."""
     u = fixes[fixes["unknown_reason"].fillna("") != ""]
-    reason = u["unknown_reason"].str.replace(r"^\d+ commit", "n commit", regex=True).str.replace(
-        r"details of \d+", "details of n", regex=True)
-    return u.assign(reason=reason).groupby(["Source", "reason"]).size().rename("comments").reset_index()
+    return (u.assign(reason=_reason(u["unknown_reason"])).groupby(["Source", "reason"]).size().rename("comments")
+            .reset_index())
+
+
+def by_rule(fixes: pd.DataFrame) -> pd.DataFrame:
+    """fix_author by source and by the rule that picked the commits after the comment."""
+    rule = fixes["fix_author_rule"].fillna("").replace("", "(none)")
+    t = pd.crosstab([fixes["Source"], rule.rename("rule")], fixes["fix_author"])
+    return t.reindex(columns=[c for c in ["human", "both", "bot", "none", "unknown"] if c in t.columns], fill_value=0)
+
+
+def no_account_table(fixes: pd.DataFrame) -> pd.DataFrame:
+    """The git author names of commits without a GitHub account that were counted as people, with the comments they
+    touched. Check that none is really a bot or a tool."""
+    p = fixes[fixes["no_account_people"].fillna("") != ""].assign(
+        person=lambda d: d["no_account_people"].str.split("; ")).explode("person")
+    return (p.groupby("person").agg(comments=("Comment_URL", "size"), sources=("Source", lambda s: "; ".join(
+        sorted(set(s))))).sort_values("comments", ascending=False).reset_index())
 
 
 def bot_logins_table(fixes: pd.DataFrame) -> pd.DataFrame:
@@ -528,6 +691,19 @@ def record(settings: dict, inputs: Dict[str, Path], fixes: pd.DataFrame, records
         "prs_with_250_commits_or_more": sum(bool(p.get("capped")) for p in prs),
         "commit_details": sum(len(r["commits"]) for r in records.values()),
         "fix_author": {s: d["fix_author"].value_counts().to_dict() for s, d in fixes.groupby("Source")},
+        "fix_author_rule": {s: d["fix_author_rule"].fillna("").replace("", "(none)").value_counts().to_dict()
+                            for s, d in fixes.groupby("Source")},
+        "fix_author_by_date": {s: d.loc[d["fix_author_rule"] == RULE_DATE, "fix_author"].value_counts().to_dict()
+                               for s, d in fixes.groupby("Source")},
+        "person_no_github_account": {s: int((d["fix_author_detail"] == NO_ACCOUNT_PERSON).sum())
+                                     for s, d in fixes.groupby("Source")},
+        "comments_with_rewritten_commits_by_date": int((fixes["rewritten_commits"].fillna(0) > 0).sum()),
+        "still_unknown": {s: {"comments": int(len(d)), "unknown": int((d["fix_author"] == "unknown").sum()),
+                              "unknown %": round(100 * float((d["fix_author"] == "unknown").mean()), 1) if len(d)
+                              else None,
+                              "reasons": _reason(d.loc[d["fix_author"] == "unknown", "unknown_reason"])
+                              .value_counts().to_dict()}
+                          for s, d in fixes.groupby("Source")},
         "unknown_reasons": fixes.loc[fixes["unknown_reason"] != "", "unknown_reason"].value_counts().to_dict(),
         "mismatches": fixes.loc[fixes["mismatch"] != "", "mismatch"].value_counts().to_dict(),
         "bot_fix_trigger": fixes.loc[fixes["bot_fix_trigger"].fillna("") != "", "bot_fix_trigger"].value_counts()
