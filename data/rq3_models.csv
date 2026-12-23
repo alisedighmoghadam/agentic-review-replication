@@ -1,0 +1,3 @@
+,comments,addressed %,features,accuracy,macro F1
+this study: all comments,1944,71.2,36,0.8215,0.7495
+this study: Actions' comments,1634,69.6,33,0.8201,0.7635

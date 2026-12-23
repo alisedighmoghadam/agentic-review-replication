@@ -1,0 +1,25 @@
+,feature,group,rank,rank (paper),importance,importance (paper),direction,direction (paper),same direction
+0,Commit_Base_Total_Line_Count,modification,1,4,0.0387,0.0111,0.73,0.11,True
+1,Author_Past_Commit_Count,modification,2,1,0.0346,0.0212,-0.59,-0.67,True
+2,Repo_Total_Issue_Number,repo,4,16,0.0204,0.0059,0.24,-0.19,False
+3,LDA_Topic_Prob_4,comment,6,11,0.0187,0.0074,-0.85,0.44,False
+4,Code_Text_Ratio,comment,7,3,0.0158,0.0124,0.65,0.78,True
+5,LDA_Topic_Prob_3,comment,9,18,0.0133,0.0055,-0.67,0.39,False
+6,Is_File_Level_Action,source,10,7,0.0129,0.0096,-0.99,-0.88,True
+7,Model_Is_GPT4,source,11,23,0.0123,0.0041,-0.78,0.76,False
+8,LDA_Topic_Prob_2,comment,13,14,0.0102,0.0063,-0.8,0.62,False
+9,Text_Length,comment,14,15,0.0095,0.0062,0.3,0.2,True
+10,File_Base_Line_Count,modification,15,20,0.0088,0.0054,0.11,0.29,True
+11,Comment_Adds,modification,16,8,0.0088,0.0095,-0.35,0.81,False
+12,LDA_Topic_Prob_0,comment,17,19,0.0087,0.0055,0.37,0.09,True
+13,File_Del_Line_Count,modification,18,26,0.0083,0.003,-0.4,0.43,False
+14,File_Depth,modification,20,17,0.0078,0.0059,-0.4,0.18,False
+15,Has_Multiline_Code,comment,21,25,0.0077,0.0032,0.79,0.56,True
+16,Is_Programming_File,modification,22,29,0.0075,0.0011,0.86,-0.51,False
+17,Comment_Dels,modification,23,24,0.0068,0.0035,-0.63,0.6,False
+18,LDA_Topic_Prob_1,comment,24,12,0.0066,0.0074,0.28,0.28,True
+19,LDA_Topic_Prob_5,comment,26,9,0.0059,0.0085,-0.31,0.61,False
+20,Has_Inline_Code,comment,30,30,0.0015,0.001,0.6,-0.36,False
+21,Author_Is_Anonymous,modification,31,33,0.0011,0.0,-0.78,0.14,False
+22,Trigger_Is_Manual,source,32,28,0.0005,0.0012,-0.51,0.87,False
+23,Author_Is_Bot,modification,33,32,0.0001,0.0001,-0.83,0.2,False

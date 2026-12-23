@@ -1,0 +1,7 @@
+,auto,auto addressed %,manual,manual addressed %,Fisher p
+all Actions,1565,70.0,69,62.3,0.1823
+The-PR-Agent/pr-agent,686,82.7,12,50.0,0.0107
+anc95/ChatGPT-CodeReview,46,0.0,0,,
+anthropics/claude-code-action,355,64.2,29,75.9,0.2307
+google-github-actions/run-gemini-cli,169,57.4,1,0.0,0.4294
+openai/codex-action,309,65.7,27,55.6,0.2994

@@ -1,0 +1,12 @@
+,step,removed,kept,value
+0,Spearman,File_Add_Line_Count,File_Change_Line_Count,0.991
+1,Spearman,Comment_Changes,Comment_Adds,0.977
+2,Spearman,Commit_Accumulated_Total_Change_Line_Count,Commit_Accumulated_Total_Add_Line_Count,0.957
+3,Spearman,Cumulative_Prior_Text_Length,Timeline_Index,0.943
+4,Spearman,Commit_Accumulated_Changed_File_Count,Commit_Base_Total_Line_Count,0.891
+5,Spearman,Code_Total_Length,Code_Text_Ratio,0.847
+6,Spearman,Repo_Total_File_Size,Repo_Total_File_Number,0.818
+7,Spearman,Repo_Total_NonBot_Contributor_Number,Repo_Total_Issue_Number,0.794
+8,Spearman,Commit_Accumulated_Total_Del_Line_Count,Commit_Base_Total_Line_Count,0.772
+9,Spearman,Repo_Total_PR_Number,Repo_Total_File_Number,0.74
+10,Spearman,Commit_Accumulated_Total_Add_Line_Count,Timeline_Index,0.731

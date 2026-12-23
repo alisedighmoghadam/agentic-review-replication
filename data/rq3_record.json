@@ -1,0 +1,91 @@
+{
+  "code_commit": "e52cd8970774d4131608b6fbe5069be11895c6b3",
+  "versions": {
+    "scikit-learn": "1.6.1",
+    "shap": "0.54.1",
+    "optuna": "5.1.0",
+    "spacy": "3.8.21",
+    "scipy": "1.16.3",
+    "pandas": "2.2.3",
+    "numpy": "2.4.6"
+  },
+  "labels_file": "rq2_labels_qwen3.6-27b.csv",
+  "labels_md5": "20506cc88f22ef6af6a758b1ad7122c7",
+  "features_md5": "58ee02ee2874c3226e40dde3acbf0e1b",
+  "exclusions_md5": "abd1f2543384c7becd3dc9d38e0ed08e",
+  "fix_authors_md5": "6fcd6b055927d087ce211221f185191a",
+  "settings": {
+    "trigger_rule": "event",
+    "fix_author_rule": "human",
+    "apply_exclusions": true,
+    "results_subdir": "results_fixauthors",
+    "default_model_tier": {
+      "anthropics/claude-code-action": "frontier",
+      "openai/codex-action": "frontier",
+      "google-github-actions/run-gemini-cli": null,
+      "anc95/ChatGPT-CodeReview": "small",
+      "The-PR-Agent/pr-agent": "frontier"
+    },
+    "model_tier_overrides": {},
+    "lda_trials": 50,
+    "lda_runs": 5,
+    "shap_background": 100,
+    "describe_topics_with": null,
+    "seed": 42
+  },
+  "comments_excluded": 86,
+  "left_out": {
+    "Valid-Uncertain (left out)": 70,
+    "None/General (left out)": 197,
+    "no usable label (left out)": 13,
+    "addressed, bots only (left out)": 5,
+    "addressed, fix author unknown (left out)": 0,
+    "addressed, no commit touched the file (left out)": 37,
+    "Valid-Unaddressed, fix author unknown (left out)": 0,
+    "fix author unknown, all labels (left out)": 0
+  },
+  "comments_modelled": 1944,
+  "addressed": 0.7119341563786008,
+  "lda": {
+    "num_topics": 8,
+    "alpha": 0.0472882709293834,
+    "beta": 0.0836281901304581,
+    "perplexity": 840.8015740938205,
+    "trials": 50,
+    "project_words_removed": 4719
+  },
+  "autospearman_kept": [
+    "Repo_Total_File_Number",
+    "Repo_Total_Issue_Number",
+    "File_Depth",
+    "Author_Past_Commit_Count",
+    "Commit_Base_Total_Line_Count",
+    "File_Change_Line_Count",
+    "File_Del_Line_Count",
+    "File_Base_Line_Count",
+    "Comment_Adds",
+    "Comment_Dels",
+    "Timeline_Index",
+    "Text_Length",
+    "Code_Text_Ratio"
+  ],
+  "binary_source_in_actions_model": true,
+  "models": [
+    {
+      "index": "this study: all comments",
+      "comments": 1944,
+      "addressed %": 71.2,
+      "features": 36,
+      "accuracy": 0.8215,
+      "macro F1": 0.7495
+    },
+    {
+      "index": "this study: Actions' comments",
+      "comments": 1634,
+      "addressed %": 69.6,
+      "features": 33,
+      "accuracy": 0.8201,
+      "macro F1": 0.7635
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+,comments,Valid-Unaddressed,Valid-Partially/Fully,Valid-Uncertain (left out),None/General (left out),no usable label (left out),addressed by a person,"addressed, bots only (left out)","addressed, fix author unknown (left out)","addressed, no commit touched the file (left out)","Valid-Unaddressed, fix author unknown (left out)","fix author unknown, all labels (left out)",modelled,addressed %
+anthropics/claude-code-action,456.0,139.0,257.0,23.0,37.0,0.0,250.0,2.0,0.0,5.0,0.0,0.0,389.0,64.3
+Human,388.0,64.0,260.0,10.0,48.0,6.0,246.0,0.0,0.0,14.0,0.0,0.0,310.0,79.4
+openai/codex-action,409.0,118.0,231.0,12.0,41.0,7.0,218.0,0.0,0.0,13.0,0.0,0.0,336.0,64.9
+google-github-actions/run-gemini-cli,217.0,74.0,103.0,4.0,36.0,0.0,100.0,0.0,0.0,3.0,0.0,0.0,174.0,57.5
+anc95/ChatGPT-CodeReview,73.0,46.0,0.0,0.0,27.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,46.0,0.0
+The-PR-Agent/pr-agent,764.0,129.0,606.0,21.0,8.0,0.0,601.0,3.0,0.0,2.0,0.0,0.0,730.0,82.3
+all,2307.0,570.0,1457.0,70.0,197.0,13.0,1415.0,5.0,0.0,37.0,0.0,0.0,1985.0,71.3

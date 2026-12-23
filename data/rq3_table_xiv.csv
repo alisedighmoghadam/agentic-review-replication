@@ -1,0 +1,7 @@
+,small,small addressed %,frontier,frontier addressed %,Fisher p
+all Actions,102,25.5,677,60.1,0.0
+The-PR-Agent/pr-agent,21,52.4,90,43.3,0.4754
+anc95/ChatGPT-CodeReview,43,0.0,0,,
+anthropics/claude-code-action,0,,368,65.2,
+google-github-actions/run-gemini-cli,38,39.5,0,,
+openai/codex-action,0,,219,58.4,

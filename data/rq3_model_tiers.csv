@@ -1,0 +1,53 @@
+,Source,Model_Configured,Model_Tier,comments
+0,The-PR-Agent/pr-agent,${{ vars.PR_AGENT_LLM_MODEL }},unknown,557
+1,The-PR-Agent/pr-agent,(the Action's default),frontier,68
+2,The-PR-Agent/pr-agent,deepseek/deepseek-flash,small,17
+3,The-PR-Agent/pr-agent,${{ matrix.model }},unknown,13
+4,The-PR-Agent/pr-agent,openrouter/@preset/code-review,unknown,12
+5,The-PR-Agent/pr-agent,openai/claude-opus-4-6,frontier,8
+6,The-PR-Agent/pr-agent,gemini/${{ vars.GEMINI_MODEL }},unknown,5
+7,The-PR-Agent/pr-agent,openai/accounts/fireworks/models/qwen3p6-plus,frontier,4
+8,The-PR-Agent/pr-agent,openrouter/anthropic/claude-3.5-sonnet,frontier,4
+9,The-PR-Agent/pr-agent,bedrock/us.anthropic.claude-sonnet-4-6,frontier,3
+10,The-PR-Agent/pr-agent,gemini/gemini-3.8-flash,small,3
+11,The-PR-Agent/pr-agent,fireworks/accounts/fireworks/models/qwen3p6-plus,frontier,2
+12,The-PR-Agent/pr-agent,deepseek/deepseek-v4-flash,small,1
+13,The-PR-Agent/pr-agent,deepseek/deepseek-v4-pro,frontier,1
+14,anc95/ChatGPT-CodeReview,(the Action's default),small,26
+15,anc95/ChatGPT-CodeReview,gpt-4o-mini,small,17
+16,anc95/ChatGPT-CodeReview,True,unknown,3
+17,anthropics/claude-code-action,(the Action's default),frontier,220
+18,anthropics/claude-code-action,claude-sonnet-4-6,frontier,35
+19,anthropics/claude-code-action,claude-opus-4-6-default,frontier,21
+20,anthropics/claude-code-action,"(map(select(.type == ""assistant"") | .message.model) | last) as $served
+| (map(select(.subtype == ""model_refusal_fallback"")) | last) as $fallback
+| if $fallback
+  then ""⚠️ Reviewed by `\($fallback.fallbackModel)` — safeguard fallback from `\($fallback.originalModel)`""
+  else ""Reviewed by `\($served // ""an unrecorded model"")`""
+  end",unknown,16
+21,anthropics/claude-code-action,opus,frontier,15
+22,anthropics/claude-code-action,claude-opus-4-8,frontier,14
+23,anthropics/claude-code-action,claude-opus-5,frontier,14
+24,anthropics/claude-code-action,claude-opus-5-5[1m],frontier,11
+25,anthropics/claude-code-action,claude-opus-4-6,frontier,9
+26,anthropics/claude-code-action,claude-fable-5,frontier,8
+27,anthropics/claude-code-action,claude-sonnet-4-5,frontier,7
+28,anthropics/claude-code-action,claude-opus-5-5,frontier,6
+29,anthropics/claude-code-action,claude-sonnet-5-5,frontier,4
+30,anthropics/claude-code-action,sonnet,frontier,3
+31,anthropics/claude-code-action,glm-5.3,frontier,1
+32,google-github-actions/run-gemini-cli,${{ vars.GEMINI_MODEL }},unknown,97
+33,google-github-actions/run-gemini-cli,gemini-3.5-flash,small,35
+34,google-github-actions/run-gemini-cli,(the Action's default),unknown,33
+35,google-github-actions/run-gemini-cli,gemini-3.5-flash-lite,small,3
+36,google-github-actions/run-gemini-cli,${{ vars.GEMINI_MODEL || 'gemini-3.1-pro-preview-customtools' }},unknown,2
+37,openai/codex-action,(the Action's default),frontier,204
+38,openai/codex-action,${{ env.REVIEW_MODEL }},unknown,43
+39,openai/codex-action,${{ vars.OPENAI_MODEL || 'gpt-5.2-codex' }},unknown,29
+40,openai/codex-action,${{ steps.mode.outputs.model }},unknown,17
+41,openai/codex-action,gpt-5.6-sol,frontier,12
+42,openai/codex-action,${{ env.CODEX_MODEL }},unknown,11
+43,openai/codex-action,${{ vars.OPENAI_MODEL || 'gpt-5.4' }},unknown,6
+44,openai/codex-action,${{ vars.PR_TRIAGE_MODEL || 'openai/gpt-5.6-sol' }},unknown,6
+45,openai/codex-action,${{ env.MODEL }},unknown,5
+46,openai/codex-action,o3,frontier,3
