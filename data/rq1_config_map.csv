@@ -1,0 +1,57 @@
+action,pattern,category
+anthropics/claude-code-action,trigger_phrase|assignee_trigger|label_trigger|mode|allowed_bots|allowed_non_write_users,Task Triggers & Modes
+anthropics/claude-code-action,prompt|direct_prompt|override_prompt|custom_instructions,Prompt Customization
+anthropics/claude-code-action,claude_args:(systemprompt|appendsystemprompt|systempromptfile|appendsystempromptfile),Prompt Customization
+anthropics/claude-code-action,model|anthropic_model|fallback_model|anthropic_small_fast_model|claude_model|anthropic_default_(haiku|opus|sonnet)_model|claude_code_subagent_model,LLM Selection
+anthropics/claude-code-action,claude_args:(model|fallbackmodel)|settings:model,LLM Selection
+anthropics/claude-code-action,max_turns|timeout_minutes|max_thinking_tokens|claude_code_max_output_tokens,LLM Hyperparameters
+anthropics/claude-code-action,claude_args:(maxturns|maxbudgetusd|maxthinkingtokens|effort),LLM Hyperparameters
+anthropics/claude-code-action,allowed_tools|disallowed_tools|mcp_config|additional_permissions|experimental_allowed_domains|plugins|plugin_marketplaces|claude_code_disable_background_tasks|claude_code_subprocess_env_scrub,Agent Permissions & Tools
+anthropics/claude-code-action,claude_args:(allowedtools|disallowedtools|tools|mcpconfig|strictmcpconfig|permissionmode|dangerouslyskippermissions|allowdangerouslyskippermissions|adddir|permissionprompttool|agents|plugindir|settingsources),Agent Permissions & Tools
+anthropics/claude-code-action,settings:(permissions|enableallprojectmcpservers|enabledmcpjsonservers|disabledmcpjsonservers|sandbox|mcpservers),Agent Permissions & Tools
+anthropics/claude-code-action,use_bedrock|use_vertex|use_foundry|anthropic_base_url|anthropic_bedrock_base_url|anthropic_vertex_project_id|cloud_ml_region|aws_region|claude_code_use_bedrock|claude_code_use_vertex,LLM Service Settings
+anthropics/claude-code-action,use_sticky_comment|track_progress|include_fix_links|use_commit_signing|base_branch|branch_prefix|branch_name_template|display_report|classify_inline_comments,Output Settings
+anthropics/claude-code-action,claude_args:(outputformat|jsonschema|includepartialmessages)|settings:(includecoauthoredby|outputstyle|attribution),Output Settings
+anthropics/claude-code-action,bot_id|bot_name|path_to_claude_code_executable|path_to_bun_executable|show_full_output|claude_env|claude_args|settings,Others
+anthropics/claude-code-action,claude_args:(debug|verbose|settings)|settings:(env|hooks|cleanupperioddays|statusline),Others
+anthropics/claude-code-action,otel_.+|claude_code_enable_telemetry|claude_code_enhanced_telemetry_beta|disable_telemetry|disable_error_reporting|claude_code_disable_nonessential_traffic|claude_code_disable_experimental_betas|disable_prompt_caching|api_timeout_ms,Others
+openai/codex-action,allow[-_]users|allow[-_]bots|allow[-_]bot[-_]users,Task Triggers & Modes
+openai/codex-action,prompt|prompt[-_]file,Prompt Customization
+openai/codex-action,model|codex[-_]args:(model|m|c/model),LLM Selection
+openai/codex-action,effort|codex[-_]args:c/(model_reasoning_effort|model_reasoning_summary|model_verbosity|model_max_output_tokens|reasoning/effort),LLM Hyperparameters
+openai/codex-action,sandbox|safety[-_]strategy|codex[-_]user|permission[-_]profile,Agent Permissions & Tools
+openai/codex-action,codex[-_]args:(sandbox|s|fullauto|dangerouslybypassapprovalsandsandbox|yolo|search|adddir|c/web_search|c/web_search_request),Agent Permissions & Tools
+openai/codex-action,codex[-_]args:c/(sandbox_mode|approval_policy|sandbox_workspace_write/.*|mcp_servers/.*|tools/.*|shell_environment_policy/.*),Agent Permissions & Tools
+openai/codex-action,responses[-_]api[-_]endpoint|codex[-_]args:(oss|ossprovider|c/model_provider|c/model_providers/.*),LLM Service Settings
+openai/codex-action,output[-_]file|output[-_]schema|output[-_]schema[-_]file|codex[-_]args:(outputschema|json|outputlastmessage|o),Output Settings
+openai/codex-action,codex[-_]args:(image|i),Input Settings
+openai/codex-action,working[-_]directory|codex[-_]version|codex[-_]home|codex[-_]args|codex[-_]args:(skipgitrepocheck|profile|p|cd|ephemeral),Others
+google-github-actions/run-gemini-cli,gcp_workload_identity_provider|gcp_service_account,required
+google-github-actions/run-gemini-cli,gcp_project_id|gcp_location|use_vertex_ai|use_gemini_code_assist|gcp_token_format|gcp_access_token_scopes|google_cloud_project|google_cloud_location|google_genai_use_vertexai|google_genai_use_gca,LLM Service Settings
+google-github-actions/run-gemini-cli,gemini_model|settings:model|settings:model/(name|model)|gemini_args:(model|m),LLM Selection
+google-github-actions/run-gemini-cli,settings:(maxsessionturns|model/maxsessionturns|model/thinkinglevel),LLM Hyperparameters
+google-github-actions/run-gemini-cli,prompt,Prompt Customization
+google-github-actions/run-gemini-cli,extensions|settings:(tools|coretools|excludetools|allowedtools|mcpservers|mcp|sandbox|autoaccept|security|allowmcpservers|excludemcpservers)|gemini_cli_trust_workspace|gemini_cli_auto_approve,Agent Permissions & Tools
+google-github-actions/run-gemini-cli,gemini_args:(yolo|y|approvalmode|sandbox|s|allowedtools|allowedmcpservernames|extensions|e|includedirectories),Agent Permissions & Tools
+google-github-actions/run-gemini-cli,settings:(context|contextfilename),Prompt Context Augmentation
+google-github-actions/run-gemini-cli,gemini_cli_version|gemini_debug|upload_artifacts|use_pnpm|workflow_name|settings|gemini_args|settings:(telemetry|general|ui|usagestatisticsenabled|privacy|checkpointing)|gemini_args:(debug|d|outputformat|o),Others
+anc95/ChatGPT-CodeReview,max_patch_length|ignore_patterns|include_patterns,Input Settings
+anc95/ChatGPT-CodeReview,azure_api_version|openai_api_endpoint,LLM Service Settings
+anc95/ChatGPT-CodeReview,model|azure_deployment,LLM Selection
+anc95/ChatGPT-CodeReview,top_p|temperature|max_tokens,LLM Hyperparameters
+anc95/ChatGPT-CodeReview,prompt,Prompt Customization
+anc95/ChatGPT-CodeReview,language|nlp_language,Prompt Context Augmentation
+anc95/ChatGPT-CodeReview,use_github_models,LLM Service Settings
+anc95/ChatGPT-CodeReview,log_level,Others
+The-PR-Agent/pr-agent,github_action(_config)?\.enable_output,Output Settings
+The-PR-Agent/pr-agent,github_action(_config)?\..+,Task Triggers & Modes
+The-PR-Agent/pr-agent,config\.(model|model_weak|model_reasoning|model_turbo|fallback_models),LLM Selection
+The-PR-Agent/pr-agent,config\.(temperature|custom_model_max_tokens|max_model_tokens|max_output_tokens|reasoning_effort|seed),LLM Hyperparameters
+The-PR-Agent/pr-agent,(openai|azure|azure_ad|litellm|ollama|vertexai|aws|bedrock|huggingface|anthropic|gemini|google_ai_studio|openrouter|deepseek|groq|xai|mistral|watsonx)\..+,LLM Service Settings
+The-PR-Agent/pr-agent,openai_(api_base|base_url)|aws_region_name|aws_use_imds|vertexai_(location|project),LLM Service Settings
+The-PR-Agent/pr-agent,.+\.extra_instructions,Prompt Customization
+The-PR-Agent/pr-agent,config\.(response_language|language|repo_context_files|repo_context_max_lines|repo_context_from_default_branch),Prompt Context Augmentation
+The-PR-Agent/pr-agent,ignore\..+|config\.(patch_extra_lines_before|patch_extra_lines_after|large_patch_policy|max_description_tokens|max_commits_tokens|enable_large_pr_handling),Input Settings
+The-PR-Agent/pr-agent,config\.(publish_output|publish_output_progress|publish_output_no_suggestions|persistent_inline_comments)|pr_(reviewer|code_suggestions|description|update_changelog|add_docs|questions|test|improve_component|similar_issue|help|help_docs|generate_labels|custom_labels)\..+,Output Settings
+The-PR-Agent/pr-agent,config\.(verbosity_level|log_level|ai_timeout|git_provider|output_relevant_configurations|config_branch|extra_config_url|retry_same_model_on_timeout|propagate_tool_errors)|pr_agent_config_branch|pr_agent_extra_config_url|num_retries,Others
+(all),(?:.*[_.\-])?(?:api[_\-]?key|key|token|secret|password|private[_\-]key|signing[_\-]key|credentials?|access[_\-]key[_\-]id),required

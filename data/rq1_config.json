@@ -1,0 +1,91 @@
+{
+  "settings": {
+    "agent_env_category": "Prompt Context Augmentation",
+    "actions": null,
+    "categories": [
+      "Task Triggers & Modes",
+      "Input Settings",
+      "LLM Service Settings",
+      "LLM Selection",
+      "LLM Hyperparameters",
+      "Prompt Customization",
+      "Prompt Context Augmentation",
+      "Output Settings",
+      "Others",
+      "Agent Permissions & Tools"
+    ],
+    "history_page": 100,
+    "max_history_pages": 30,
+    "action_refs_checked": {
+      "anthropics/claude-code-action": [
+        "v1",
+        "bbf0250c9672175517039bce8e01e0ec1dfc7b23",
+        "beta",
+        "d305b0f28abc435c6c13fb5a49abec683fbfc74f",
+        "main"
+      ],
+      "openai/codex-action": [
+        "v1",
+        "86365089eb2b84e0a8fb0717b304f8bdcb13b20e",
+        "52fe01ec70a42f454c9d2ebd47598f9fd6893d56",
+        "bdf19a4a223ec2549a3e2274a0cf61556bc07675",
+        "main"
+      ],
+      "google-github-actions/run-gemini-cli": [
+        "v0",
+        "f77273f4c914e4bf38440cf36a0369cb64a37489",
+        "v0.1.22",
+        "a3bf79042542528e91937b3a3a6fbc4967ee3c31",
+        "main"
+      ],
+      "anc95/ChatGPT-CodeReview": [
+        "main",
+        "1e3df152c1b85c12da580b206c91ad343460c584"
+      ],
+      "The-PR-Agent/pr-agent": [
+        "main",
+        "e34269a5faca6de7c5ef29b0a8eee417ee3019d0",
+        "981344be2755e303df501e18e3f60b848a188a80",
+        "efdde4afe14aa401a3889012c7f3e9ef3081a430"
+      ]
+    },
+    "package_md5": "93cabf0873330f4d75d570d5bf5f31b0"
+  },
+  "inputs": {
+    "repos": {
+      "path": "../data/top5_actions_repos.csv",
+      "sha256": "bf8cbc3530e12580eaf817fc89ad8f77815c2709e8a349982245ae160c460253"
+    },
+    "mature": {
+      "path": "../data/mature_repos.csv",
+      "sha256": "28bd5caa55c552ee18720b0050bc0096da97179a5f0641d692b303f31a60d993"
+    },
+    "workflows": {
+      "path": "../data/action_workflows.csv",
+      "sha256": "f28246101016007e8bcbf9adab00eed8a86417d9687ad60769d1b5e6a7e64c01"
+    },
+    "prs": {
+      "path": "../data/action_prs.csv",
+      "sha256": "8eabcd78727f261deb2fa2758ff73c9660430feb2f3f13d577f5319da4c90447"
+    }
+  },
+  "workflow_files": 12924,
+  "status": {
+    "ok": 11950,
+    "unavailable": 817,
+    "Action not in file": 143,
+    "unparsable": 14
+  },
+  "snapshot": {
+    "first": "2026-12-23T01:08:45Z",
+    "last": "2026-12-23T01:44:22Z"
+  },
+  "change_status": {
+    "compared": 10747,
+    "unchanged": 1157,
+    "first version unparsable": 46
+  },
+  "paper_check_all_same": true,
+  "api_calls_this_session": 0,
+  "created": "2026-12-23 08:06:45"
+}

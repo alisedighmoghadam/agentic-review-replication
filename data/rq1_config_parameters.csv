@@ -1,0 +1,1829 @@
+action,parameter,via,files,percent of files,category
+The-PR-Agent/pr-agent,GITHUB_TOKEN,env,121,100.0,required
+The-PR-Agent/pr-agent,github_action_config-auto_review,env,79,65.3,Task Triggers & Modes
+The-PR-Agent/pr-agent,github_action_config-auto_describe,env,78,64.5,Task Triggers & Modes
+The-PR-Agent/pr-agent,github_action_config-auto_improve,env,78,64.5,Task Triggers & Modes
+The-PR-Agent/pr-agent,config-model,env,67,55.4,LLM Selection
+The-PR-Agent/pr-agent,config-fallback_models,env,60,49.6,LLM Selection
+The-PR-Agent/pr-agent,github_action_config-pr_actions,env,37,30.6,Task Triggers & Modes
+The-PR-Agent/pr-agent,OPENAI_KEY,env,35,28.9,required
+The-PR-Agent/pr-agent,config-custom_model_max_tokens,env,34,28.1,LLM Hyperparameters
+The-PR-Agent/pr-agent,GOOGLE_AI_STUDIO-GEMINI_API_KEY,env,29,24.0,required
+The-PR-Agent/pr-agent,pr_reviewer-extra_instructions,env,19,15.7,Prompt Customization
+The-PR-Agent/pr-agent,CONFIG__MODEL,env,18,14.9,LLM Selection
+The-PR-Agent/pr-agent,config-max_model_tokens,env,16,13.2,LLM Hyperparameters
+The-PR-Agent/pr-agent,CONFIG__FALLBACK_MODELS,env,15,12.4,LLM Selection
+The-PR-Agent/pr-agent,CONFIG__CUSTOM_MODEL_MAX_TOKENS,env,14,11.6,LLM Hyperparameters
+The-PR-Agent/pr-agent,OPENAI__API_BASE,env,14,11.6,LLM Service Settings
+The-PR-Agent/pr-agent,github_action_config-handle_push_trigger,env,14,11.6,Task Triggers & Modes
+The-PR-Agent/pr-agent,OPENROUTER__KEY,env,12,9.9,required
+The-PR-Agent/pr-agent,config-ai_timeout,env,12,9.9,Others
+The-PR-Agent/pr-agent,OPENAI-API_BASE,env,11,9.1,LLM Service Settings
+The-PR-Agent/pr-agent,OPENAI__KEY,env,11,9.1,required
+The-PR-Agent/pr-agent,config-response_language,env,11,9.1,Prompt Context Augmentation
+The-PR-Agent/pr-agent,CONFIG-MODEL,env,10,8.3,LLM Selection
+The-PR-Agent/pr-agent,pr_code_suggestions-commitable_code_suggestions,env,9,7.4,Output Settings
+The-PR-Agent/pr-agent,CONFIG-FALLBACK_MODELS,env,8,6.6,LLM Selection
+The-PR-Agent/pr-agent,GITHUB_ACTION_CONFIG-AUTO_IMPROVE,env,8,6.6,Task Triggers & Modes
+The-PR-Agent/pr-agent,OPENAI_API_BASE,env,8,6.6,LLM Service Settings
+The-PR-Agent/pr-agent,OPENROUTER_API_KEY,env,8,6.6,required
+The-PR-Agent/pr-agent,config-reasoning_effort,env,8,6.6,LLM Hyperparameters
+The-PR-Agent/pr-agent,github_action_config-push_commands,env,8,6.6,Task Triggers & Modes
+The-PR-Agent/pr-agent,pr_reviewer-num_max_findings,env,8,6.6,Output Settings
+The-PR-Agent/pr-agent,GITHUB_ACTION_CONFIG-AUTO_DESCRIBE,env,7,5.8,Task Triggers & Modes
+The-PR-Agent/pr-agent,DEEPSEEK_API_KEY,env,6,5.0,required
+The-PR-Agent/pr-agent,GEMINI_API_KEY,env,6,5.0,required
+The-PR-Agent/pr-agent,OPENAI-KEY,env,6,5.0,required
+The-PR-Agent/pr-agent,pr_code_suggestions-extra_instructions,env,6,5.0,Prompt Customization
+The-PR-Agent/pr-agent,pr_code_suggestions-suggestions_score_threshold,env,6,5.0,Output Settings
+The-PR-Agent/pr-agent,pr_reviewer-require_tests_review,env,6,5.0,Output Settings
+The-PR-Agent/pr-agent,CONFIG__AI_TIMEOUT,env,5,4.1,Others
+The-PR-Agent/pr-agent,GITHUB_ACTION_CONFIG-AUTO_REVIEW,env,5,4.1,Task Triggers & Modes
+The-PR-Agent/pr-agent,PR_AGENT_CONFIG_BRANCH,env,5,4.1,Others
+The-PR-Agent/pr-agent,pr_description-enable_pr_diagram,env,5,4.1,Output Settings
+The-PR-Agent/pr-agent,pr_description-extra_instructions,env,5,4.1,Prompt Customization
+The-PR-Agent/pr-agent,ANTHROPIC-KEY,env,4,3.3,required
+The-PR-Agent/pr-agent,CONFIG-CUSTOM_MODEL_MAX_TOKENS,env,4,3.3,LLM Hyperparameters
+The-PR-Agent/pr-agent,CONFIG__MODEL_REASONING,env,4,3.3,LLM Selection
+The-PR-Agent/pr-agent,CONFIG__MODEL_WEAK,env,4,3.3,LLM Selection
+The-PR-Agent/pr-agent,DEEPSEEK-KEY,env,4,3.3,required
+The-PR-Agent/pr-agent,GITHUB_ACTION_CONFIG__AUTO_DESCRIBE,env,4,3.3,Task Triggers & Modes
+The-PR-Agent/pr-agent,GITHUB_ACTION_CONFIG__AUTO_IMPROVE,env,4,3.3,Task Triggers & Modes
+The-PR-Agent/pr-agent,GITHUB_ACTION_CONFIG__AUTO_REVIEW,env,4,3.3,Task Triggers & Modes
+The-PR-Agent/pr-agent,config-additional_reasoning_effort_models,env,4,3.3,not in the map
+The-PR-Agent/pr-agent,config-restricted_mode,env,4,3.3,not in the map
+The-PR-Agent/pr-agent,pr_code_suggestions-max_number_of_calls,env,4,3.3,Output Settings
+The-PR-Agent/pr-agent,pr_code_suggestions-num_code_suggestions,env,4,3.3,Output Settings
+The-PR-Agent/pr-agent,pr_description-publish_labels,env,4,3.3,Output Settings
+The-PR-Agent/pr-agent,pr_reviewer-inline_key_issues,env,4,3.3,Output Settings
+The-PR-Agent/pr-agent,pr_reviewer-require_security_review,env,4,3.3,Output Settings
+The-PR-Agent/pr-agent,CONFIG-MAX_MODEL_TOKENS,env,3,2.5,LLM Hyperparameters
+The-PR-Agent/pr-agent,CONFIG__MAX_MODEL_TOKENS,env,3,2.5,LLM Hyperparameters
+The-PR-Agent/pr-agent,GITHUB_ACTION_CONFIG__HANDLE_PUSH_TRIGGER,env,3,2.5,Task Triggers & Modes
+The-PR-Agent/pr-agent,OPENAI_API_KEY,env,3,2.5,required
+The-PR-Agent/pr-agent,OPENAI_BASE_URL,env,3,2.5,LLM Service Settings
+The-PR-Agent/pr-agent,OPENROUTER-KEY,env,3,2.5,required
+The-PR-Agent/pr-agent,config-max_output_tokens,env,3,2.5,LLM Hyperparameters
+The-PR-Agent/pr-agent,config-model_weak,env,3,2.5,LLM Selection
+The-PR-Agent/pr-agent,config-propagate_tool_errors,env,3,2.5,Others
+The-PR-Agent/pr-agent,config-repo_context_files,env,3,2.5,Prompt Context Augmentation
+The-PR-Agent/pr-agent,config-temperature,env,3,2.5,LLM Hyperparameters
+The-PR-Agent/pr-agent,github_action_config-enable_output,env,3,2.5,Output Settings
+The-PR-Agent/pr-agent,pr_code_suggestions-num_code_suggestions_per_chunk,env,3,2.5,Output Settings
+The-PR-Agent/pr-agent,pr_code_suggestions-parallel_calls,env,3,2.5,Output Settings
+The-PR-Agent/pr-agent,pr_description-generate_ai_title,env,3,2.5,Output Settings
+The-PR-Agent/pr-agent,pr_reviewer-num_code_suggestions,env,3,2.5,Output Settings
+The-PR-Agent/pr-agent,CONFIG-MODEL_TURBO,env,2,1.7,LLM Selection
+The-PR-Agent/pr-agent,CONFIG__REASONING_EFFORT,env,2,1.7,LLM Hyperparameters
+The-PR-Agent/pr-agent,DEEPSEEK_KEY,env,2,1.7,required
+The-PR-Agent/pr-agent,GITHUB_ACTION_CONFIG-HANDLE_PUSH_TRIGGER,env,2,1.7,Task Triggers & Modes
+The-PR-Agent/pr-agent,GITHUB_ACTION_CONFIG-PUSH_COMMANDS,env,2,1.7,Task Triggers & Modes
+The-PR-Agent/pr-agent,GITHUB_ACTION_CONFIG__PUSH_COMMANDS,env,2,1.7,Task Triggers & Modes
+The-PR-Agent/pr-agent,GOOGLE_AI_STUDIO__GEMINI_API_KEY,env,2,1.7,required
+The-PR-Agent/pr-agent,GOOGLE_API_KEY,env,2,1.7,required
+The-PR-Agent/pr-agent,LITELLM-EXTRA_HEADERS,env,2,1.7,LLM Service Settings
+The-PR-Agent/pr-agent,PR_REVIEWER-EXTRA_INSTRUCTIONS,env,2,1.7,Prompt Customization
+The-PR-Agent/pr-agent,PR_REVIEWER-NUM_CODE_SUGGESTIONS,env,2,1.7,Output Settings
+The-PR-Agent/pr-agent,PR_REVIEWER-PERSISTENT_COMMENT,env,2,1.7,Output Settings
+The-PR-Agent/pr-agent,PR_REVIEWER-REQUIRE_TESTS_REVIEW,env,2,1.7,Output Settings
+The-PR-Agent/pr-agent,PR_REVIEWER__EXTRA_INSTRUCTIONS,env,2,1.7,Prompt Customization
+The-PR-Agent/pr-agent,config-retry_same_model_on_timeout,env,2,1.7,Others
+The-PR-Agent/pr-agent,config-verbosity_level,env,2,1.7,Others
+The-PR-Agent/pr-agent,openrouter-key,env,2,1.7,required
+The-PR-Agent/pr-agent,openrouter__key,env,2,1.7,required
+The-PR-Agent/pr-agent,pr_code_suggestions-demand_code_suggestions_self_review,env,2,1.7,Output Settings
+The-PR-Agent/pr-agent,pr_code_suggestions-persistent_comment,env,2,1.7,Output Settings
+The-PR-Agent/pr-agent,pr_description-add_original_user_description,env,2,1.7,Output Settings
+The-PR-Agent/pr-agent,pr_description-enable_semantic_files_types,env,2,1.7,Output Settings
+The-PR-Agent/pr-agent,pr_description-include_generated_by_header,env,2,1.7,Output Settings
+The-PR-Agent/pr-agent,pr_description-publish_description_as_comment,env,2,1.7,Output Settings
+The-PR-Agent/pr-agent,pr_reviewer-enable_large_pr_chunking,env,2,1.7,Output Settings
+The-PR-Agent/pr-agent,pr_reviewer-enable_review_labels_effort,env,2,1.7,Output Settings
+The-PR-Agent/pr-agent,pr_reviewer-enable_review_labels_security,env,2,1.7,Output Settings
+The-PR-Agent/pr-agent,pr_reviewer-enable_review_score,env,2,1.7,Output Settings
+The-PR-Agent/pr-agent,pr_reviewer-max_number_of_calls,env,2,1.7,Output Settings
+The-PR-Agent/pr-agent,pr_reviewer-persistent_comment,env,2,1.7,Output Settings
+The-PR-Agent/pr-agent,pr_reviewer-require_estimate_effort_to_review,env,2,1.7,Output Settings
+The-PR-Agent/pr-agent,pr_reviewer-require_merge_recommendation,env,2,1.7,Output Settings
+The-PR-Agent/pr-agent,pr_reviewer-require_score_review,env,2,1.7,Output Settings
+The-PR-Agent/pr-agent,ANTHROPIC__KEY,env,1,0.8,required
+The-PR-Agent/pr-agent,AWS_REGION_NAME,env,1,0.8,LLM Service Settings
+The-PR-Agent/pr-agent,AWS_USE_IMDS,env,1,0.8,LLM Service Settings
+The-PR-Agent/pr-agent,CONFIG-ANALYZE_TEMPLATES,env,1,0.8,not in the map
+The-PR-Agent/pr-agent,CONFIG-PROPAGATE_TOOL_ERRORS,env,1,0.8,Others
+The-PR-Agent/pr-agent,CONFIG-REASONING_EFFORT,env,1,0.8,LLM Hyperparameters
+The-PR-Agent/pr-agent,CONFIG-REPO_CONTEXT_FILES,env,1,0.8,Prompt Context Augmentation
+The-PR-Agent/pr-agent,CONFIG-RESPONSE_LANGUAGE,env,1,0.8,Prompt Context Augmentation
+The-PR-Agent/pr-agent,CONFIG_PATH,env,1,0.8,not in the map
+The-PR-Agent/pr-agent,CONFIG__ADDITIONAL_REASONING_EFFORT_MODELS,env,1,0.8,not in the map
+The-PR-Agent/pr-agent,CONFIG__CONFIG_BRANCH,env,1,0.8,Others
+The-PR-Agent/pr-agent,CONFIG__MAX_OUTPUT_TOKENS,env,1,0.8,LLM Hyperparameters
+The-PR-Agent/pr-agent,CONFIG__NO_TEMPERATURE_MODELS,env,1,0.8,not in the map
+The-PR-Agent/pr-agent,CONFIG__RESPONSE_LANGUAGE,env,1,0.8,Prompt Context Augmentation
+The-PR-Agent/pr-agent,DEEPSEEK_API_BASE,env,1,0.8,not in the map
+The-PR-Agent/pr-agent,GEMINI_KEY,env,1,0.8,required
+The-PR-Agent/pr-agent,GITHUB_ACTION_CONFIG-PR_ACTIONS,env,1,0.8,Task Triggers & Modes
+The-PR-Agent/pr-agent,GITHUB_ACTION_CONFIG-PR_REVIEWER_ENABLE_REVIEW,env,1,0.8,Task Triggers & Modes
+The-PR-Agent/pr-agent,GITHUB_ACTION_CONFIG-PR_REVIEWER_RUN_ON_Synchronize,env,1,0.8,Task Triggers & Modes
+The-PR-Agent/pr-agent,GITHUB_ACTION_CONFIG-PUSH_REMOTE_ORIGIN,env,1,0.8,Task Triggers & Modes
+The-PR-Agent/pr-agent,GITHUB_ACTION_CONFIG-PUSH_TRIGGER_IGNORE_MERGE_COMMITS,env,1,0.8,Task Triggers & Modes
+The-PR-Agent/pr-agent,GITHUB_ACTION_CONFIG__PR_ACTIONS,env,1,0.8,Task Triggers & Modes
+The-PR-Agent/pr-agent,GITHUB_ACTION_CONFIG__PUSH_TRIGGER_IGNORE_MERGE_COMMITS,env,1,0.8,Task Triggers & Modes
+The-PR-Agent/pr-agent,GROQ-KEY,env,1,0.8,required
+The-PR-Agent/pr-agent,GROQ_API_KEY,env,1,0.8,required
+The-PR-Agent/pr-agent,IGNORE__GLOB,env,1,0.8,Input Settings
+The-PR-Agent/pr-agent,LITELLM__EXTRA_HEADERS,env,1,0.8,LLM Service Settings
+The-PR-Agent/pr-agent,MISTRAL__KEY,env,1,0.8,required
+The-PR-Agent/pr-agent,NUM_RETRIES,env,1,0.8,Others
+The-PR-Agent/pr-agent,NVIDIA_NIM_API_BASE,env,1,0.8,not in the map
+The-PR-Agent/pr-agent,NVIDIA_NIM_API_KEY,env,1,0.8,required
+The-PR-Agent/pr-agent,OPENAI__API_TYPE,env,1,0.8,LLM Service Settings
+The-PR-Agent/pr-agent,OPENROUTER__API_BASE,env,1,0.8,LLM Service Settings
+The-PR-Agent/pr-agent,OPENROUTER__API_KEY,env,1,0.8,required
+The-PR-Agent/pr-agent,PR_AGENT-MODEL,env,1,0.8,not in the map
+The-PR-Agent/pr-agent,PR_CODE_SUGGESTIONS-NUM_CODE_SUGGESTIONS,env,1,0.8,Output Settings
+The-PR-Agent/pr-agent,PR_CODE_SUGGESTIONS-RANK_SUGGESTIONS,env,1,0.8,Output Settings
+The-PR-Agent/pr-agent,PR_CODE_SUGGESTIONS__COMMITABLE_CODE_SUGGESTIONS,env,1,0.8,Output Settings
+The-PR-Agent/pr-agent,PR_CODE_SUGGESTIONS__EXTRA_INSTRUCTIONS,env,1,0.8,Prompt Customization
+The-PR-Agent/pr-agent,PR_DESCRIPTION-MAX_TOKENS_PER_MODEL,env,1,0.8,Output Settings
+The-PR-Agent/pr-agent,PR_DESCRIPTION__PUBLISH_DESCRIPTION_AS_COMMENT,env,1,0.8,Output Settings
+The-PR-Agent/pr-agent,PR_REVIEWER-INLINE_CODE_COMMENTS,env,1,0.8,Output Settings
+The-PR-Agent/pr-agent,PR_REVIEWER-REQUIRE_ESTIMATE_EFFORT_TO_REVIEW,env,1,0.8,Output Settings
+The-PR-Agent/pr-agent,PR_REVIEWER-REQUIRE_FOCUSED_REVIEW,env,1,0.8,Output Settings
+The-PR-Agent/pr-agent,PR_REVIEWER-REQUIRE_SCORE_REVIEW,env,1,0.8,Output Settings
+The-PR-Agent/pr-agent,PR_REVIEWER-REQUIRE_SECURITY_REVIEW,env,1,0.8,Output Settings
+The-PR-Agent/pr-agent,PR_REVIEWER__INLINE_CODE_COMMENTS,env,1,0.8,Output Settings
+The-PR-Agent/pr-agent,PR_REVIEWER__INLINE_KEY_ISSUES,env,1,0.8,Output Settings
+The-PR-Agent/pr-agent,ZAI_API_BASE,env,1,0.8,not in the map
+The-PR-Agent/pr-agent,ZAI__KEY,env,1,0.8,required
+The-PR-Agent/pr-agent,artifact_instructions,with,1,0.8,not in the map
+The-PR-Agent/pr-agent,artifact_path,with,1,0.8,not in the map
+The-PR-Agent/pr-agent,aws-AWS_ACCESS_KEY_ID,env,1,0.8,required
+The-PR-Agent/pr-agent,aws-AWS_REGION_NAME,env,1,0.8,LLM Service Settings
+The-PR-Agent/pr-agent,aws-AWS_SECRET_ACCESS_KEY,env,1,0.8,required
+The-PR-Agent/pr-agent,config-allow_dynamic_context,env,1,0.8,not in the map
+The-PR-Agent/pr-agent,config-enable_claude_extended_thinking,env,1,0.8,not in the map
+The-PR-Agent/pr-agent,config-extended_thinking_budget_tokens,env,1,0.8,not in the map
+The-PR-Agent/pr-agent,config-extended_thinking_max_output_tokens,env,1,0.8,not in the map
+The-PR-Agent/pr-agent,config-language,env,1,0.8,Prompt Context Augmentation
+The-PR-Agent/pr-agent,config-large_patch_policy,env,1,0.8,Input Settings
+The-PR-Agent/pr-agent,config-max_commits_tokens,env,1,0.8,Input Settings
+The-PR-Agent/pr-agent,config-max_description_tokens,env,1,0.8,Input Settings
+The-PR-Agent/pr-agent,config-model_turbo,env,1,0.8,LLM Selection
+The-PR-Agent/pr-agent,config-output_run_details,env,1,0.8,not in the map
+The-PR-Agent/pr-agent,config-patch_extra_lines_after,env,1,0.8,Input Settings
+The-PR-Agent/pr-agent,config-persistent_inline_comments,env,1,0.8,Output Settings
+The-PR-Agent/pr-agent,config-publish_output,env,1,0.8,Output Settings
+The-PR-Agent/pr-agent,config-publish_output_progress,env,1,0.8,Output Settings
+The-PR-Agent/pr-agent,config-repo_context_from_default_branch,env,1,0.8,Prompt Context Augmentation
+The-PR-Agent/pr-agent,config-use_global_settings_file,env,1,0.8,not in the map
+The-PR-Agent/pr-agent,config-use_repo_settings_file,env,1,0.8,not in the map
+The-PR-Agent/pr-agent,config-use_wiki_settings_file,env,1,0.8,not in the map
+The-PR-Agent/pr-agent,config__fallback_models,env,1,0.8,LLM Selection
+The-PR-Agent/pr-agent,config__model,env,1,0.8,LLM Selection
+The-PR-Agent/pr-agent,deepseek-key,env,1,0.8,required
+The-PR-Agent/pr-agent,github-publish_inline_comments_fallback_with_verification,env,1,0.8,not in the map
+The-PR-Agent/pr-agent,github-try_fix_invalid_inline_comments,env,1,0.8,not in the map
+The-PR-Agent/pr-agent,github_action_config-push_trigger_ignore_bot_commits,env,1,0.8,Task Triggers & Modes
+The-PR-Agent/pr-agent,github_action_config-push_trigger_ignore_merge_commits,env,1,0.8,Task Triggers & Modes
+The-PR-Agent/pr-agent,github_app-handle_push_trigger,env,1,0.8,not in the map
+The-PR-Agent/pr-agent,github_app-push_commands,env,1,0.8,not in the map
+The-PR-Agent/pr-agent,litellm-custom_llm_provider,env,1,0.8,LLM Service Settings
+The-PR-Agent/pr-agent,litellm-drop_params,env,1,0.8,LLM Service Settings
+The-PR-Agent/pr-agent,litellm-force_streaming_api_base_substrings,env,1,0.8,LLM Service Settings
+The-PR-Agent/pr-agent,litellm-force_streaming_custom_llm_provider,env,1,0.8,LLM Service Settings
+The-PR-Agent/pr-agent,openai-api_base,env,1,0.8,LLM Service Settings
+The-PR-Agent/pr-agent,openrouter-reasoning_effort,env,1,0.8,LLM Service Settings
+The-PR-Agent/pr-agent,pr_add_docs-docs_style,env,1,0.8,Output Settings
+The-PR-Agent/pr-agent,pr_add_docs-extra_instructions,env,1,0.8,Prompt Customization
+The-PR-Agent/pr-agent,pr_code_suggestions-auto_extended_mode,env,1,0.8,Output Settings
+The-PR-Agent/pr-agent,pr_code_suggestions-committable_code_suggestions,env,1,0.8,Output Settings
+The-PR-Agent/pr-agent,pr_code_suggestions-enable_chat_text,env,1,0.8,Output Settings
+The-PR-Agent/pr-agent,pr_code_suggestions-focus_only_on_problems,env,1,0.8,Output Settings
+The-PR-Agent/pr-agent,pr_description-collapsible_file_list,env,1,0.8,Output Settings
+The-PR-Agent/pr-agent,pr_description-enable_large_pr_handling,env,1,0.8,Output Settings
+The-PR-Agent/pr-agent,pr_description-enable_pr_type,env,1,0.8,Output Settings
+The-PR-Agent/pr-agent,pr_description-max_ai_calls,env,1,0.8,Output Settings
+The-PR-Agent/pr-agent,pr_description-publish_description_as_comment_persistent,env,1,0.8,Output Settings
+The-PR-Agent/pr-agent,pr_description-use_bullet_points,env,1,0.8,Output Settings
+The-PR-Agent/pr-agent,pr_description-use_description_markers,env,1,0.8,Output Settings
+The-PR-Agent/pr-agent,pr_reviewer-enable_help_text,env,1,0.8,Output Settings
+The-PR-Agent/pr-agent,pr_reviewer-enable_review_coverage_footer,env,1,0.8,Output Settings
+The-PR-Agent/pr-agent,pr_reviewer-inline_code_comments,env,1,0.8,Output Settings
+The-PR-Agent/pr-agent,vertexai-vertex_location,env,1,0.8,LLM Service Settings
+The-PR-Agent/pr-agent,vertexai-vertex_project,env,1,0.8,LLM Service Settings
+anc95/ChatGPT-CodeReview,GITHUB_TOKEN,env,117,98.3,required
+anc95/ChatGPT-CodeReview,OPENAI_API_KEY,env,117,98.3,required
+anc95/ChatGPT-CodeReview,LANGUAGE,env,95,79.8,Prompt Context Augmentation
+anc95/ChatGPT-CodeReview,MODEL,env,83,69.7,LLM Selection
+anc95/ChatGPT-CodeReview,OPENAI_API_ENDPOINT,env,51,42.9,LLM Service Settings
+anc95/ChatGPT-CodeReview,temperature,env,46,38.7,LLM Hyperparameters
+anc95/ChatGPT-CodeReview,top_p,env,45,37.8,LLM Hyperparameters
+anc95/ChatGPT-CodeReview,PROMPT,env,39,32.8,Prompt Customization
+anc95/ChatGPT-CodeReview,max_tokens,env,35,29.4,LLM Hyperparameters
+anc95/ChatGPT-CodeReview,MAX_PATCH_LENGTH,env,32,26.9,Input Settings
+anc95/ChatGPT-CodeReview,IGNORE_PATTERNS,env,7,5.9,Input Settings
+anc95/ChatGPT-CodeReview,INCLUDE_PATTERNS,env,2,1.7,Input Settings
+anc95/ChatGPT-CodeReview,AZURE_API_VERSION,env,1,0.8,LLM Service Settings
+anc95/ChatGPT-CodeReview,AZURE_DEPLOYMENT,env,1,0.8,LLM Selection
+anc95/ChatGPT-CodeReview,GITHUB_TOKEN,with,1,0.8,required
+anc95/ChatGPT-CodeReview,LOG_LEVEL,env,1,0.8,Others
+anc95/ChatGPT-CodeReview,STRICTNESS,env,1,0.8,not in the map
+anc95/ChatGPT-CodeReview,USE_GITHUB_MODELS,env,1,0.8,LLM Service Settings
+anc95/ChatGPT-CodeReview,language,with,1,0.8,Prompt Context Augmentation
+anc95/ChatGPT-CodeReview,prompt,env,1,0.8,Prompt Customization
+anthropics/claude-code-action,claude_code_oauth_token,with,7826,72.4,required
+anthropics/claude-code-action,prompt,with,7038,65.1,Prompt Customization
+anthropics/claude-code-action,claude_args:allowedtools,with,6091,56.4,Agent Permissions & Tools
+anthropics/claude-code-action,claude_args:model,with,3684,34.1,LLM Selection
+anthropics/claude-code-action,claude_args:maxturns,with,3078,28.5,LLM Hyperparameters
+anthropics/claude-code-action,anthropic_api_key,with,3046,28.2,required
+anthropics/claude-code-action,github_token,with,2847,26.4,required
+anthropics/claude-code-action,additional_permissions,with,2640,24.4,Agent Permissions & Tools
+anthropics/claude-code-action,allowed_bots,with,1652,15.3,Task Triggers & Modes
+anthropics/claude-code-action,plugins,with,1306,12.1,Agent Permissions & Tools
+anthropics/claude-code-action,plugin_marketplaces,with,1302,12.1,Agent Permissions & Tools
+anthropics/claude-code-action,claude_args:disallowedtools,with,967,9.0,Agent Permissions & Tools
+anthropics/claude-code-action,track_progress,with,944,8.7,Output Settings
+anthropics/claude-code-action,show_full_output,with,873,8.1,Others
+anthropics/claude-code-action,GH_TOKEN,env,670,6.2,required
+anthropics/claude-code-action,claude_args:permissionmode,with,515,4.8,Agent Permissions & Tools
+anthropics/claude-code-action,claude_args:jsonschema,with,488,4.5,Output Settings
+anthropics/claude-code-action,claude_args:appendsystemprompt,with,473,4.4,Prompt Customization
+anthropics/claude-code-action,claude_args:effort,with,468,4.3,LLM Hyperparameters
+anthropics/claude-code-action,use_sticky_comment,with,397,3.7,Output Settings
+anthropics/claude-code-action,allowed_non_write_users,with,326,3.0,Task Triggers & Modes
+anthropics/claude-code-action,ANTHROPIC_BASE_URL,env,287,2.7,LLM Service Settings
+anthropics/claude-code-action,trigger_phrase,with,275,2.5,Task Triggers & Modes
+anthropics/claude-code-action,direct_prompt,with,263,2.4,Prompt Customization
+anthropics/claude-code-action,display_report,with,263,2.4,Output Settings
+anthropics/claude-code-action,allowed_tools,with,262,2.4,Agent Permissions & Tools
+anthropics/claude-code-action,model,with,208,1.9,LLM Selection
+anthropics/claude-code-action,use_bedrock,with,186,1.7,LLM Service Settings
+anthropics/claude-code-action,CLAUDE_CODE_DISABLE_BACKGROUND_TASKS,env,183,1.7,Agent Permissions & Tools
+anthropics/claude-code-action,claude_args:dangerouslyskippermissions,with,182,1.7,Agent Permissions & Tools
+anthropics/claude-code-action,claude_args:maxbudgetusd,with,175,1.6,LLM Hyperparameters
+anthropics/claude-code-action,claude_args:adddir,with,174,1.6,Agent Permissions & Tools
+anthropics/claude-code-action,claude_args:mcpconfig,with,171,1.6,Agent Permissions & Tools
+anthropics/claude-code-action,path_to_claude_code_executable,with,170,1.6,Others
+anthropics/claude-code-action,timeout_minutes,with,169,1.6,LLM Hyperparameters
+anthropics/claude-code-action,anthropic_federation_rule_id,with,167,1.5,not in the map
+anthropics/claude-code-action,anthropic_organization_id,with,167,1.5,not in the map
+anthropics/claude-code-action,settings:permissions,with,166,1.5,Agent Permissions & Tools
+anthropics/claude-code-action,branch_prefix,with,162,1.5,Output Settings
+anthropics/claude-code-action,anthropic_service_account_id,with,156,1.4,not in the map
+anthropics/claude-code-action,claude_args:settingsources,with,155,1.4,Agent Permissions & Tools
+anthropics/claude-code-action,base_branch,with,154,1.4,Output Settings
+anthropics/claude-code-action,use_commit_signing,with,137,1.3,Output Settings
+anthropics/claude-code-action,claude_args:tools,with,136,1.3,Agent Permissions & Tools
+anthropics/claude-code-action,settings,with,128,1.2,Others
+anthropics/claude-code-action,CLAUDE_CODE_SUBPROCESS_ENV_SCRUB,env,126,1.2,Agent Permissions & Tools
+anthropics/claude-code-action,label_trigger,with,114,1.1,Task Triggers & Modes
+anthropics/claude-code-action,settings:env,with,113,1.0,Others
+anthropics/claude-code-action,include_comments_by_actor,with,112,1.0,not in the map
+anthropics/claude-code-action,bot_name,with,111,1.0,Others
+anthropics/claude-code-action,anthropic_workspace_id,with,108,1.0,not in the map
+anthropics/claude-code-action,bot_id,with,108,1.0,Others
+anthropics/claude-code-action,GITHUB_TOKEN,env,106,1.0,required
+anthropics/claude-code-action,classify_inline_comments,with,103,1.0,Output Settings
+anthropics/claude-code-action,claude_args:fallbackmodel,with,95,0.9,LLM Selection
+anthropics/claude-code-action,claude_args:systemprompt,with,94,0.9,Prompt Customization
+anthropics/claude-code-action,include_fix_links,with,87,0.8,Output Settings
+anthropics/claude-code-action,claude_args:strictmcpconfig,with,86,0.8,Agent Permissions & Tools
+anthropics/claude-code-action,claude_args:settings,with,85,0.8,Others
+anthropics/claude-code-action,custom_instructions,with,84,0.8,Prompt Customization
+anthropics/claude-code-action,PR_NUMBER,env,81,0.7,Prompt Context Augmentation
+anthropics/claude-code-action,path_to_bun_executable,with,78,0.7,Others
+anthropics/claude-code-action,allow_fork_prs,with,74,0.7,not in the map
+anthropics/claude-code-action,settings:hooks,with,72,0.7,Others
+anthropics/claude-code-action,claude_args,with,67,0.6,Others
+anthropics/claude-code-action,ANTHROPIC_DEFAULT_SONNET_MODEL,env,65,0.6,LLM Selection
+anthropics/claude-code-action,ANTHROPIC_DEFAULT_HAIKU_MODEL,env,64,0.6,LLM Selection
+anthropics/claude-code-action,ANTHROPIC_DEFAULT_OPUS_MODEL,env,61,0.6,LLM Selection
+anthropics/claude-code-action,ANTHROPIC_AUTH_TOKEN,env,59,0.5,required
+anthropics/claude-code-action,ANTHROPIC_API_KEY,env,57,0.5,required
+anthropics/claude-code-action,CLAUDE_CODE_OAUTH_TOKEN,env,53,0.5,required
+anthropics/claude-code-action,claude_args:appendsystempromptfile,with,53,0.5,Prompt Customization
+anthropics/claude-code-action,ANTHROPIC_CUSTOM_HEADERS,env,52,0.5,Prompt Context Augmentation
+anthropics/claude-code-action,assignee_trigger,with,48,0.4,Task Triggers & Modes
+anthropics/claude-code-action,ANTHROPIC_MODEL,env,46,0.4,LLM Selection
+anthropics/claude-code-action,mode,with,44,0.4,Task Triggers & Modes
+anthropics/claude-code-action,GH_REPO,env,43,0.4,Prompt Context Augmentation
+anthropics/claude-code-action,restrict_untrusted_prs,with,41,0.4,not in the map
+anthropics/claude-code-action,ISSUE_NUMBER,env,40,0.4,Prompt Context Augmentation
+anthropics/claude-code-action,exclude_comments_by_actor,with,39,0.4,not in the map
+anthropics/claude-code-action,settings:attribution,with,38,0.4,Output Settings
+anthropics/claude-code-action,AWS_REGION,env,37,0.3,LLM Service Settings
+anthropics/claude-code-action,use_vertex,with,35,0.3,LLM Service Settings
+anthropics/claude-code-action,BASH_DEFAULT_TIMEOUT_MS,env,34,0.3,Prompt Context Augmentation
+anthropics/claude-code-action,BASH_MAX_TIMEOUT_MS,env,34,0.3,Prompt Context Augmentation
+anthropics/claude-code-action,max_turns,with,34,0.3,LLM Hyperparameters
+anthropics/claude-code-action,CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC,env,33,0.3,Others
+anthropics/claude-code-action,CLAUDE_CODE_SUBAGENT_MODEL,env,29,0.3,LLM Selection
+anthropics/claude-code-action,AWS_BEARER_TOKEN_BEDROCK,env,28,0.3,Prompt Context Augmentation
+anthropics/claude-code-action,ANTHROPIC_VERTEX_PROJECT_ID,env,27,0.2,LLM Service Settings
+anthropics/claude-code-action,CLOUD_ML_REGION,env,27,0.2,LLM Service Settings
+anthropics/claude-code-action,API_TIMEOUT_MS,env,26,0.2,Others
+anthropics/claude-code-action,claude_env,with,26,0.2,Others
+anthropics/claude-code-action,CLAUDE_CODE_EFFORT_LEVEL,env,25,0.2,Prompt Context Augmentation
+anthropics/claude-code-action,mcp_config,with,24,0.2,Agent Permissions & Tools
+anthropics/claude-code-action,settings:includecoauthoredby,with,20,0.2,Output Settings
+anthropics/claude-code-action,CLAUDE_CODE_DISABLE_EXPERIMENTAL_BETAS,env,19,0.2,Others
+anthropics/claude-code-action,CLAUDE_BRANCH,env,18,0.2,Prompt Context Augmentation
+anthropics/claude-code-action,claude_args:plugindir,with,18,0.2,Agent Permissions & Tools
+anthropics/claude-code-action,settings:disableallhooks,with,18,0.2,not in the map
+anthropics/claude-code-action,CLAUDE_CODE_DISABLE_CLAUDE_MDS,env,17,0.2,Prompt Context Augmentation
+anthropics/claude-code-action,REPO,env,16,0.1,Prompt Context Augmentation
+anthropics/claude-code-action,claude_args:agent,with,16,0.1,not in the map
+anthropics/claude-code-action,CLAUDE_CODE_MAX_OUTPUT_TOKENS,env,15,0.1,LLM Hyperparameters
+anthropics/claude-code-action,claude_args:verbose,with,15,0.1,Others
+anthropics/claude-code-action,prompt_file,with,15,0.1,not in the map
+anthropics/claude-code-action,CLAUDE_CODE_ENABLE_TELEMETRY,env,14,0.1,Others
+anthropics/claude-code-action,OTEL_LOGS_EXPORTER,env,13,0.1,Others
+anthropics/claude-code-action,OTEL_METRICS_EXPORTER,env,13,0.1,Others
+anthropics/claude-code-action,settings:model,with,13,0.1,LLM Selection
+anthropics/claude-code-action,ACTIONS_STEP_DEBUG,env,12,0.1,Prompt Context Augmentation
+anthropics/claude-code-action,ANTHROPIC_SMALL_FAST_MODEL,env,12,0.1,LLM Selection
+anthropics/claude-code-action,BASE_REF,env,12,0.1,Prompt Context Augmentation
+anthropics/claude-code-action,DRY_RUN,env,12,0.1,Prompt Context Augmentation
+anthropics/claude-code-action,branch_name_template,with,12,0.1,Output Settings
+anthropics/claude-code-action,claude_args:restricted,with,12,0.1,not in the map
+anthropics/claude-code-action,DISABLE_PROMPT_CACHING,env,11,0.1,Others
+anthropics/claude-code-action,LANGFUSE_BASE_URL,env,11,0.1,Prompt Context Augmentation
+anthropics/claude-code-action,LANGFUSE_PUBLIC_KEY,env,11,0.1,required
+anthropics/claude-code-action,LANGFUSE_SECRET_KEY,env,11,0.1,required
+anthropics/claude-code-action,NODE_VERSION,env,11,0.1,Prompt Context Augmentation
+anthropics/claude-code-action,OTEL_EXPORTER_OTLP_PROTOCOL,env,11,0.1,Others
+anthropics/claude-code-action,settings:sandbox,with,11,0.1,Agent Permissions & Tools
+anthropics/claude-code-action,CC_LANGFUSE_TRACE_TAGS,env,10,0.1,Prompt Context Augmentation
+anthropics/claude-code-action,CLAUDE_CONFIG_DIR,env,10,0.1,Prompt Context Augmentation
+anthropics/claude-code-action,HEAD_SHA,env,10,0.1,Prompt Context Augmentation
+anthropics/claude-code-action,OPENAI_API_KEY,env,10,0.1,required
+anthropics/claude-code-action,OTEL_EXPORTER_OTLP_ENDPOINT,env,10,0.1,Others
+anthropics/claude-code-action,OTEL_EXPORTER_OTLP_HEADERS,env,10,0.1,Others
+anthropics/claude-code-action,OTEL_RESOURCE_ATTRIBUTES,env,10,0.1,Others
+anthropics/claude-code-action,claude_args:advisor,with,10,0.1,not in the map
+anthropics/claude-code-action,CLAUDE_CODE_SCRIPT_CAPS,env,9,0.1,Prompt Context Augmentation
+anthropics/claude-code-action,DISABLE_UPDATES,env,9,0.1,Prompt Context Augmentation
+anthropics/claude-code-action,OTEL_LOG_TOOL_DETAILS,env,9,0.1,Others
+anthropics/claude-code-action,REPOSITORY,env,9,0.1,Prompt Context Augmentation
+anthropics/claude-code-action,claude_args:disableslashcommands,with,9,0.1,not in the map
+anthropics/claude-code-action,settings:effortlevel,with,9,0.1,not in the map
+anthropics/claude-code-action,APPEND_SYSTEM_PROMPT,env,8,0.1,Prompt Context Augmentation
+anthropics/claude-code-action,CLAUDE_CODE_USE_BEDROCK,env,8,0.1,LLM Service Settings
+anthropics/claude-code-action,LINEAR_API_KEY,env,8,0.1,required
+anthropics/claude-code-action,PR_HEAD_SHA,env,8,0.1,Prompt Context Augmentation
+anthropics/claude-code-action,SPECIFY_INIT_DIR,env,8,0.1,Prompt Context Augmentation
+anthropics/claude-code-action,TOOLCHAIN_READY,env,8,0.1,Prompt Context Augmentation
+anthropics/claude-code-action,settings:alwaysthinkingenabled,with,8,0.1,not in the map
+anthropics/claude-code-action,settings:enableallprojectmcpservers,with,8,0.1,Agent Permissions & Tools
+anthropics/claude-code-action,BUREAU_READ_LINES_FILE,env,7,0.1,Prompt Context Augmentation
+anthropics/claude-code-action,BUREAU_READ_TOKEN_BROKER,env,7,0.1,Prompt Context Augmentation
+anthropics/claude-code-action,BUREAU_READ_TOKEN_BROKER_SECRET,env,7,0.1,required
+anthropics/claude-code-action,CLAUDE_CODE_ATTRIBUTION_HEADER,env,7,0.1,Prompt Context Augmentation
+anthropics/claude-code-action,CLAUDE_WORKING_DIR,env,7,0.1,Prompt Context Augmentation
+anthropics/claude-code-action,DATABASE_URL,env,7,0.1,Prompt Context Augmentation
+anthropics/claude-code-action,MAX_THINKING_TOKENS,env,7,0.1,LLM Hyperparameters
+anthropics/claude-code-action,MCP_TIMEOUT,env,7,0.1,Prompt Context Augmentation
+anthropics/claude-code-action,OTEL_LOG_USER_PROMPTS,env,7,0.1,Others
+anthropics/claude-code-action,PR,env,7,0.1,Prompt Context Augmentation
+anthropics/claude-code-action,SEO_MCP_API_KEY,env,7,0.1,required
+anthropics/claude-code-action,SUPABASE_SERVICE_ROLE_KEY,env,7,0.1,required
+anthropics/claude-code-action,branch,with,7,0.1,not in the map
+anthropics/claude-code-action,claude_args:debug,with,7,0.1,Others
+anthropics/claude-code-action,claude_args:p,with,7,0.1,not in the map
+anthropics/claude-code-action,ssh_signing_key,with,7,0.1,required
+anthropics/claude-code-action,system_prompt,with,7,0.1,not in the map
+anthropics/claude-code-action,AWS_ACCESS_KEY_ID,env,6,0.1,required
+anthropics/claude-code-action,AWS_SECRET_ACCESS_KEY,env,6,0.1,required
+anthropics/claude-code-action,DATAFORSEO_LOGIN,env,6,0.1,Prompt Context Augmentation
+anthropics/claude-code-action,DATAFORSEO_PASSWORD,env,6,0.1,required
+anthropics/claude-code-action,DISABLE_AUTOUPDATER,env,6,0.1,Prompt Context Augmentation
+anthropics/claude-code-action,ISSUE_BODY,env,6,0.1,Prompt Context Augmentation
+anthropics/claude-code-action,ISSUE_TITLE,env,6,0.1,Prompt Context Augmentation
+anthropics/claude-code-action,SPECIFY_FEATURE_DIRECTORY,env,6,0.1,Prompt Context Augmentation
+anthropics/claude-code-action,SUPABASE_URL,env,6,0.1,Prompt Context Augmentation
+anthropics/claude-code-action,TELEGRAM_WEBHOOK_SECRET,env,6,0.1,required
+anthropics/claude-code-action,claude_args:nosessionpersistence,with,6,0.1,not in the map
+anthropics/claude-code-action,disallowed_tools,with,6,0.1,Agent Permissions & Tools
+anthropics/claude-code-action,ADMIN_SECRET,env,5,0.0,required
+anthropics/claude-code-action,ANTHROPIC_FOUNDRY_RESOURCE,env,5,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,BACKEND_URL,env,5,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,BASE_BRANCH,env,5,0.0,Output Settings
+anthropics/claude-code-action,CLAUDE_CODE_DISABLE_REFUSAL_FALLBACK,env,5,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,CLAUDE_CODE_DISABLE_THINKING,env,5,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,CLAUDE_CODE_ENHANCED_TELEMETRY_BETA,env,5,0.0,Others
+anthropics/claude-code-action,CLAUDE_CODE_EXPERIMENTAL_AGENT_TEAMS,env,5,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,CLOUDFLARE_API_TOKEN,env,5,0.0,required
+anthropics/claude-code-action,GH_TOKEN_FILE,env,5,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,GH_WORKFLOW_TOKEN,env,5,0.0,required
+anthropics/claude-code-action,MAX_MCP_OUTPUT_TOKENS,env,5,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,NPM_CONFIG_REGISTRY,env,5,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,OTEL_METRIC_EXPORT_INTERVAL,env,5,0.0,Others
+anthropics/claude-code-action,OTEL_TRACES_EXPORTER,env,5,0.0,Others
+anthropics/claude-code-action,ROLE,env,5,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,TURBO_TELEMETRY_DISABLED,env,5,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,claude_args:outputformat,with,5,0.0,Output Settings
+anthropics/claude-code-action,fallback_model,with,5,0.0,LLM Selection
+anthropics/claude-code-action,use_foundry,with,5,0.0,LLM Service Settings
+anthropics/claude-code-action,AGENT_NAME,env,4,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,ATTEMPT,env,4,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,AUTH_TEST_CREDENTIALS,env,4,0.0,required
+anthropics/claude-code-action,BASE_SHA,env,4,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,CHROME,env,4,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,CLAUDE_CODE_ADDITIONAL_DIRECTORIES_CLAUDE_MD,env,4,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,CLAUDE_CODE_AUTO_COMPACT_WINDOW,env,4,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,DOCS_TOKEN,env,4,0.0,required
+anthropics/claude-code-action,ENABLE_TOOL_SEARCH,env,4,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,EXECUTION_FILE,env,4,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,GEMINI_API_KEY,env,4,0.0,required
+anthropics/claude-code-action,GITHUB_REPOSITORY,env,4,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,GITHUB_TOKEN,with,4,0.0,required
+anthropics/claude-code-action,GIT_AUTHOR_EMAIL,env,4,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,GIT_AUTHOR_NAME,env,4,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,GIT_EDITOR,env,4,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,JEV_STEP_SHA256,env,4,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,LINEAR_API_KEY_FALLBACK,env,4,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,PROJECT_ID,env,4,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,PR_AUTHOR,env,4,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,RUN_ID,env,4,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,SLACK_WEBHOOK_URL,env,4,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,claude_args:agents,with,4,0.0,Agent Permissions & Tools
+anthropics/claude-code-action,claude_args:permissionprompts,with,4,0.0,not in the map
+anthropics/claude-code-action,claude_args:thinkingdisplay,with,4,0.0,not in the map
+anthropics/claude-code-action,override_prompt,with,4,0.0,Prompt Customization
+anthropics/claude-code-action,AGENT_PR_TOKEN,env,3,0.0,required
+anthropics/claude-code-action,AI_JOB,env,3,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,ANTHROPIC_VERTEX_ENABLE_PROMPT_CACHING,env,3,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,BRANCH,env,3,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,BRANCH_NAME,env,3,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,CLAUDE_CODE_PROMPT_CACHE_TTL,env,3,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,CLAUDE_CODE_TMPDIR,env,3,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,CLAUDE_CODE_USE_VERTEX,env,3,0.0,LLM Service Settings
+anthropics/claude-code-action,CLAUDE_REVIEW_PR_NUMBER,env,3,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,COMMENT_BODY,env,3,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,DISABLE_NON_ESSENTIAL_MODEL_CALLS,env,3,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,DISCORD_BOT_TOKEN,env,3,0.0,required
+anthropics/claude-code-action,DISCORD_GUILD_ID,env,3,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,DISPLAY_LOCALE,env,3,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,DISPLAY_TIMEZONE,env,3,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,EXEC_SHARED_SECRET,env,3,0.0,required
+anthropics/claude-code-action,FIREBASE_SERVICE_ACCOUNT_KEY,env,3,0.0,required
+anthropics/claude-code-action,GA4_PROPERTY_ID,env,3,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,GITHUB_RUN_ID,env,3,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,GITHUB_STEP_SUMMARY,env,3,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,GIT_COMMITTER_EMAIL,env,3,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,GIT_COMMITTER_NAME,env,3,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,GIT_CONFIG_COUNT,env,3,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,GIT_CONFIG_KEY_0,env,3,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,GIT_CONFIG_VALUE_0,env,3,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,HAS_KEY,env,3,0.0,required
+anthropics/claude-code-action,HEAD_REF,env,3,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,ISSUE,env,3,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,JEV_API_KEY,env,3,0.0,required
+anthropics/claude-code-action,JIRA_API_TOKEN,env,3,0.0,required
+anthropics/claude-code-action,KAPA_API_KEY,env,3,0.0,required
+anthropics/claude-code-action,KAPA_PROJECT_ID,env,3,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,LOOP_DRY_RUN,env,3,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,LOOP_FOCUS,env,3,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,LOOP_RUNS_ENDPOINT,env,3,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,LOOP_RUNS_WRITE_TOKEN,env,3,0.0,required
+anthropics/claude-code-action,MODE,env,3,0.0,Task Triggers & Modes
+anthropics/claude-code-action,NEXT_PUBLIC_SUPABASE_ANON_KEY,env,3,0.0,required
+anthropics/claude-code-action,NEXT_PUBLIC_SUPABASE_URL,env,3,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,NOTION_TOKEN,env,3,0.0,required
+anthropics/claude-code-action,OPENAI_INPUT_USD_PER_MTOK,env,3,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,OPENAI_OUTPUT_USD_PER_MTOK,env,3,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,OPENAI_TEXT_MODEL,env,3,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,OPENALEX_API_KEY,env,3,0.0,required
+anthropics/claude-code-action,ORCAROUTER_API_KEY,env,3,0.0,required
+anthropics/claude-code-action,OTEL_LOGS_EXPORT_INTERVAL,env,3,0.0,Others
+anthropics/claude-code-action,OTEL_LOG_ASSISTANT_RESPONSES,env,3,0.0,Others
+anthropics/claude-code-action,OTEL_SERVICE_NAME,env,3,0.0,Others
+anthropics/claude-code-action,PREVIEW_URL,env,3,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,PROJECT_TOKEN,env,3,0.0,required
+anthropics/claude-code-action,PR_TITLE,env,3,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,PR_URL,env,3,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,REPO_NAME,env,3,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,SCAN_TYPE,env,3,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,TERMINALSYNC_APP_BASE_BRANCH,env,3,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,TERMINALSYNC_APP_REPO,env,3,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,TS_CROSS_REPO_TOKEN,env,3,0.0,required
+anthropics/claude-code-action,WC_BOT_TOKEN,env,3,0.0,required
+anthropics/claude-code-action,WHATSAPP_PROVIDER,env,3,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,anthropic-api-key,with,3,0.0,required
+anthropics/claude-code-action,anthropic_oidc_audience,with,3,0.0,not in the map
+anthropics/claude-code-action,claude_args:bare,with,3,0.0,not in the map
+anthropics/claude-code-action,claude_args:safemode,with,3,0.0,not in the map
+anthropics/claude-code-action,commit-message,with,3,0.0,not in the map
+anthropics/claude-code-action,pr_number,with,3,0.0,not in the map
+anthropics/claude-code-action,settings:hascompletedonboarding,with,3,0.0,not in the map
+anthropics/claude-code-action,use_oauth,with,3,0.0,not in the map
+anthropics/claude-code-action,${{ insert }},env,2,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,ACTIONS_GITHUB_TOKEN,env,2,0.0,required
+anthropics/claude-code-action,AGENT_CI_ENV,env,2,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,AI_REVIEW_FINDINGS_PATH,env,2,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,ANTHROPIC_USER_ID,env,2,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,ASTA_API_KEY,env,2,0.0,required
+anthropics/claude-code-action,AUTH0_API_AUDIENCE,env,2,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,AUTH0_DOMAIN,env,2,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,AUTH0_ISSUER,env,2,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,AUTH0_SECRET,env,2,0.0,required
+anthropics/claude-code-action,AUTH_TOKEN,env,2,0.0,required
+anthropics/claude-code-action,AWS_SESSION_TOKEN,env,2,0.0,required
+anthropics/claude-code-action,BASH_MAX_OUTPUT_LENGTH,env,2,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,BOX_ORC_UPLOAD_LINK,env,2,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,BRAINTRUST_API_KEY,env,2,0.0,required
+anthropics/claude-code-action,BT_TRACE_ROOT_NAME,env,2,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,BUCKET_NAME,env,2,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,CACHE_DEBUG_LOGGING,env,2,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,CACHE_REGION,env,2,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,CF_ACCESS_CLIENT_ID,env,2,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,CF_ACCESS_CLIENT_SECRET,env,2,0.0,required
+anthropics/claude-code-action,CHROME_PATH,env,2,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,CI_BROWSER,env,2,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,CI_BROWSER_FLAGS,env,2,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,CLAUDE_CODE_DISABLE_ADVISOR_TOOL,env,2,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,CLAUDE_CODE_DISABLE_AUTO_MEMORY,env,2,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,CLAUDE_CODE_ENDPOINT,env,2,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,CLAUDE_CODE_SUBAGENT_PROMPT_CACHE_TTL,env,2,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,CLAUDE_DEV_SSH,env,2,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,CLAUDE_TRANSCRIPT_AGE_RECIPIENT,env,2,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,CLOUDFLARE_ACCOUNT_ID,env,2,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,COLLECTION_NAME,env,2,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,COMMIT_SHA,env,2,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,CONDA_PREFIX,env,2,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,COURT_ID,env,2,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,CRON_SECRET,env,2,0.0,required
+anthropics/claude-code-action,CT0,env,2,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,D1_TARGET,env,2,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,DASHBOARD_EMAIL,env,2,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,DASHBOARD_PASSWORD,env,2,0.0,required
+anthropics/claude-code-action,DASHBOARD_STORAGE_STATE,env,2,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,DATABASE_NAME,env,2,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,DEFAULT_BRANCH,env,2,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,DEVFLOW_APP_ID,env,2,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,DEVFLOW_TRIGGERING_USER,env,2,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,DISABLE_ERROR_REPORTING,env,2,0.0,Others
+anthropics/claude-code-action,DISABLE_TELEMETRY,env,2,0.0,Others
+anthropics/claude-code-action,DOCKER_CONFIG,env,2,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,DOCKER_HOST,env,2,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,DOCKET_ID,env,2,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,ECC_HOOKS_ENABLED,env,2,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,ENABLE_GOOGLE_CACHING,env,2,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,EVENT_ID,env,2,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,EXPECTED_BASE_SHA,env,2,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,EXPECTED_HEAD_SHA,env,2,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,FAILED_RUN_ID,env,2,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,FEDCOURTS_CORPUS_BACKEND,env,2,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,FIREFOX_PATH,env,2,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,FLEET_WRITE_TOKEN,env,2,0.0,required
+anthropics/claude-code-action,FORCED_MODEL,env,2,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,FUTUREHOUSE_API_KEY,env,2,0.0,required
+anthropics/claude-code-action,GA4_SERVICE_ACCOUNT_JSON,env,2,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,GATE_CMD,env,2,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,GH_HOST,env,2,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,GH_READ_TOKEN,env,2,0.0,required
+anthropics/claude-code-action,GITHUB_EVENT_NUMBER,env,2,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,GITHUB_PERSONAL_ACCESS_TOKEN,env,2,0.0,required
+anthropics/claude-code-action,GIT_ATTR_SOURCE,env,2,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,GIT_CONFIG_KEY_1,env,2,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,GIT_CONFIG_VALUE_1,env,2,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,GOOGLE_API_KEY,env,2,0.0,required
+anthropics/claude-code-action,ISSUE_USER,env,2,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,JOB_SECRET,env,2,0.0,required
+anthropics/claude-code-action,KEY_B64,env,2,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,LABELS,env,2,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,LABELS_OUT,env,2,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,LANGCHAIN_API_KEY,env,2,0.0,required
+anthropics/claude-code-action,LANGCHAIN_ENDPOINT,env,2,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,LANGCHAIN_PROJECT,env,2,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,LANGCHAIN_TRACING_V2,env,2,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,LEETGPU_API_KEY,env,2,0.0,required
+anthropics/claude-code-action,LIBRARY,env,2,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,LINEAR_ISSUE_ID,env,2,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,LOCAL_ORIGIN,env,2,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,LOOKBACK_DAYS,env,2,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,MAX_ATTEMPTS,env,2,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,MAX_ISSUES,env,2,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,MERGE_SHA,env,2,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,META_ACCESS_TOKEN,env,2,0.0,required
+anthropics/claude-code-action,MODEL_ID,env,2,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,MONGODB_URI,env,2,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,NEXT_PUBLIC_SITE_URL,env,2,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,NODE_OPTIONS,env,2,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,NPM_CONFIG_IGNORE_SCRIPTS,env,2,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,ONEDRIVE_ORC_UPLOAD_LINK,env,2,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,ONSHAPE_ACCESS_KEY,env,2,0.0,required
+anthropics/claude-code-action,ONSHAPE_SECRET_KEY,env,2,0.0,required
+anthropics/claude-code-action,OPENROUTER_API_KEY,env,2,0.0,required
+anthropics/claude-code-action,ORC_DATA_AGE_RECIPIENT,env,2,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,OTEL_EXPORTER_OTLP_METRICS_TEMPORALITY_PREFERENCE,env,2,0.0,Others
+anthropics/claude-code-action,OTEL_EXPORTER_OTLP_TRACES_ENDPOINT,env,2,0.0,Others
+anthropics/claude-code-action,OTEL_EXPORTER_OTLP_TRACES_HEADERS,env,2,0.0,Others
+anthropics/claude-code-action,OTEL_EXPORTER_OTLP_TRACES_PROTOCOL,env,2,0.0,Others
+anthropics/claude-code-action,PIZZA_DATA_ROOT,env,2,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,PRODUCTION_BACKEND_URL,env,2,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,PRODUCTION_FRONTEND_URL,env,2,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,PR_BRANCH,env,2,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,PR_HEAD_REF,env,2,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,QP_TEXTS,env,2,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,RAILWAY_TOKEN,env,2,0.0,required
+anthropics/claude-code-action,RUN_DIR,env,2,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,RUN_URL,env,2,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,SCOUT_CAP_STATE,env,2,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,SECTION,env,2,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,SENTRY_API_TOKEN,env,2,0.0,required
+anthropics/claude-code-action,SERVER_URL,env,2,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,SERVICE_URL,env,2,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,SMOKE_TEST_PASS,env,2,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,SMOKE_TEST_USER,env,2,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,SPEC_ID,env,2,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,SUPABASE_ACCESS_TOKEN,env,2,0.0,required
+anthropics/claude-code-action,SUPABASE_PROJECT_REF,env,2,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,SWITCHYARD_TOKEN,env,2,0.0,required
+anthropics/claude-code-action,SWITCHYARD_URL,env,2,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,TAG_NAME,env,2,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,TARGET_NUMBER,env,2,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,TARGET_REPO,env,2,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,TICKET_KEY,env,2,0.0,required
+anthropics/claude-code-action,TMDB_API_KEY,env,2,0.0,required
+anthropics/claude-code-action,TODAY,env,2,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,TRIGGER,env,2,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,VERCEL_TOKEN,env,2,0.0,required
+anthropics/claude-code-action,VERTEX_AI_REGION,env,2,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,YOUTRACK_TOKEN,env,2,0.0,required
+anthropics/claude-code-action,YOUTUBE_UPLOAD_TOKEN_PICKLE_B64,env,2,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,allowed_users,with,2,0.0,not in the map
+anthropics/claude-code-action,auto-commit,with,2,0.0,not in the map
+anthropics/claude-code-action,body,with,2,0.0,not in the map
+anthropics/claude-code-action,cache_control,with,2,0.0,not in the map
+anthropics/claude-code-action,cache_prompts,with,2,0.0,not in the map
+anthropics/claude-code-action,claude_args:appendsubagentsystemprompt,with,2,0.0,not in the map
+anthropics/claude-code-action,claude_args:b,with,2,0.0,not in the map
+anthropics/claude-code-action,claude_args:c,with,2,0.0,not in the map
+anthropics/claude-code-action,claude_args:excludedynamicsystempromptsections,with,2,0.0,not in the map
+anthropics/claude-code-action,claude_args:resume,with,2,0.0,not in the map
+anthropics/claude-code-action,claude_args:systempromptfile,with,2,0.0,Prompt Customization
+anthropics/claude-code-action,claude_args:thinking,with,2,0.0,not in the map
+anthropics/claude-code-action,claude_args:u,with,2,0.0,not in the map
+anthropics/claude-code-action,delete-branch,with,2,0.0,not in the map
+anthropics/claude-code-action,github_comment_mode,with,2,0.0,not in the map
+anthropics/claude-code-action,if,with,2,0.0,not in the map
+anthropics/claude-code-action,initial_prompt,with,2,0.0,not in the map
+anthropics/claude-code-action,labels,with,2,0.0,not in the map
+anthropics/claude-code-action,script,with,2,0.0,not in the map
+anthropics/claude-code-action,settings:advisormodel,with,2,0.0,not in the map
+anthropics/claude-code-action,settings:claudemdexcludes,with,2,0.0,not in the map
+anthropics/claude-code-action,settings:fastmode,with,2,0.0,not in the map
+anthropics/claude-code-action,settings:instructions,with,2,0.0,not in the map
+anthropics/claude-code-action,settings:outputstyle,with,2,0.0,Output Settings
+anthropics/claude-code-action,settings:permissionmode,with,2,0.0,not in the map
+anthropics/claude-code-action,settings:pluginconfigs,with,2,0.0,not in the map
+anthropics/claude-code-action,settings:showthinkingsummaries,with,2,0.0,not in the map
+anthropics/claude-code-action,title,with,2,0.0,not in the map
+anthropics/claude-code-action,token,with,2,0.0,required
+anthropics/claude-code-action,A1_MINI_SERIAL,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,ACTIONS_CACHE_URL,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,ACTIONS_RESULTS_URL,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,ACTIONS_RUNTIME_TOKEN,env,1,0.0,required
+anthropics/claude-code-action,ACTIONS_RUNTIME_URL,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,ACTOR,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,AEION_LOOP,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,AEION_LOOP_READ_ONLY,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,AGENTAI_MODEL,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,AGENTIC_LOOP_DEADLINE_EPOCH,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,AGENTS_GH_READ_ONLY_PAT,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,AGENT_BROWSER_SCREENSHOT_DIR,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,AGENT_CTL,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,AGENT_HOME,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,AGENT_HOST_STEP_FILE,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,AGENT_NO_WORK_FILE,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,AI_REVIEW_CARRY_PATH,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,AI_REVIEW_CHANGED_FILES_PATH,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,AI_REVIEW_INTENT_PATH,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,AI_REVIEW_PLAN_EVIDENCE_PATH,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,AI_REVIEW_ROUND_PATH,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,AI_SYNC_REPORT,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,ALCHEMY_PASSWORD,env,1,0.0,required
+anthropics/claude-code-action,ALCHEMY_STATE_STORE,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,ALERT_COUNT,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,ALLOWED_BOTS,env,1,0.0,Task Triggers & Modes
+anthropics/claude-code-action,ALLOW_DEPLOY,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,ALLOW_SIMPLE_PASSWORDS,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,ALL_PROXY,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,ANSWER,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,ANTHROPIC_BEDROCK_BASE_URL,env,1,0.0,LLM Service Settings
+anthropics/claude-code-action,ANTHROPIC_BILLING_KEY,env,1,0.0,required
+anthropics/claude-code-action,ANTHROPIC_DEFAULT_FABLE_MODEL,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,ANTHROPIC_LOG_LEVEL,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,ANTHROPIC_VERTEX_REGION,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,APPLITOOLS_API_KEY,env,1,0.0,required
+anthropics/claude-code-action,APP_BOT_NAME,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,APP_GH_TOKEN,env,1,0.0,required
+anthropics/claude-code-action,APP_INSIGHTS_API_KEY,env,1,0.0,required
+anthropics/claude-code-action,APP_INSIGHTS_APP_ID,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,APP_URL,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,AREA,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,ASSESSOR_CAP_STATE,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,ASSESSOR_SELECTED_ISSUES,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,AUDIT_EVENT,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,AUDIT_FOCUS,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,AUDIT_ISSUE_NUMBER,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,AUDIT_LABEL,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,AUDIT_OWNER,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,AUDIT_PAT,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,AUDIT_REPO,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,AUDIT_REPO_NAME,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,AUDIT_SINCE,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,AUDIT_SUMMARY,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,AUTOFIX_MARKER,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,AUTOMATIC_REVIEW_BRIEF,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,AWS_CONTAINER_AUTHORIZATION_TOKEN,env,1,0.0,required
+anthropics/claude-code-action,AWS_CONTAINER_CREDENTIALS_FULL_URI,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,AZURE_CLIENT_ID,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,AZURE_EXTENSION_USE_DYNAMIC_INSTALL,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,AZURE_FEDERATED_TOKEN_FILE,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,AZURE_RESOURCE_GROUP,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,AZURE_TENANT_ID,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,BACKEND_HEALTH_PATH,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,BACKEND_MATRIX_DEFAULT_MODEL,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,BACKEND_PORT,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,BAMBU_PASSWORD,env,1,0.0,required
+anthropics/claude-code-action,BAMBU_TOTP_SEED,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,BAMBU_USERNAME,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,BASE_ID,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,BASE_URL,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,BASH_ENV,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,BEFORE,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,BOOK_SCOPE,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,BRANCH_PREFIX,env,1,0.0,Output Settings
+anthropics/claude-code-action,BUFFER_AUTH_TOKEN,env,1,0.0,required
+anthropics/claude-code-action,BUILD_UI_ARTIFACT_DIR,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,BUNDLE_DIR,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,BUN_CONFIG_REGISTRY,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,BUN_CONFIG_TOKEN,env,1,0.0,required
+anthropics/claude-code-action,BUN_OPTIONS,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,BUREAU_LINEAR_READ_ONLY,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,BUREAU_PIPELINE_REF,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,BUREAU_PLANT_PROBE,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,BUREAU_READ,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,BUREAU_READ_AUDIENCE,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,BUREAU_READ_CARD_MAX_AGE,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,BUREAU_READ_URL,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,BURNDOWN_ISSUE,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,BURNDOWN_ISSUE_TOKEN,env,1,0.0,required
+anthropics/claude-code-action,BURNDOWN_OPT_IN_LABEL,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,BURNDOWN_PR_BODY,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,BURNDOWN_QUEUE,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,BURNDOWN_SKIP_LABEL,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,BURNDOWN_SUMMARY,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,CALLER_DRY_RUN,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,CAMPAIGN_COUNT,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,CAN_CREATE_RELEASES,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,CAN_MANAGE_ACTIONS,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,CAN_MANAGE_DEPLOYMENTS,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,CAN_MANAGE_LABELS,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,CAN_MANAGE_MILESTONES,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,CAN_MANAGE_PACKAGES,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,CAN_MANAGE_PAGES,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,CAN_MANAGE_PROJECTS,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,CAN_MANAGE_SECURITY,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,CAN_MANAGE_WIKI,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,CC_LANGSMITH_API_KEY,env,1,0.0,required
+anthropics/claude-code-action,CC_LANGSMITH_METADATA,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,CC_LANGSMITH_PROJECT,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,CHECKS_RESULT,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,CI,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,CI_FAILED_CHECKS,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,CI_SCREENSHOT_OUTPUT,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,CI_SCREENSHOT_SCRIPT,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,CLAUDE_AGENT_SDK_DISABLE_BUILTIN_AGENTS,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,CLAUDE_BASH_MAINTAIN_PROJECT_WORKING_DIR,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,CLAUDE_CODE_ALWAYS_ENABLE_EFFORT,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,CLAUDE_CODE_DEBUG_LOGS_DIR,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,CLAUDE_CODE_DISABLE_1M_CONTEXT,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,CLAUDE_CODE_DISABLE_FAST_MODE,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,CLAUDE_CODE_ENABLE_TASKS,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,CLAUDE_CODE_GIT_BASH_PATH,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,CLAUDE_CODE_MAX_CONTEXT_TOKENS,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,CLAUDE_CODE_MAX_SUBAGENT_SPAWN_DEPTH,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,CLAUDE_CODE_MODEL_CAPABILITIES,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,CLAUDE_CODE_OAUTH_TOKEN,with,1,0.0,required
+anthropics/claude-code-action,CLAUDE_CODE_SAFE_MODE,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,CLAUDE_CODE_SKIP_FAST_MODE_ORG_CHECK,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,CLAUDE_CODE_SUBAGENT_MODEL_FORCE,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,CLAUDE_COMMENT_ID,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,CLAUDE_DEPENDABOT_TARGET_MANIFEST,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,CLAUDE_ENV_FILE,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,CLAUDE_HOST_CHECK_RESULT,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,CLAUDE_HOST_CHECK_RUN,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,CLAUDE_PERMISSIONS_LEVEL,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,CLAUDE_PROJECT_DIR,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,CLAUDE_RESPONSE_FILE,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,CLAUDE_REVIEW_BASE,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,CLAUDE_REVIEW_HEAD,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,CLAUDE_REVIEW_HEAD_SHA,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,CLAUDE_REVIEW_MODEL,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,CLAUDE_REVIEW_OWNER,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,CLAUDE_REVIEW_REPO,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,CLAUDE_SYSTEM_PROMPT,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,CLI_HELP_DIFF_CHANGED,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,CLI_HELP_DIFF_REPORT,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,CLOUDFLARE_API_KEY,env,1,0.0,required
+anthropics/claude-code-action,CLOUDFLARE_BUCKET_NAME,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,CLOUDFLARE_EMAIL,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,COMMENT_AUTHOR,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,COMMENT_ID,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,COMPETITOR,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,COMPOSIO_API_KEY,env,1,0.0,required
+anthropics/claude-code-action,CONFLICTS,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,CONTEXT,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,CONTEXT7_API_KEY,env,1,0.0,required
+anthropics/claude-code-action,CONTRIBUTE_AUTHOR_EMAIL,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,CONTRIBUTE_AUTHOR_NAME,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,CONTROL_PLANE_URL,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,COPILOT_PAT,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,CORRECTION,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,CORTEX_MEMORY_STORE_BACKEND,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,CORTEX_RERANKER_OFFLINE,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,CUBXL_PI_HOSTNAME,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,CUBXL_PI_USERNAME,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,DATABASE_URI,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,DATABASE_URL_UNPOOLED,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,DD_API_KEY,env,1,0.0,required
+anthropics/claude-code-action,DD_APP_KEY,env,1,0.0,required
+anthropics/claude-code-action,DD_SITE,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,DEBUG_CLAUDE_AGENT_SDK,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,DEEPGRAM_API_KEY,env,1,0.0,required
+anthropics/claude-code-action,DELIBERATE_DENIALS,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,DEVFLOW_HOOK_LOG,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,DEVFLOW_RESCUE_TOKEN,env,1,0.0,required
+anthropics/claude-code-action,DEV_ENV_SECRETS,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,DEV_ENV_TIMEOUT_SECONDS,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,DIFF_ID,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,DISCORD_CRITICAL_WEBHOOK,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,DISCOVERY_REGISTRY_BACKEND,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,DISCUSSION_CONTEXT_PATH,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,DISPLAY,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,DISPLAY_NAME,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,DOC,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,DOCS_ENV_PASSWORD,env,1,0.0,required
+anthropics/claude-code-action,DOCS_ENV_URL,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,DOCS_ENV_USERNAME,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,DOCS_IS_PATH,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,DOCS_ONLY,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,DOC_PATH,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,DOC_PR_FILES,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,DOC_PR_NUMBER,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,DOC_PR_REPO,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,DOC_REPO,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,DONE_MARKER,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,DRIFT_BASE_SHA,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,DRIFT_REPORT,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,DRY_RUN_LOG,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,DX_BASE,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,DX_DEADLINE,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,DX_FULL_SCHEMA,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,DX_IO,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,DX_MAIN,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,DX_PAID_SCHEMA,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,DX_PULLS,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,E2E_DATABASE_URL,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,EDISON_API_KEY,env,1,0.0,required
+anthropics/claude-code-action,ELEVENLABS_API_KEY,env,1,0.0,required
+anthropics/claude-code-action,ENABLE_CLAUDEAI_MCP_SERVERS,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,ENABLE_LSP_TOOL,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,ENCRYPTION_KEY,env,1,0.0,required
+anthropics/claude-code-action,END_DATE,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,ENHANCE_BACKLOG,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,ENV,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,EPIC,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,EPIC_SLUG,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,ESCALATION_ROW_IDS,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,ETHERNAL_WEBHOOK_SECRET,env,1,0.0,required
+anthropics/claude-code-action,EVALUATOR_ID,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,EVENT_NAME,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,EVENT_SCHEDULE,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,EVIDENCE_JSON,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,EVM_RPC_URL,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,EXCLUSIONS_PATH,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,EXEC,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,EXEC_FILE,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,EXISTING_TRIAGE_COMMENT_ID,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,EXPECTED,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,EXPECTED_DEFAULT_BRANCH,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,EXPECTED_LOCAL_SHA,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,EXPECTED_REVIEW_MARKER,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,EXPO_TOKEN,env,1,0.0,required
+anthropics/claude-code-action,FABRIQUE_URL,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,FACETS_TOKEN,env,1,0.0,required
+anthropics/claude-code-action,FACETS_USERNAME,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,FAILED_HEAD_BRANCH,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,FAILED_HEAD_SHA,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,FAILED_REPO,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,FAILED_RUN_URL,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,FAILED_WORKFLOW,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,FAILING_CHECKS,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,FAUCET_PASSWORD,env,1,0.0,required
+anthropics/claude-code-action,FAUCET_USERNAME,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,FEED_REPORT_PATH,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,FENCE_CONTINUE_TASK_SWEEP,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,FIGMA_TOKEN,env,1,0.0,required
+anthropics/claude-code-action,FILE,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,FILE_COLLECTION,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,FINDINGS,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,FIREWORKS_DISPLAY_NAME,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,FIREWORKS_MODEL_LABEL,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,FIXER_MODEL,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,FIX_ATTEMPT,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,FIX_CONTEXT_FILE,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,FIX_REVIEW_LEDGER_DIR,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,FLATE_NO_PROGRESS,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,FLEET_READ_TOKEN,env,1,0.0,required
+anthropics/claude-code-action,FLY_API_TOKEN,env,1,0.0,required
+anthropics/claude-code-action,FOCUS_AREA,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,FORCE_CREATE,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,FORK_TOKEN,env,1,0.0,required
+anthropics/claude-code-action,FUNCTIONAL_BUDGET_SECONDS,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,GATE_GENERATED_GLOBS,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,GATE_ISSUE,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,GATE_JOB,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,GATE_METRICS_PATH,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,GATE_REPORT_PATH,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,GEN_DRAFT,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,GEN_MODEL,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,GEN_SLUG,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,GEN_SOURCE,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,GHCR_PAT,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,GH_ADMIN_TOKEN,env,1,0.0,required
+anthropics/claude-code-action,GH_APP_PERMISSIONS,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,GH_CONFIG_DIR,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,GH_DISPATCH_TOKEN,env,1,0.0,required
+anthropics/claude-code-action,GH_OWNER,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,GH_PROMPT_DISABLED,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,GITHUB_ACTIONS,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,GITHUB_ACTIONS_RUN_URL,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,GITHUB_ACTOR,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,GITHUB_CONTEXT,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,GITHUB_CONTEXT_TYPE,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,GITHUB_EVENT_NAME,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,GITHUB_PAT,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,GITHUB_REF,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,GITHUB_REPO_TOKEN,env,1,0.0,required
+anthropics/claude-code-action,GITHUB_SHA,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,GITHUB_WORKSPACE,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,GIT_ALLOW_PROTOCOL,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,GIT_CONFIG_GLOBAL,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,GIT_CONFIG_KEY_2,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,GIT_CONFIG_KEY_3,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,GIT_CONFIG_NOSYSTEM,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,GIT_CONFIG_VALUE_2,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,GIT_CONFIG_VALUE_3,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,GIT_FETCH_TOKEN,env,1,0.0,required
+anthropics/claude-code-action,GIT_SEQUENCE_EDITOR,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,GMAIL_CLIENT_ID,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,GMAIL_CLIENT_SECRET,env,1,0.0,required
+anthropics/claude-code-action,GMAIL_REFRESH_TOKEN,env,1,0.0,required
+anthropics/claude-code-action,GOMEMLIMIT,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,GRADLE_GATES,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,GRADLE_GATES_LOG,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,GROWTHQ_CAP_STATE,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,GROWTHQ_DEDUP_CONTEXT,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,GROWTH_APPROVER_LOGINS,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,GROWTH_CAP_STATE,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,GROWTH_MAX_POSTS,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,GROWTH_REQUIRE_APPROVAL,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,GROWTH_REQUIRE_DIRECT_HUMAN_LABEL,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,GROWTH_SELECTED_ISSUES,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,GROWTH_TWITTER_LIVE,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,GSC_SITE_URL,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,GUIDO_GOLDEN_REQUIRED,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,GUIDO_GPU_REQUIRED,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,H2D_SERIAL,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,HARNESS_MISSION,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,HARNESS_MONITOR_URL,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,HARNESS_READ_ONLY,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,HARNESS_REPOSITORY,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,HARNESS_WEBHOOK_TOKEN,env,1,0.0,required
+anthropics/claude-code-action,HARNESS_WEBHOOK_URL,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,HARNESS_WRITE_KEY,env,1,0.0,required
+anthropics/claude-code-action,HAS_REVIEW_FINDINGS,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,HEAD_BRANCH,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,HF_HUB_OFFLINE,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,HF_TOKEN,env,1,0.0,required
+anthropics/claude-code-action,HOME,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,HONEYCOMB_API_KEY,env,1,0.0,required
+anthropics/claude-code-action,HTTPS_PROXY,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,HTTP_PROXY,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,HUSKY,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,I18N_POT,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,INPUT_APPEND_SYSTEM_PROMPT,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,INPUT_MAX_TURNS,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,INPUT_MODEL,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,INPUT_SETTINGS_JSON,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,INPUT_SLOT,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,ISSUE_ACTOR,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,ISSUE_AUTHOR,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,ISSUE_ID,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,IS_FORK,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,IS_PR,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,IYARC_PRUNE_PR_BODY,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,JIRA_CONFIG_FILE,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,JIRA_EMAIL,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,JIRA_PROJECT_KEY,env,1,0.0,required
+anthropics/claude-code-action,JIRA_SITE,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,JIRA_URL,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,JIRA_USERNAME,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,JOBHUNT,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,JWT_SECRET_KEY,env,1,0.0,required
+anthropics/claude-code-action,KAIZEN_BRANCH,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,KB_MCP_TOKEN,env,1,0.0,required
+anthropics/claude-code-action,KEPT_COUNT,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,KIMIKO_DRAFT_ID,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,KIND,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,KLAUD_EVIDENCE,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,KLAUD_RESUME,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,KUBECONFIG,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,KUBERNETES_SERVICE_HOST,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,KUBERNETES_SERVICE_PORT,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,LABELER_SELECTED_ISSUES,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,LABELS_FILE,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,LATEST_VERSION,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,LAUNCHDARKLY_API_HOST,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,LC_ALL,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,LD_AUDIT,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,LD_LIBRARY_PATH,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,LD_PRELOAD,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,LEFTHOOK,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,LINT_DOCS_RANGE,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,LLVM_PROFILE_FILE,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,MANIFEST_LANG,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,MANIFEST_PATH,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,MANIFEST_SRC_ROOT,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,MAPBOX_GEOCODING_TOKEN,env,1,0.0,required
+anthropics/claude-code-action,MARKER,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,MATCH_PLAN_PATH,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,MAX_CONSECUTIVE_AUTOCOMPACT_FAILURES,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,MB_PREMIUM_EMBEDDING_TOKEN,env,1,0.0,required
+anthropics/claude-code-action,MCP_TOOL_TIMEOUT,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,MECHANIC_MODE,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,MEM0_API_KEY,env,1,0.0,required
+anthropics/claude-code-action,MEM0_USER_ID,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,MERGED,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,MODEL_FUNCTIONAL,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,MODEL_HIGH,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,NATIVE_REVIEW_SCOPE,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,NEON_API_KEY,env,1,0.0,required
+anthropics/claude-code-action,NEW_COUNT,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,NEW_ITEMS_PATH,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,NEW_RELEASES,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,NEXT_PUBLIC_TENANT,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,NEXUS_NO_HOOK_CHECK,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,NEXUS_SESSION,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,NIGHT,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,NODE_ENV,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,NODE_EXTRA_CA_CERTS,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,NODE_PATH,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,NOTES,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,NOTIFY_NTFY_TOPIC,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,NOTIFY_WEBHOOK_URL,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,NOTION_QA_DB_ID,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,NO_PROXY,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,NPM_TOKEN_READ,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,NUMBER,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,ONNXRUNTIME_NODE_INSTALL_CUDA,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,ONSHAPE_ADMIN_PASSWORD,env,1,0.0,required
+anthropics/claude-code-action,ONSHAPE_ADMIN_USERNAME,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,ONSHAPE_PASSWORD,env,1,0.0,required
+anthropics/claude-code-action,ONSHAPE_USERNAME,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,OPENAPI_MCP_HEADERS,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,OPENSPEC_TELEMETRY,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,OPERATOR_TELEGRAM_CHAT_ID,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,ORACLE_CAP_STATE,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,ORACLE_PR,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,OT2_STREAM_CAM_HOSTNAME,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,OT2_STREAM_CAM_PASSWORD,env,1,0.0,required
+anthropics/claude-code-action,OT2_STREAM_CAM_USERNAME,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,OTEL_EXPORTER_OTLP_LOGS_ENDPOINT,env,1,0.0,Others
+anthropics/claude-code-action,OTEL_EXPORTER_OTLP_LOGS_HEADERS,env,1,0.0,Others
+anthropics/claude-code-action,OTEL_EXPORTER_OTLP_METRICS_ENDPOINT,env,1,0.0,Others
+anthropics/claude-code-action,OTEL_EXPORTER_OTLP_METRICS_HEADERS,env,1,0.0,Others
+anthropics/claude-code-action,OTEL_LOG_RAW_API_BODIES,env,1,0.0,Others
+anthropics/claude-code-action,OTEL_METRICS_INCLUDE_ACCOUNT_UUID,env,1,0.0,Others
+anthropics/claude-code-action,OTEL_METRICS_INCLUDE_SESSION_ID,env,1,0.0,Others
+anthropics/claude-code-action,OUTDATED_COUNT,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,OVERLAY,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,OVERRIDE_GITHUB_TOKEN,env,1,0.0,required
+anthropics/claude-code-action,PANEL_BASE,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,PATH_FILTER,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,PAYLOAD_SECRET,env,1,0.0,required
+anthropics/claude-code-action,PERPLEXITY_API_KEY,env,1,0.0,required
+anthropics/claude-code-action,PII_WATCHLIST_JSON,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,PIPELINE_APP_TOKEN,env,1,0.0,required
+anthropics/claude-code-action,PLAN,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,PORTAL_API_KEY,env,1,0.0,required
+anthropics/claude-code-action,PPB_WORKER,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,PREDICTOR_ID,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,PREV_KIND,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,PREV_RELEASE,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,PREV_TAG,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,PRIOR_APPROVAL_ID,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,PRIOR_HEAD_SHA,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,PRIOR_ITERATION_ID,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,PRIOR_ITERATION_STATE,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,PRIOR_VERDICT,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,PRODUCT,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,PRODUCT_IS_PATH,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,PROD_READ_RELAY,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,PROJECTS_TOKEN,env,1,0.0,required
+anthropics/claude-code-action,PROJECT_FRAMEWORK,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,PROJECT_TYPE,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,PROOF_LINEAR_REQUESTS,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,PROOF_LOCAL_COMMIT,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,PROOF_LOCAL_NOTE,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,PROOF_LOCAL_STATUS,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,PROOF_LOCAL_TAG,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,PROOF_LOCAL_URL,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,PROOF_LOGIN_FILE,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,PROOF_PYTHON,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,PROOF_SESSION_SECONDS,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,PROPOSALS_PATH,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,PR_AUTHOR_IS_BOT,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,PR_BASE,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,PR_BASE_REF,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,PR_BASE_SHA,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,PR_FILE,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,PR_HEAD,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,PR_MERGE_BASE,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,PR_REF,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,PR_REVIEW_DIFF_FILE,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,PR_REVIEW_MAX_ROUNDS,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,PR_REVIEW_VERDICT_FILE,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,PR_REVIEW_WORKTREE,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,PUBLIC_SENTRY_DSN,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,PUBLISH_LOG,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,PUBLISH_MODE,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,PYTHONDONTWRITEBYTECODE,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,PYTHONHOME,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,PYTHONIOENCODING,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,PYTHONNOUSERSITE,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,PYTHONPATH,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,PYTHONSTARTUP,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,QA_ACCOUNTS,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,QA_AUTH_MODE,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,QA_EVIDENCE_DIR,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,QA_FIX_PROMPT,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,QA_REVIEW_PROMPT,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,QA_SIGNUP_URL,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,QA_USER_EMAIL,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,QA_USER_PASSWORD,env,1,0.0,required
+anthropics/claude-code-action,R2_ACCESS_KEY_ID,env,1,0.0,required
+anthropics/claude-code-action,R2_SECRET_ACCESS_KEY,env,1,0.0,required
+anthropics/claude-code-action,RC_TAG,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,READ_ONLY_MODE,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,REDIS_URL,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,REEVE_GREENLIGHT_STATE,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,REEVE_SELECTED_ISSUES,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,REF_NAME,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,RELEASE_BUILD,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,RELEASE_NOTES_PATH,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,RELEASE_TAG,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,REPORT_FILE,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,REPOSITORY_DEFAULT_BRANCH,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,REPOSITORY_FORK,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,REPOSITORY_NAME,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,REPOSITORY_OWNER,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,REPOSITORY_PRIVATE,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,REPO_ADMIN_MODE,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,REPO_FULL,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,REPO_FULL_NAME,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,REPRO_NODE_MODULES_DIR,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,REPRO_SHA,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,REPRO_SPEC,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,REPRO_TEST,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,REPRO_THEME,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,RESEARCH_DEPTH,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,RESEND_API_KEY,env,1,0.0,required
+anthropics/claude-code-action,RETRY_OUTCOME,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,REVERT_BODY,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,REVERT_BRANCH,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,REVERT_TITLE,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,REVIEWER_HEAD_SHA,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,REVIEWER_HEAD_SHA_PIN,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,REVIEWER_ID,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,REVIEWER_POST_STATE,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,REVIEWER_PR,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,REVIEW_BINDING,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,REVIEW_BODY,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,REVIEW_BOT_EXPECT_SCRUB,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,REVIEW_BOT_USER,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,REVIEW_CHANGED_FILES,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,REVIEW_DEPTH_SCALE,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,REVIEW_DIFF_FILE,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,REVIEW_HEAD_SHA,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,REVIEW_ID,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,REVIEW_JSON_PATH,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,REVIEW_OUT,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,REVIEW_OUTPUT,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,REVIEW_PR,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,REVIEW_PR_NUMBER,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,REVIEW_REQUEST,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,REVIEW_SCOPE,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,REVIEW_SUSPICION,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,REVIEW_VERDICT_DIR,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,REWORK,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,ROLE_FILE,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,ROLE_SLUG,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,ROUND,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,ROUTE_DEFAULT,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,ROUTE_REASON,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,RPI_STREAM_CAM_HOSTNAME,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,RPI_STREAM_CAM_PASSWORD,env,1,0.0,required
+anthropics/claude-code-action,RPI_STREAM_CAM_USERNAME,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,RUNNER_CHECKS_TOKEN,env,1,0.0,required
+anthropics/claude-code-action,RUNNER_LANE,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,RUNNER_PUSH_TOKEN,env,1,0.0,required
+anthropics/claude-code-action,RUNNER_SMOKE_BACKGROUND,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,RUNNER_STARTER,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,RUN_DATE,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,RUN_FUNCTIONAL,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,RUN_NATIVE,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,RUN_NUMBER,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,RUN_TIMESTAMP,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,SAME,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,SCAN_DATE,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,SCAN_RESULT,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,SCOPE_GUIDANCE,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,SCREEN_POLICY_REF,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,SDK,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,SDK_REPO,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,SECRET_PASSPHRASE,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,SECURITY_CRITICAL,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,SECURITY_EXEC_TOTAL,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,SECURITY_HIGH,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,SECURITY_HOOKS,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,SECURITY_MCP,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,SECURITY_RISK,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,SECURITY_SCRIPTS,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,SEC_USER_AGENT,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,SELF,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,SENTRY_AUTH_TOKEN,env,1,0.0,required
+anthropics/claude-code-action,SENTRY_ISSUE_ID,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,SENTRY_ORG,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,SENTRY_TRIAGE_TOKEN,env,1,0.0,required
+anthropics/claude-code-action,SESSION_COMMENT_ID,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,SHADOWCLONE_BRANCH,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,SHADOWCLONE_ENTITY,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,SHADOWCLONE_IDENTIFIER,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,SHADOWCLONE_SOURCE,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,SHEETS_SERVICE_ACCOUNT,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,SHOT_DIR,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,SIGNALS_PATH,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,SIGNOFF_CAP_STATE,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,SIGNOFF_SELECTED_ISSUES,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,SINCE_DATE,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,SKILLS_EVAL_PROVIDER,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,SKILLS_HINT,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,SKIP_ENV_VALIDATION,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,SKIP_TEST_HOOK,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,SOLEUR_DEFER_DRYRUN,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,SONARQUBE_TOKEN,env,1,0.0,required
+anthropics/claude-code-action,SOURCES_FILE_PATH,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,SPECIFIC_ITEM,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,SPEC_AFTER,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,SPEC_BEFORE,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,SRT_DEBUG,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,START_DATE,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,STATE_REPO,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,STATS_PERIOD,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,STEWARD_BOARD_QUEUE,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,STEWARD_RUN,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,STICKY_MARKER,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,STONE_ROLE,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,STORY,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,STRIPE_API_KEY,env,1,0.0,required
+anthropics/claude-code-action,STRUIS_DELIVERY_APP_KEY,env,1,0.0,required
+anthropics/claude-code-action,STRUIS_TEST_ANTHROPIC_API_KEY,env,1,0.0,required
+anthropics/claude-code-action,SUMMARY_FILE,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,SUPABASE_DB_URL,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,SUPRSEND_API_BASE,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,SUPRSEND_STAGING_API_KEY,env,1,0.0,required
+anthropics/claude-code-action,SUPRSEND_STAGING_SERVICE_TOKEN,env,1,0.0,required
+anthropics/claude-code-action,SUPRSEND_STAGING_WORKSPACE_KEY,env,1,0.0,required
+anthropics/claude-code-action,SUPRSEND_STAGING_WORKSPACE_SECRET,env,1,0.0,required
+anthropics/claude-code-action,SWEEP_PROTOCOL,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,TAIL_LAB_FEEDBACK_TOKEN,env,1,0.0,required
+anthropics/claude-code-action,TARGET_DISCUSSION,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,TEAM_OWNER,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,TELEGRAM_BOT_TOKEN,env,1,0.0,required
+anthropics/claude-code-action,TELEGRAM_CHAT_ID,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,TESTER_APIFY_TOKEN_READ_ONLY,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,TEST_DATABASE_URL,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,TEST_MODE,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,TEST_USER_EMAIL,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,TEST_USER_PASSWORD,env,1,0.0,required
+anthropics/claude-code-action,TF_IN_AUTOMATION,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,THIRTY_DAYS_AGO,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,THREE_DAYS_AGO,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,TIINGO_TOKEN,env,1,0.0,required
+anthropics/claude-code-action,TLDR_FILE,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,TMDB_API_READ_ONLY_TOKEN,env,1,0.0,required
+anthropics/claude-code-action,TMDB_API_USER_TOKEN,env,1,0.0,required
+anthropics/claude-code-action,TMDB_PASSWORD,env,1,0.0,required
+anthropics/claude-code-action,TMDB_USERNAME,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,TOOLING_DIR,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,TOTAL_FILES,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,TOTAL_OCCURRENCES,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,TRACE_TO_LANGSMITH,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,TRACKER_SECRETS,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,TRACKING_ISSUE,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,TRANSFORMERS_OFFLINE,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,TRIAGE_HOOK_DEBUG_LOG,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,TRIAGE_ISSUE,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,TRIAGE_MODE,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,TRIGGER_ACTION,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,TRIGGER_EVENT,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,TRIGGER_ISSUE,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,TRIGGER_NUMBER,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,TRIGGER_TEXT,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,TRIGGER_URL,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,TRITHU_CHECK_BASE,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,TRUNCATED_COUNT,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,TRYGGHVERDAG_REVIEW_JOB,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,TYPESAFE_API_KEY,env,1,0.0,required
+anthropics/claude-code-action,UNITY_MCP_DEFAULT_INSTANCE,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,UNSPLASH_ACCESS_KEY,env,1,0.0,required
+anthropics/claude-code-action,UPGRADE_GUARD_RESULT,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,UPSTASH_API_KEY,env,1,0.0,required
+anthropics/claude-code-action,UPSTASH_EMAIL,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,UPSTREAM_DIR,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,USE_AGENT_SDK,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,USE_BUILTIN_RIPGREP,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,USE_SIMPLE_PROMPT,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,UV_CONSTRAINT,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,VADE_PROJECT_PAT,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,VERCEL_ACCESS_TOKEN,env,1,0.0,required
+anthropics/claude-code-action,VERCEL_AUTOMATION_BYPASS_SECRET,env,1,0.0,required
+anthropics/claude-code-action,VERCEL_BLOB_READ_WRITE_TOKEN,env,1,0.0,required
+anthropics/claude-code-action,VERSION_NAME,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,VITE_DEMO_MODE,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,VITE_GOOGLE_MAPS_API_KEY,env,1,0.0,required
+anthropics/claude-code-action,VITE_GRAPHQL_URL,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,VITE_RECAPTCHA_V2_SITE_KEY,env,1,0.0,required
+anthropics/claude-code-action,VITE_SITE_URL,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,VITE_SUPABASE_ANON_KEY,env,1,0.0,required
+anthropics/claude-code-action,VITE_SUPABASE_URL,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,WF_BRANCH,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,WF_NAME,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,WORKER_DIRECTORY,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,WORKFLOWS,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,WORKFLOW_HEALTH_REPORT_PATH,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,WORKFLOW_NAME,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,WORKFLOW_RUN_ID,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,WORKFLOW_RUN_NUMBER,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,WORKFLOW_RUN_URL,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,WORKFLOW_URL,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,WORKING_DIR,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,WORKSPACE,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,WRIGHT_CAP_STATE,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,WRITE_TOKEN_OK,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,WR_NAME,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,WR_URL,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,X_ACCESS_TOKEN,env,1,0.0,required
+anthropics/claude-code-action,X_ACCESS_TOKEN_SECRET,env,1,0.0,required
+anthropics/claude-code-action,X_API_KEY,env,1,0.0,required
+anthropics/claude-code-action,X_API_SECRET,env,1,0.0,required
+anthropics/claude-code-action,YESTERDAY,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,YOUTRACK_FORCE_PRIVATE_COMMENTS,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,YOUTUBE_DATA_API_KEY,env,1,0.0,required
+anthropics/claude-code-action,YOUTUBE_TOKEN_PICKLE_B64,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,ZAI_API_KEY,env,1,0.0,required
+anthropics/claude-code-action,ZAI_MODEL,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,ZENBU_HOOKS_ENABLED,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,_SIMULATOR_ID,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,additional_tools,with,1,0.0,not in the map
+anthropics/claude-code-action,allowed-tools,with,1,0.0,not in the map
+anthropics/claude-code-action,anthropic_base_url,with,1,0.0,LLM Service Settings
+anthropics/claude-code-action,api_key,with,1,0.0,required
+anthropics/claude-code-action,assignees,with,1,0.0,not in the map
+anthropics/claude-code-action,auto_merge,with,1,0.0,not in the map
+anthropics/claude-code-action,base_ref,with,1,0.0,not in the map
+anthropics/claude-code-action,claude_access_token,with,1,0.0,required
+anthropics/claude-code-action,claude_args:allowedbots,with,1,0.0,not in the map
+anthropics/claude-code-action,claude_args:appendsubagentsystempromptfile,with,1,0.0,not in the map
+anthropics/claude-code-action,claude_args:autocompact,with,1,0.0,not in the map
+anthropics/claude-code-action,claude_args:compact,with,1,0.0,not in the map
+anthropics/claude-code-action,claude_args:createpr,with,1,0.0,not in the map
+anthropics/claude-code-action,claude_args:denytools,with,1,0.0,not in the map
+anthropics/claude-code-action,claude_args:env,with,1,0.0,not in the map
+anthropics/claude-code-action,claude_args:frozenlockfile,with,1,0.0,not in the map
+anthropics/claude-code-action,claude_args:import,with,1,0.0,not in the map
+anthropics/claude-code-action,claude_args:maxthinkingtokens,with,1,0.0,LLM Hyperparameters
+anthropics/claude-code-action,claude_args:noautoupdate,with,1,0.0,not in the map
+anthropics/claude-code-action,claude_args:nochrome,with,1,0.0,not in the map
+anthropics/claude-code-action,claude_args:print,with,1,0.0,not in the map
+anthropics/claude-code-action,claude_args:remote,with,1,0.0,not in the map
+anthropics/claude-code-action,claude_args:s,with,1,0.0,not in the map
+anthropics/claude-code-action,claude_args:test,with,1,0.0,not in the map
+anthropics/claude-code-action,claude_args:versionbashgh,with,1,0.0,not in the map
+anthropics/claude-code-action,claude_expires_at,with,1,0.0,not in the map
+anthropics/claude-code-action,claude_refresh_token,with,1,0.0,required
+anthropics/claude-code-action,closes_issue,with,1,0.0,not in the map
+anthropics/claude-code-action,create_pr,with,1,0.0,not in the map
+anthropics/claude-code-action,create_pull_request,with,1,0.0,not in the map
+anthropics/claude-code-action,custom_bun_path,with,1,0.0,not in the map
+anthropics/claude-code-action,debug,with,1,0.0,not in the map
+anthropics/claude-code-action,direct,with,1,0.0,not in the map
+anthropics/claude-code-action,draft_pr,with,1,0.0,not in the map
+anthropics/claude-code-action,exclude,with,1,0.0,not in the map
+anthropics/claude-code-action,github-token,with,1,0.0,required
+anthropics/claude-code-action,github_app_installation_id,with,1,0.0,not in the map
+anthropics/claude-code-action,github_app_token,with,1,0.0,required
+anthropics/claude-code-action,include,with,1,0.0,not in the map
+anthropics/claude-code-action,instruction,with,1,0.0,not in the map
+anthropics/claude-code-action,max_iterations,with,1,0.0,not in the map
+anthropics/claude-code-action,max_tokens,with,1,0.0,not in the map
+anthropics/claude-code-action,mcp_servers,with,1,0.0,not in the map
+anthropics/claude-code-action,npm_config_before,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,npm_config_ignore_pnpmfile,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,npm_config_ignore_scripts,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,oauth_token,with,1,0.0,required
+anthropics/claude-code-action,output_file,with,1,0.0,not in the map
+anthropics/claude-code-action,pnpm_config_frozen_lockfile,env,1,0.0,Prompt Context Augmentation
+anthropics/claude-code-action,post_as_pr_comments,with,1,0.0,not in the map
+anthropics/claude-code-action,pr_labels,with,1,0.0,not in the map
+anthropics/claude-code-action,review_comment,with,1,0.0,not in the map
+anthropics/claude-code-action,review_comment_id,with,1,0.0,not in the map
+anthropics/claude-code-action,review_comment_prompt,with,1,0.0,not in the map
+anthropics/claude-code-action,scope,with,1,0.0,not in the map
+anthropics/claude-code-action,settings:availablemodels,with,1,0.0,not in the map
+anthropics/claude-code-action,settings:chat,with,1,0.0,not in the map
+anthropics/claude-code-action,settings:defaultmode,with,1,0.0,not in the map
+anthropics/claude-code-action,settings:disabledmcpjsonservers,with,1,0.0,Agent Permissions & Tools
+anthropics/claude-code-action,settings:disableskillshellexecution,with,1,0.0,not in the map
+anthropics/claude-code-action,settings:disableworkflows,with,1,0.0,not in the map
+anthropics/claude-code-action,settings:enableworkflows,with,1,0.0,not in the map
+anthropics/claude-code-action,settings:enforceavailablemodels,with,1,0.0,not in the map
+anthropics/claude-code-action,settings:fallbackmodel,with,1,0.0,not in the map
+anthropics/claude-code-action,settings:includegitinstructions,with,1,0.0,not in the map
+anthropics/claude-code-action,settings:language,with,1,0.0,not in the map
+anthropics/claude-code-action,settings:maxeffortlevel,with,1,0.0,not in the map
+anthropics/claude-code-action,settings:switchmodelsonflag,with,1,0.0,not in the map
+anthropics/claude-code-action,settings:ultracode,with,1,0.0,not in the map
+anthropics/claude-code-action,settings:workflowsizeguideline,with,1,0.0,not in the map
+anthropics/claude-code-action,temperature,with,1,0.0,not in the map
+anthropics/claude-code-action,trusted_bots,with,1,0.0,not in the map
+anthropics/claude-code-action,vertex_project_id,with,1,0.0,not in the map
+anthropics/claude-code-action,vertex_region,with,1,0.0,not in the map
+google-github-actions/run-gemini-cli,prompt,with,339,98.0,Prompt Customization
+google-github-actions/run-gemini-cli,gemini_api_key,with,338,97.7,required
+google-github-actions/run-gemini-cli,GITHUB_TOKEN,env,283,81.8,required
+google-github-actions/run-gemini-cli,gemini_cli_version,with,228,65.9,Others
+google-github-actions/run-gemini-cli,use_vertex_ai,with,222,64.2,LLM Service Settings
+google-github-actions/run-gemini-cli,gcp_project_id,with,219,63.3,LLM Service Settings
+google-github-actions/run-gemini-cli,REPOSITORY,env,218,63.0,Prompt Context Augmentation
+google-github-actions/run-gemini-cli,gcp_location,with,218,63.0,LLM Service Settings
+google-github-actions/run-gemini-cli,gcp_service_account,with,218,63.0,required
+google-github-actions/run-gemini-cli,gcp_workload_identity_provider,with,218,63.0,required
+google-github-actions/run-gemini-cli,gemini_model,with,215,62.1,LLM Selection
+google-github-actions/run-gemini-cli,use_gemini_code_assist,with,215,62.1,LLM Service Settings
+google-github-actions/run-gemini-cli,settings:telemetry,with,191,55.2,Others
+google-github-actions/run-gemini-cli,settings:tools,with,174,50.3,Agent Permissions & Tools
+google-github-actions/run-gemini-cli,gemini_debug,with,172,49.7,Others
+google-github-actions/run-gemini-cli,settings:model/maxsessionturns,with,170,49.1,LLM Hyperparameters
+google-github-actions/run-gemini-cli,google_api_key,with,147,42.5,required
+google-github-actions/run-gemini-cli,upload_artifacts,with,138,39.9,Others
+google-github-actions/run-gemini-cli,workflow_name,with,138,39.9,Others
+google-github-actions/run-gemini-cli,GEMINI_CLI_TRUST_WORKSPACE,env,132,38.2,Agent Permissions & Tools
+google-github-actions/run-gemini-cli,settings:mcpservers,with,129,37.3,Agent Permissions & Tools
+google-github-actions/run-gemini-cli,ISSUE_BODY,env,99,28.6,Prompt Context Augmentation
+google-github-actions/run-gemini-cli,ISSUE_TITLE,env,99,28.6,Prompt Context Augmentation
+google-github-actions/run-gemini-cli,ADDITIONAL_CONTEXT,env,94,27.2,Prompt Context Augmentation
+google-github-actions/run-gemini-cli,ISSUE_NUMBER,env,89,25.7,Prompt Context Augmentation
+google-github-actions/run-gemini-cli,AVAILABLE_LABELS,env,80,23.1,Prompt Context Augmentation
+google-github-actions/run-gemini-cli,settings,with,60,17.3,Others
+google-github-actions/run-gemini-cli,PULL_REQUEST_NUMBER,env,59,17.1,Prompt Context Augmentation
+google-github-actions/run-gemini-cli,IS_PULL_REQUEST,env,50,14.5,Prompt Context Augmentation
+google-github-actions/run-gemini-cli,DESCRIPTION,env,48,13.9,Prompt Context Augmentation
+google-github-actions/run-gemini-cli,TITLE,env,48,13.9,Prompt Context Augmentation
+google-github-actions/run-gemini-cli,EVENT_NAME,env,47,13.6,Prompt Context Augmentation
+google-github-actions/run-gemini-cli,settings:maxsessionturns,with,46,13.3,LLM Hyperparameters
+google-github-actions/run-gemini-cli,ISSUES_TO_TRIAGE,env,45,13.0,Prompt Context Augmentation
+google-github-actions/run-gemini-cli,github_pr_number,with,45,13.0,not in the map
+google-github-actions/run-gemini-cli,GEMINI_API_KEY,env,43,12.4,required
+google-github-actions/run-gemini-cli,github_issue_number,with,40,11.6,not in the map
+google-github-actions/run-gemini-cli,settings:coretools,with,36,10.4,Agent Permissions & Tools
+google-github-actions/run-gemini-cli,PR_NUMBER,env,22,6.4,Prompt Context Augmentation
+google-github-actions/run-gemini-cli,extensions,with,22,6.4,Agent Permissions & Tools
+google-github-actions/run-gemini-cli,ADDITIONAL_INSTRUCTIONS,env,18,5.2,Prompt Context Augmentation
+google-github-actions/run-gemini-cli,CHANGED_FILES,env,17,4.9,Prompt Context Augmentation
+google-github-actions/run-gemini-cli,PR_DATA,env,17,4.9,Prompt Context Augmentation
+google-github-actions/run-gemini-cli,IS_PR,env,16,4.6,Prompt Context Augmentation
+google-github-actions/run-gemini-cli,USER_REQUEST,env,16,4.6,Prompt Context Augmentation
+google-github-actions/run-gemini-cli,GH_TOKEN,env,12,3.5,required
+google-github-actions/run-gemini-cli,settings:mcp,with,8,2.3,Agent Permissions & Tools
+google-github-actions/run-gemini-cli,AGENT_DIRECTIVES,env,5,1.4,Prompt Context Augmentation
+google-github-actions/run-gemini-cli,settings:model/model,with,5,1.4,LLM Selection
+google-github-actions/run-gemini-cli,settings:security,with,5,1.4,Agent Permissions & Tools
+google-github-actions/run-gemini-cli,FIRESTORE_PROJECT,env,4,1.2,Prompt Context Augmentation
+google-github-actions/run-gemini-cli,settings:context,with,4,1.2,Prompt Context Augmentation
+google-github-actions/run-gemini-cli,BRANCH_NAME,env,3,0.9,Prompt Context Augmentation
+google-github-actions/run-gemini-cli,TRIGGERING_ACTOR,env,3,0.9,Prompt Context Augmentation
+google-github-actions/run-gemini-cli,command,with,3,0.9,not in the map
+google-github-actions/run-gemini-cli,CLI_VERSION,env,2,0.6,Prompt Context Augmentation
+google-github-actions/run-gemini-cli,GEMINI_EXP,env,2,0.6,Prompt Context Augmentation
+google-github-actions/run-gemini-cli,GEMINI_MODEL,env,2,0.6,LLM Selection
+google-github-actions/run-gemini-cli,GEMINI_STRICT_TELEMETRY_LIMITS,env,2,0.6,Prompt Context Augmentation
+google-github-actions/run-gemini-cli,settings:advanced,with,2,0.6,not in the map
+google-github-actions/run-gemini-cli,settings:filefiltering,with,2,0.6,not in the map
+google-github-actions/run-gemini-cli,settings:general,with,2,0.6,Others
+google-github-actions/run-gemini-cli,settings:model/name,with,2,0.6,LLM Selection
+google-github-actions/run-gemini-cli,settings:modelconfigs,with,2,0.6,not in the map
+google-github-actions/run-gemini-cli,settings:privacy,with,2,0.6,Others
+google-github-actions/run-gemini-cli,ADDITIONAL_CONTEXT_FILE,env,1,0.3,Prompt Context Augmentation
+google-github-actions/run-gemini-cli,AGENTS,env,1,0.3,Prompt Context Augmentation
+google-github-actions/run-gemini-cli,AGENT_COUNT,env,1,0.3,Prompt Context Augmentation
+google-github-actions/run-gemini-cli,AGENT_NAME,env,1,0.3,Prompt Context Augmentation
+google-github-actions/run-gemini-cli,AGENT_TOOLS,env,1,0.3,Prompt Context Augmentation
+google-github-actions/run-gemini-cli,APPROVAL_COMMENT,env,1,0.3,Prompt Context Augmentation
+google-github-actions/run-gemini-cli,ARTIFACT_TIMESTAMP,env,1,0.3,Prompt Context Augmentation
+google-github-actions/run-gemini-cli,ARTIFACT_VERSION,env,1,0.3,Prompt Context Augmentation
+google-github-actions/run-gemini-cli,AUTO_EXECUTE,env,1,0.3,Prompt Context Augmentation
+google-github-actions/run-gemini-cli,AVAILABLE_MILESTONES,env,1,0.3,Prompt Context Augmentation
+google-github-actions/run-gemini-cli,BASE_REF,env,1,0.3,Prompt Context Augmentation
+google-github-actions/run-gemini-cli,BUILD_ISSUE,env,1,0.3,Prompt Context Augmentation
+google-github-actions/run-gemini-cli,CLOUDSDK_AUTH_CREDENTIAL_FILE_OVERRIDE,env,1,0.3,Prompt Context Augmentation
+google-github-actions/run-gemini-cli,CLOUDSDK_CORE_PROJECT,env,1,0.3,Prompt Context Augmentation
+google-github-actions/run-gemini-cli,CLOUDSDK_PROJECT,env,1,0.3,Prompt Context Augmentation
+google-github-actions/run-gemini-cli,COMMAND,env,1,0.3,Prompt Context Augmentation
+google-github-actions/run-gemini-cli,COMMENTS_JSON,env,1,0.3,Prompt Context Augmentation
+google-github-actions/run-gemini-cli,COMMENT_COUNT,env,1,0.3,Prompt Context Augmentation
+google-github-actions/run-gemini-cli,CONTEXT_FILE,env,1,0.3,Prompt Context Augmentation
+google-github-actions/run-gemini-cli,CONTEXT_ID,env,1,0.3,Prompt Context Augmentation
+google-github-actions/run-gemini-cli,DEBUG,env,1,0.3,Prompt Context Augmentation
+google-github-actions/run-gemini-cli,DIFF_FILE,env,1,0.3,Prompt Context Augmentation
+google-github-actions/run-gemini-cli,EXTRA_CTX,env,1,0.3,Prompt Context Augmentation
+google-github-actions/run-gemini-cli,GCLOUD_PROJECT,env,1,0.3,Prompt Context Augmentation
+google-github-actions/run-gemini-cli,GCP_PROJECT,env,1,0.3,Prompt Context Augmentation
+google-github-actions/run-gemini-cli,GEMINI_API_KEY,with,1,0.3,required
+google-github-actions/run-gemini-cli,GEMINI_CLI_AUTO_APPROVE,env,1,0.3,Agent Permissions & Tools
+google-github-actions/run-gemini-cli,GEMINI_COMMENT_ID,env,1,0.3,Prompt Context Augmentation
+google-github-actions/run-gemini-cli,GEMINI_COMMENT_TYPE,env,1,0.3,Prompt Context Augmentation
+google-github-actions/run-gemini-cli,GEMINI_EFFECTIVE_PROMPT,env,1,0.3,Prompt Context Augmentation
+google-github-actions/run-gemini-cli,GEMINI_GITHUB_PAT,env,1,0.3,Prompt Context Augmentation
+google-github-actions/run-gemini-cli,GEMINI_MAX_READ_BYTES,env,1,0.3,Prompt Context Augmentation
+google-github-actions/run-gemini-cli,GEMINI_MCP_GITHUB_TOKEN,env,1,0.3,required
+google-github-actions/run-gemini-cli,GEMINI_TELEMETRY_ENABLED,env,1,0.3,Prompt Context Augmentation
+google-github-actions/run-gemini-cli,GEMINI_TELEMETRY_LOG_PROMPTS,env,1,0.3,Prompt Context Augmentation
+google-github-actions/run-gemini-cli,GEMINI_TELEMETRY_OUTFILE,env,1,0.3,Prompt Context Augmentation
+google-github-actions/run-gemini-cli,GEMINI_TELEMETRY_TARGET,env,1,0.3,Prompt Context Augmentation
+google-github-actions/run-gemini-cli,GEMINI_TRUST_WORKSPACE,env,1,0.3,Prompt Context Augmentation
+google-github-actions/run-gemini-cli,GITHUB_PERSONAL_ACCESS_TOKEN,env,1,0.3,required
+google-github-actions/run-gemini-cli,GITHUB_TOOLS,env,1,0.3,Prompt Context Augmentation
+google-github-actions/run-gemini-cli,GOOGLE_APPLICATION_CREDENTIALS,env,1,0.3,required
+google-github-actions/run-gemini-cli,GOOGLE_CLOUD_PROJECT,env,1,0.3,LLM Service Settings
+google-github-actions/run-gemini-cli,GOOGLE_GHA_CREDS_PATH,env,1,0.3,Prompt Context Augmentation
+google-github-actions/run-gemini-cli,HEAD_REF,env,1,0.3,Prompt Context Augmentation
+google-github-actions/run-gemini-cli,IMPLEMENT_AGENT,env,1,0.3,Prompt Context Augmentation
+google-github-actions/run-gemini-cli,INCREMENTAL,env,1,0.3,Prompt Context Augmentation
+google-github-actions/run-gemini-cli,ISSUE_AUTHOR,env,1,0.3,Prompt Context Augmentation
+google-github-actions/run-gemini-cli,ISSUE_LABELS,env,1,0.3,Prompt Context Augmentation
+google-github-actions/run-gemini-cli,PATCH,env,1,0.3,Prompt Context Augmentation
+google-github-actions/run-gemini-cli,PATCH_FILE,env,1,0.3,Prompt Context Augmentation
+google-github-actions/run-gemini-cli,PATH,env,1,0.3,Prompt Context Augmentation
+google-github-actions/run-gemini-cli,PLAN_COMMENT_ID,env,1,0.3,Prompt Context Augmentation
+google-github-actions/run-gemini-cli,PLAN_RUN_ID,env,1,0.3,Prompt Context Augmentation
+google-github-actions/run-gemini-cli,PRIOR_PRS,env,1,0.3,Prompt Context Augmentation
+google-github-actions/run-gemini-cli,PR_OWNER,env,1,0.3,Prompt Context Augmentation
+google-github-actions/run-gemini-cli,PR_REPO,env,1,0.3,Prompt Context Augmentation
+google-github-actions/run-gemini-cli,PR_TITLE,env,1,0.3,Prompt Context Augmentation
+google-github-actions/run-gemini-cli,REFERENCE_TASK_IDS,env,1,0.3,Prompt Context Augmentation
+google-github-actions/run-gemini-cli,REPO_NAME,env,1,0.3,Prompt Context Augmentation
+google-github-actions/run-gemini-cli,REPO_OWNER,env,1,0.3,Prompt Context Augmentation
+google-github-actions/run-gemini-cli,REQUEST,env,1,0.3,Prompt Context Augmentation
+google-github-actions/run-gemini-cli,REQUESTED_TOPIC,env,1,0.3,Prompt Context Augmentation
+google-github-actions/run-gemini-cli,RETRY_ATTEMPT,env,1,0.3,Prompt Context Augmentation
+google-github-actions/run-gemini-cli,SELECTED_MODEL,env,1,0.3,Prompt Context Augmentation
+google-github-actions/run-gemini-cli,SUPABASE_ANON_KEY,env,1,0.3,required
+google-github-actions/run-gemini-cli,SUPABASE_URL,env,1,0.3,Prompt Context Augmentation
+google-github-actions/run-gemini-cli,TARGET_PR,env,1,0.3,Prompt Context Augmentation
+google-github-actions/run-gemini-cli,allow-no-changes,with,1,0.3,not in the map
+google-github-actions/run-gemini-cli,auto-commit,with,1,0.3,not in the map
+google-github-actions/run-gemini-cli,files,with,1,0.3,not in the map
+google-github-actions/run-gemini-cli,gcp_token_format,with,1,0.3,LLM Service Settings
+google-github-actions/run-gemini-cli,gemini_args:yes,with,1,0.3,not in the map
+google-github-actions/run-gemini-cli,gemini_cli_trust_workplace,with,1,0.3,not in the map
+google-github-actions/run-gemini-cli,github_token,with,1,0.3,required
+google-github-actions/run-gemini-cli,settings:billing,with,1,0.3,not in the map
+google-github-actions/run-gemini-cli,settings:experimental,with,1,0.3,not in the map
+google-github-actions/run-gemini-cli,settings:hooksconfig,with,1,0.3,not in the map
+google-github-actions/run-gemini-cli,settings:model,with,1,0.3,LLM Selection
+google-github-actions/run-gemini-cli,settings:model/compressionthreshold,with,1,0.3,not in the map
+google-github-actions/run-gemini-cli,settings:model/skipnextspeakercheck,with,1,0.3,not in the map
+google-github-actions/run-gemini-cli,settings:model/temperature,with,1,0.3,not in the map
+google-github-actions/run-gemini-cli,settings:repositories,with,1,0.3,not in the map
+google-github-actions/run-gemini-cli,settings:shell,with,1,0.3,not in the map
+google-github-actions/run-gemini-cli,settings:usewritetodos,with,1,0.3,not in the map
+openai/codex-action,openai-api-key,with,542,96.6,required
+openai/codex-action,safety-strategy,with,361,64.3,Agent Permissions & Tools
+openai/codex-action,prompt-file,with,319,56.9,Prompt Customization
+openai/codex-action,sandbox,with,276,49.2,Agent Permissions & Tools
+openai/codex-action,model,with,271,48.3,LLM Selection
+openai/codex-action,prompt,with,242,43.1,Prompt Customization
+openai/codex-action,output-file,with,227,40.5,Output Settings
+openai/codex-action,permission-profile,with,212,37.8,Agent Permissions & Tools
+openai/codex-action,effort,with,195,34.8,LLM Hyperparameters
+openai/codex-action,allow-bots,with,96,17.1,Task Triggers & Modes
+openai/codex-action,responses-api-endpoint,with,93,16.6,LLM Service Settings
+openai/codex-action,allow-bot-users,with,87,15.5,Task Triggers & Modes
+openai/codex-action,output-schema-file,with,87,15.5,Output Settings
+openai/codex-action,codex-version,with,85,15.2,Others
+openai/codex-action,codex-args:ephemeral,with,84,15.0,Others
+openai/codex-action,working-directory,with,82,14.6,Others
+openai/codex-action,GH_TOKEN,env,72,12.8,required
+openai/codex-action,allow-users,with,72,12.8,Task Triggers & Modes
+openai/codex-action,codex-home,with,68,12.1,Others
+openai/codex-action,output-schema,with,55,9.8,Output Settings
+openai/codex-action,GITHUB_TOKEN,env,25,4.5,required
+openai/codex-action,codex-args:fullauto,with,18,3.2,Agent Permissions & Tools
+openai/codex-action,codex-user,with,18,3.2,Agent Permissions & Tools
+openai/codex-action,codex-args:c/web_search,with,10,1.8,Agent Permissions & Tools
+openai/codex-action,github-token,with,10,1.8,required
+openai/codex-action,script,with,10,1.8,not in the map
+openai/codex-action,CODEX_EXPECTED_HEAD_SHA,env,9,1.6,Prompt Context Augmentation
+openai/codex-action,CODEX_PR_NUMBER,env,9,1.6,Prompt Context Augmentation
+openai/codex-action,CODEX_REPOSITORY,env,9,1.6,Prompt Context Augmentation
+openai/codex-action,codex-args,with,9,1.6,Others
+openai/codex-action,DOCS_AGENT_BASE_SHA,env,8,1.4,Prompt Context Augmentation
+openai/codex-action,DOCS_AGENT_HEAD_SHA,env,8,1.4,Prompt Context Augmentation
+openai/codex-action,PR_NUMBER,env,8,1.4,Prompt Context Augmentation
+openai/codex-action,SEO_MCP_API_KEY,env,8,1.4,required
+openai/codex-action,openai_api_key,with,8,1.4,required
+openai/codex-action,OPENAI_API_KEY,env,7,1.2,required
+openai/codex-action,DATAFORSEO_LOGIN,env,6,1.1,Prompt Context Augmentation
+openai/codex-action,DATAFORSEO_PASSWORD,env,6,1.1,required
+openai/codex-action,codex-args:c/model_providers/codex-action-responses-proxy/stream_idle_timeout_ms,with,6,1.1,LLM Service Settings
+openai/codex-action,codex-args:c/model_providers/codex-action-responses-proxy/stream_max_retries,with,6,1.1,LLM Service Settings
+openai/codex-action,codex-args:c/service_tier,with,6,1.1,not in the map
+openai/codex-action,BASELINE_REF,env,5,0.9,Prompt Context Augmentation
+openai/codex-action,BASELINE_SHA,env,5,0.9,Prompt Context Augmentation
+openai/codex-action,CANDIDATE_REF,env,5,0.9,Prompt Context Augmentation
+openai/codex-action,CANDIDATE_SHA,env,5,0.9,Prompt Context Augmentation
+openai/codex-action,CRABBOX_ACCESS_CLIENT_ID,env,5,0.9,Prompt Context Augmentation
+openai/codex-action,CRABBOX_ACCESS_CLIENT_SECRET,env,5,0.9,required
+openai/codex-action,CRABBOX_AWS_REGION,env,5,0.9,Prompt Context Augmentation
+openai/codex-action,CRABBOX_CAPACITY_REGIONS,env,5,0.9,Prompt Context Augmentation
+openai/codex-action,CRABBOX_COORDINATOR,env,5,0.9,Prompt Context Augmentation
+openai/codex-action,CRABBOX_COORDINATOR_TOKEN,env,5,0.9,required
+openai/codex-action,CRABBOX_LEASE_ID,env,5,0.9,Prompt Context Augmentation
+openai/codex-action,CRABBOX_PROVIDER,env,5,0.9,Prompt Context Augmentation
+openai/codex-action,MANTIS_CANDIDATE_TRUST,env,5,0.9,Prompt Context Augmentation
+openai/codex-action,MANTIS_INSTRUCTIONS,env,5,0.9,Prompt Context Augmentation
+openai/codex-action,MANTIS_OUTPUT_DIR,env,5,0.9,Prompt Context Augmentation
+openai/codex-action,MANTIS_PR_NUMBER,env,5,0.9,Prompt Context Augmentation
+openai/codex-action,OPENCLAW_QA_CONVEX_SECRET_CI,env,5,0.9,Prompt Context Augmentation
+openai/codex-action,OPENCLAW_QA_CONVEX_SITE_URL,env,5,0.9,Prompt Context Augmentation
+openai/codex-action,OPENCLAW_QA_CREDENTIAL_OWNER_ID,env,5,0.9,Prompt Context Augmentation
+openai/codex-action,OPENCLAW_QA_MANTIS_CRABBOX_COORDINATOR,env,5,0.9,Prompt Context Augmentation
+openai/codex-action,OPENCLAW_QA_MANTIS_CRABBOX_COORDINATOR_TOKEN,env,5,0.9,required
+openai/codex-action,OPENCLAW_TELEGRAM_USER_CRABBOX_BIN,env,5,0.9,Prompt Context Augmentation
+openai/codex-action,OPENCLAW_TELEGRAM_USER_CRABBOX_PROVIDER,env,5,0.9,Prompt Context Augmentation
+openai/codex-action,OPENCLAW_TELEGRAM_USER_DRIVER_SCRIPT,env,5,0.9,Prompt Context Augmentation
+openai/codex-action,OPENCLAW_TELEGRAM_USER_PROOF_CMD,env,5,0.9,Prompt Context Augmentation
+openai/codex-action,PR_HEAD_SHA,env,5,0.9,Prompt Context Augmentation
+openai/codex-action,codex-args:c/model_reasoning_effort,with,5,0.9,LLM Hyperparameters
+openai/codex-action,codex-args:json,with,5,0.9,Output Settings
+openai/codex-action,codex-args:outputschema,with,5,0.9,Output Settings
+openai/codex-action,ACTIONS_ID_TOKEN_REQUEST_TOKEN,env,4,0.7,required
+openai/codex-action,GH_CONFIG_DIR,env,4,0.7,Prompt Context Augmentation
+openai/codex-action,MATURITY_EVIDENCE_DIR,env,4,0.7,Prompt Context Augmentation
+openai/codex-action,MATURITY_SCORES_PATH,env,4,0.7,Prompt Context Augmentation
+openai/codex-action,MATURITY_TAXONOMY_PATH,env,4,0.7,Prompt Context Augmentation
+openai/codex-action,TMPDIR,env,4,0.7,Prompt Context Augmentation
+openai/codex-action,XDG_CACHE_HOMES,env,4,0.7,Prompt Context Augmentation
+openai/codex-action,codex-args:c/model_verbosity,with,4,0.7,LLM Hyperparameters
+openai/codex-action,codex-args:c/sandbox_mode,with,4,0.7,Agent Permissions & Tools
+openai/codex-action,codex-args:enable,with,4,0.7,not in the map
+openai/codex-action,codex_args:c/sandbox_mode,with,4,0.7,Agent Permissions & Tools
+openai/codex-action,ACTIONS_ID_TOKEN_REQUEST_URL,env,3,0.5,Prompt Context Augmentation
+openai/codex-action,COURT_ID,env,3,0.5,Prompt Context Augmentation
+openai/codex-action,DATED_TODO_SWEEP_DATE,env,3,0.5,Prompt Context Augmentation
+openai/codex-action,DOCKET_ID,env,3,0.5,Prompt Context Augmentation
+openai/codex-action,EVENT_ID,env,3,0.5,Prompt Context Augmentation
+openai/codex-action,FEDCOURTS_CORPUS_BACKEND,env,3,0.5,Prompt Context Augmentation
+openai/codex-action,MODEL_ID,env,3,0.5,Prompt Context Augmentation
+openai/codex-action,PR_BASE_SHA,env,3,0.5,Prompt Context Augmentation
+openai/codex-action,RUN_ID,env,3,0.5,Prompt Context Augmentation
+openai/codex-action,UV_CACHE_DIR,env,3,0.5,Prompt Context Augmentation
+openai/codex-action,UV_NO_SYNC,env,3,0.5,Prompt Context Augmentation
+openai/codex-action,codex-args:c/sandbox_workspace_write/network_access,with,3,0.5,Agent Permissions & Tools
+openai/codex-action,ACTIONS_RUNTIME_TOKEN,env,2,0.4,required
+openai/codex-action,BASE_REF,env,2,0.4,Prompt Context Augmentation
+openai/codex-action,CURRENT_HEAD_SHA,env,2,0.4,Prompt Context Augmentation
+openai/codex-action,DIFF_BASE_SHA,env,2,0.4,Prompt Context Augmentation
+openai/codex-action,ELEVENLABS_API_KEY,env,2,0.4,required
+openai/codex-action,EVALUATOR_ID,env,2,0.4,Prompt Context Augmentation
+openai/codex-action,EVENT_TYPE,env,2,0.4,Prompt Context Augmentation
+openai/codex-action,HEAD_SHA,env,2,0.4,Prompt Context Augmentation
+openai/codex-action,IS_FOLLOW_UP_REVIEW,env,2,0.4,Prompt Context Augmentation
+openai/codex-action,IS_PR,env,2,0.4,Prompt Context Augmentation
+openai/codex-action,LATEST_BOT_REVIEW_COMMIT,env,2,0.4,Prompt Context Augmentation
+openai/codex-action,LATEST_BOT_REVIEW_ID,env,2,0.4,Prompt Context Augmentation
+openai/codex-action,NEXT_PUBLIC_SITE_URL,env,2,0.4,Prompt Context Augmentation
+openai/codex-action,NEXT_PUBLIC_SUPABASE_ANON_KEY,env,2,0.4,required
+openai/codex-action,NEXT_PUBLIC_SUPABASE_URL,env,2,0.4,Prompt Context Augmentation
+openai/codex-action,NOUN_PROJECT_KEY,env,2,0.4,required
+openai/codex-action,NOUN_PROJECT_SECRET,env,2,0.4,required
+openai/codex-action,PLATES_AGENT_GIT,env,2,0.4,Prompt Context Augmentation
+openai/codex-action,REPO,env,2,0.4,Prompt Context Augmentation
+openai/codex-action,REVIEW_CONTEXT_PATH,env,2,0.4,Prompt Context Augmentation
+openai/codex-action,TARGET_NUMBER,env,2,0.4,Prompt Context Augmentation
+openai/codex-action,TRIGGERING_COMMENT_ID,env,2,0.4,Prompt Context Augmentation
+openai/codex-action,check-write-access,with,2,0.4,not in the map
+openai/codex-action,codex-args:askforapproval,with,2,0.4,not in the map
+openai/codex-action,codex-args:c/project_doc_max_bytes,with,2,0.4,not in the map
+openai/codex-action,codex-args:disable,with,2,0.4,not in the map
+openai/codex-action,codex-args:ignorerules,with,2,0.4,not in the map
+openai/codex-action,codex-args:model,with,2,0.4,LLM Selection
+openai/codex-action,github-oidc,with,2,0.4,not in the map
+openai/codex-action,identity-provider-id,with,2,0.4,not in the map
+openai/codex-action,npm_config_cache,env,2,0.4,Prompt Context Augmentation
+openai/codex-action,oidc-audience,with,2,0.4,not in the map
+openai/codex-action,path,with,2,0.4,not in the map
+openai/codex-action,persist-credentials,with,2,0.4,required
+openai/codex-action,ref,with,2,0.4,not in the map
+openai/codex-action,repository,with,2,0.4,not in the map
+openai/codex-action,service-account-id,with,2,0.4,not in the map
+openai/codex-action,AI_TEST_USER_BROKER_TOKEN,env,1,0.2,required
+openai/codex-action,APP_URL,env,1,0.2,Prompt Context Augmentation
+openai/codex-action,ARGOCD_AUTH_TOKEN,env,1,0.2,required
+openai/codex-action,AUTHOR,env,1,0.2,Prompt Context Augmentation
+openai/codex-action,AWS_BEARER_TOKEN_BEDROCK,env,1,0.2,Prompt Context Augmentation
+openai/codex-action,AWS_REGION,env,1,0.2,Prompt Context Augmentation
+openai/codex-action,BACKPORT_CONTEXT_FILE,env,1,0.2,Prompt Context Augmentation
+openai/codex-action,BACKPORT_FIX_CONTEXT_FILE,env,1,0.2,Prompt Context Augmentation
+openai/codex-action,BASELINE_FINAL_MESSAGE,env,1,0.2,Prompt Context Augmentation
+openai/codex-action,BASE_SHA,env,1,0.2,Prompt Context Augmentation
+openai/codex-action,BASH_ENV,env,1,0.2,Prompt Context Augmentation
+openai/codex-action,BRANCH,env,1,0.2,Prompt Context Augmentation
+openai/codex-action,CANDIDATE_DATA,env,1,0.2,Prompt Context Augmentation
+openai/codex-action,CARGO_HOME,env,1,0.2,Prompt Context Augmentation
+openai/codex-action,CODEX_FINAL,env,1,0.2,Prompt Context Augmentation
+openai/codex-action,FROM_SHA,env,1,0.2,Prompt Context Augmentation
+openai/codex-action,GITHUB_STEP_SUMMARY,env,1,0.2,Prompt Context Augmentation
+openai/codex-action,HEAD_REF,env,1,0.2,Prompt Context Augmentation
+openai/codex-action,ISSUE_CONTEXT_PATH,env,1,0.2,Prompt Context Augmentation
+openai/codex-action,ISSUE_NUMBER,env,1,0.2,Prompt Context Augmentation
+openai/codex-action,ISSUE_TITLE,env,1,0.2,Prompt Context Augmentation
+openai/codex-action,IS_FORK,env,1,0.2,Prompt Context Augmentation
+openai/codex-action,LABEL,env,1,0.2,Prompt Context Augmentation
+openai/codex-action,LIBRARIAN_SINCE,env,1,0.2,Prompt Context Augmentation
+openai/codex-action,LIBRARIAN_UNTIL,env,1,0.2,Prompt Context Augmentation
+openai/codex-action,LOCALE,env,1,0.2,Prompt Context Augmentation
+openai/codex-action,MANTIS_BASELINE_ROOT,env,1,0.2,Prompt Context Augmentation
+openai/codex-action,MANTIS_CANDIDATE_ROOT,env,1,0.2,Prompt Context Augmentation
+openai/codex-action,MANTIS_NODE_BIN,env,1,0.2,Prompt Context Augmentation
+openai/codex-action,MANTIS_PNPM_BIN,env,1,0.2,Prompt Context Augmentation
+openai/codex-action,MODE,env,1,0.2,Prompt Context Augmentation
+openai/codex-action,MOMENTIC_API_KEY,env,1,0.2,required
+openai/codex-action,MO_EFFORT,env,1,0.2,Prompt Context Augmentation
+openai/codex-action,NOTION_TOKEN,env,1,0.2,required
+openai/codex-action,PREDICTOR_ID,env,1,0.2,Prompt Context Augmentation
+openai/codex-action,PRIOR_CONTEXT_DISCARDED,env,1,0.2,Prompt Context Augmentation
+openai/codex-action,PROJECT_TOKEN,env,1,0.2,required
+openai/codex-action,PR_BASE_REF,env,1,0.2,Prompt Context Augmentation
+openai/codex-action,PR_BODY,env,1,0.2,Prompt Context Augmentation
+openai/codex-action,PR_ESCALATION_REASONS,env,1,0.2,Prompt Context Augmentation
+openai/codex-action,PR_RISK_LEVEL,env,1,0.2,Prompt Context Augmentation
+openai/codex-action,PR_TITLE,env,1,0.2,Prompt Context Augmentation
+openai/codex-action,RELEASE_VALIDATION_ARTIFACT_PATH,env,1,0.2,Prompt Context Augmentation
+openai/codex-action,RELEASE_VALIDATION_GUIDANCE_MAIN_SHA,env,1,0.2,Prompt Context Augmentation
+openai/codex-action,RELEASE_VALIDATION_RELEASE_COMMIT,env,1,0.2,Prompt Context Augmentation
+openai/codex-action,RELEASE_VALIDATION_TAG,env,1,0.2,Prompt Context Augmentation
+openai/codex-action,TRIAL_SECRET_CANARY,env,1,0.2,Prompt Context Augmentation
+openai/codex-action,UOS_AGENT_AUTH_TOKEN,env,1,0.2,required
+openai/codex-action,UOS_AGENT_BUS_URL,env,1,0.2,Prompt Context Augmentation
+openai/codex-action,UOS_GH_INSTALLATION_ID,env,1,0.2,Prompt Context Augmentation
+openai/codex-action,UOS_GH_OWNER,env,1,0.2,Prompt Context Augmentation
+openai/codex-action,UOS_GH_REPO,env,1,0.2,Prompt Context Augmentation
+openai/codex-action,UOS_KERNEL_TOKEN,env,1,0.2,required
+openai/codex-action,UOS_MARKETPLACE_GH_TOKEN,env,1,0.2,required
+openai/codex-action,UOS_MARKETPLACE_ORG,env,1,0.2,Prompt Context Augmentation
+openai/codex-action,XDG_CACHE_HOME,env,1,0.2,Prompt Context Augmentation
+openai/codex-action,anthropic_api_key,with,1,0.2,required
+openai/codex-action,claude_args,with,1,0.2,not in the map
+openai/codex-action,codex-args:c/include_environment_context,with,1,0.2,not in the map
+openai/codex-action,codex-args:c/model_catalog_json,with,1,0.2,not in the map
+openai/codex-action,codex-args:c/sandbox_workspace_write/writable_roots,with,1,0.2,Agent Permissions & Tools
+openai/codex-action,codex-args:c/skills/include_instructions,with,1,0.2,not in the map
+openai/codex-action,codex-args:cd,with,1,0.2,Others
+openai/codex-action,codex-args:ignoreuserconfig,with,1,0.2,not in the map
+openai/codex-action,codex-args:image,with,1,0.2,Input Settings
+openai/codex-action,codex-args:version,with,1,0.2,not in the map
+openai/codex-action,codex_args:c/model_reasoning_effort,with,1,0.2,LLM Hyperparameters
+openai/codex-action,command,with,1,0.2,not in the map
+openai/codex-action,npm_config_ignore_scripts,env,1,0.2,Prompt Context Augmentation
+openai/codex-action,result-encoding,with,1,0.2,not in the map
+openai/codex-action,safety_strategy,with,1,0.2,Agent Permissions & Tools

@@ -1,0 +1,7 @@
+action,repositories,mature (>50 PRs),"mature, workflow ran","mature, ran on a PR",PRs with a run,"mature, no run on a PR",no run on a PR %
+anthropics/claude-code-action,17345,7531,6474,5530,883688,2001,26.6
+openai/codex-action,1071,459,361,207,36616,252,54.9
+google-github-actions/run-gemini-cli,676,203,145,99,5488,104,51.2
+anc95/ChatGPT-CodeReview,491,125,46,44,1745,81,64.8
+The-PR-Agent/pr-agent,350,143,135,134,13427,9,6.3
+All five,19933,8461,7161,6014,940964,2447,28.9
