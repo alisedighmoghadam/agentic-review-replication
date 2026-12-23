@@ -1,4 +1,7 @@
 action,pattern,category
+anthropics/claude-code-action,anthropic_(federation_rule_id|organization_id|service_account_id|workspace_id|oidc_audience),required
+anthropics/claude-code-action,allow_fork_prs|restrict_untrusted_prs,Task Triggers & Modes
+anthropics/claude-code-action,include_comments_by_actor|exclude_comments_by_actor,Input Settings
 anthropics/claude-code-action,trigger_phrase|assignee_trigger|label_trigger|mode|allowed_bots|allowed_non_write_users,Task Triggers & Modes
 anthropics/claude-code-action,prompt|direct_prompt|override_prompt|custom_instructions,Prompt Customization
 anthropics/claude-code-action,claude_args:(systemprompt|appendsystemprompt|systempromptfile|appendsystempromptfile),Prompt Customization
@@ -15,6 +18,7 @@ anthropics/claude-code-action,claude_args:(outputformat|jsonschema|includepartia
 anthropics/claude-code-action,bot_id|bot_name|path_to_claude_code_executable|path_to_bun_executable|show_full_output|claude_env|claude_args|settings,Others
 anthropics/claude-code-action,claude_args:(debug|verbose|settings)|settings:(env|hooks|cleanupperioddays|statusline),Others
 anthropics/claude-code-action,otel_.+|claude_code_enable_telemetry|claude_code_enhanced_telemetry_beta|disable_telemetry|disable_error_reporting|claude_code_disable_nonessential_traffic|claude_code_disable_experimental_betas|disable_prompt_caching|api_timeout_ms,Others
+openai/codex-action,github[-_]oidc|identity[-_]provider[-_]id|oidc[-_]audience|service[-_]account[-_]id,required
 openai/codex-action,allow[-_]users|allow[-_]bots|allow[-_]bot[-_]users,Task Triggers & Modes
 openai/codex-action,prompt|prompt[-_]file,Prompt Customization
 openai/codex-action,model|codex[-_]args:(model|m|c/model),LLM Selection
@@ -34,6 +38,7 @@ google-github-actions/run-gemini-cli,prompt,Prompt Customization
 google-github-actions/run-gemini-cli,extensions|settings:(tools|coretools|excludetools|allowedtools|mcpservers|mcp|sandbox|autoaccept|security|allowmcpservers|excludemcpservers)|gemini_cli_trust_workspace|gemini_cli_auto_approve,Agent Permissions & Tools
 google-github-actions/run-gemini-cli,gemini_args:(yolo|y|approvalmode|sandbox|s|allowedtools|allowedmcpservernames|extensions|e|includedirectories),Agent Permissions & Tools
 google-github-actions/run-gemini-cli,settings:(context|contextfilename),Prompt Context Augmentation
+google-github-actions/run-gemini-cli,github_pr_number|github_issue_number,Input Settings
 google-github-actions/run-gemini-cli,gemini_cli_version|gemini_debug|upload_artifacts|use_pnpm|workflow_name|settings|gemini_args|settings:(telemetry|general|ui|usagestatisticsenabled|privacy|checkpointing)|gemini_args:(debug|d|outputformat|o),Others
 anc95/ChatGPT-CodeReview,max_patch_length|ignore_patterns|include_patterns,Input Settings
 anc95/ChatGPT-CodeReview,azure_api_version|openai_api_endpoint,LLM Service Settings
@@ -43,7 +48,7 @@ anc95/ChatGPT-CodeReview,prompt,Prompt Customization
 anc95/ChatGPT-CodeReview,language|nlp_language,Prompt Context Augmentation
 anc95/ChatGPT-CodeReview,use_github_models,LLM Service Settings
 anc95/ChatGPT-CodeReview,log_level,Others
-The-PR-Agent/pr-agent,github_action(_config)?\.enable_output,Output Settings
+The-PR-Agent/pr-agent,github_action(_config)?\.enable_output|artifact_instructions|artifact_path,Output Settings
 The-PR-Agent/pr-agent,github_action(_config)?\..+,Task Triggers & Modes
 The-PR-Agent/pr-agent,config\.(model|model_weak|model_reasoning|model_turbo|fallback_models),LLM Selection
 The-PR-Agent/pr-agent,config\.(temperature|custom_model_max_tokens|max_model_tokens|max_output_tokens|reasoning_effort|seed),LLM Hyperparameters

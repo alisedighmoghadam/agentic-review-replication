@@ -8,9 +8,9 @@ anthropics/claude-code-action,after a month,6773.0,10803,62.7
 anthropics/claude-code-action,changed: Action reference (uses),4005.0,9796,40.9
 anthropics/claude-code-action,changed: Step name,803.0,9796,8.2
 anthropics/claude-code-action,"changed: Workflow triggers (on, if)",5225.0,9796,53.3
-anthropics/claude-code-action,changed: Other step settings,1678.0,9796,17.1
-anthropics/claude-code-action,changed: Task Triggers & Modes,1358.0,9796,13.9
-anthropics/claude-code-action,changed: Input Settings,0.0,9796,0.0
+anthropics/claude-code-action,changed: Other step settings,1472.0,9796,15.0
+anthropics/claude-code-action,changed: Task Triggers & Modes,1421.0,9796,14.5
+anthropics/claude-code-action,changed: Input Settings,95.0,9796,1.0
 anthropics/claude-code-action,changed: LLM Service Settings,223.0,9796,2.3
 anthropics/claude-code-action,changed: LLM Selection,2219.0,9796,22.7
 anthropics/claude-code-action,changed: LLM Hyperparameters,1712.0,9796,17.5
@@ -28,7 +28,7 @@ openai/codex-action,after a month,299.0,561,53.3
 openai/codex-action,changed: Action reference (uses),222.0,478,46.4
 openai/codex-action,changed: Step name,75.0,478,15.7
 openai/codex-action,"changed: Workflow triggers (on, if)",293.0,478,61.3
-openai/codex-action,changed: Other step settings,105.0,478,22.0
+openai/codex-action,changed: Other step settings,103.0,478,21.5
 openai/codex-action,changed: Task Triggers & Modes,69.0,478,14.4
 openai/codex-action,changed: Input Settings,0.0,478,0.0
 openai/codex-action,changed: LLM Service Settings,27.0,478,5.6
@@ -48,9 +48,9 @@ google-github-actions/run-gemini-cli,after a month,218.0,346,63.0
 google-github-actions/run-gemini-cli,changed: Action reference (uses),81.0,310,26.1
 google-github-actions/run-gemini-cli,changed: Step name,30.0,310,9.7
 google-github-actions/run-gemini-cli,"changed: Workflow triggers (on, if)",126.0,310,40.6
-google-github-actions/run-gemini-cli,changed: Other step settings,82.0,310,26.5
+google-github-actions/run-gemini-cli,changed: Other step settings,63.0,310,20.3
 google-github-actions/run-gemini-cli,changed: Task Triggers & Modes,0.0,310,0.0
-google-github-actions/run-gemini-cli,changed: Input Settings,0.0,310,0.0
+google-github-actions/run-gemini-cli,changed: Input Settings,25.0,310,8.1
 google-github-actions/run-gemini-cli,changed: LLM Service Settings,28.0,310,9.0
 google-github-actions/run-gemini-cli,changed: LLM Selection,54.0,310,17.4
 google-github-actions/run-gemini-cli,changed: LLM Hyperparameters,53.0,310,17.1
@@ -108,9 +108,9 @@ All five,after a month,7365.0,11950,61.6
 All five,changed: Action reference (uses),4363.0,10747,40.6
 All five,changed: Step name,917.0,10747,8.5
 All five,"changed: Workflow triggers (on, if)",5708.0,10747,53.1
-All five,changed: Other step settings,1887.0,10747,17.6
-All five,changed: Task Triggers & Modes,1456.0,10747,13.5
-All five,changed: Input Settings,12.0,10747,0.1
+All five,changed: Other step settings,1660.0,10747,15.4
+All five,changed: Task Triggers & Modes,1519.0,10747,14.1
+All five,changed: Input Settings,132.0,10747,1.2
 All five,changed: LLM Service Settings,306.0,10747,2.8
 All five,changed: LLM Selection,2443.0,10747,22.7
 All five,changed: LLM Hyperparameters,1867.0,10747,17.4

@@ -156,8 +156,8 @@ The-PR-Agent/pr-agent,PR_REVIEWER__INLINE_CODE_COMMENTS,env,1,0.8,Output Setting
 The-PR-Agent/pr-agent,PR_REVIEWER__INLINE_KEY_ISSUES,env,1,0.8,Output Settings
 The-PR-Agent/pr-agent,ZAI_API_BASE,env,1,0.8,not in the map
 The-PR-Agent/pr-agent,ZAI__KEY,env,1,0.8,required
-The-PR-Agent/pr-agent,artifact_instructions,with,1,0.8,not in the map
-The-PR-Agent/pr-agent,artifact_path,with,1,0.8,not in the map
+The-PR-Agent/pr-agent,artifact_instructions,with,1,0.8,Output Settings
+The-PR-Agent/pr-agent,artifact_path,with,1,0.8,Output Settings
 The-PR-Agent/pr-agent,aws-AWS_ACCESS_KEY_ID,env,1,0.8,required
 The-PR-Agent/pr-agent,aws-AWS_REGION_NAME,env,1,0.8,LLM Service Settings
 The-PR-Agent/pr-agent,aws-AWS_SECRET_ACCESS_KEY,env,1,0.8,required
@@ -267,11 +267,11 @@ anthropics/claude-code-action,claude_args:adddir,with,174,1.6,Agent Permissions 
 anthropics/claude-code-action,claude_args:mcpconfig,with,171,1.6,Agent Permissions & Tools
 anthropics/claude-code-action,path_to_claude_code_executable,with,170,1.6,Others
 anthropics/claude-code-action,timeout_minutes,with,169,1.6,LLM Hyperparameters
-anthropics/claude-code-action,anthropic_federation_rule_id,with,167,1.5,not in the map
-anthropics/claude-code-action,anthropic_organization_id,with,167,1.5,not in the map
+anthropics/claude-code-action,anthropic_federation_rule_id,with,167,1.5,required
+anthropics/claude-code-action,anthropic_organization_id,with,167,1.5,required
 anthropics/claude-code-action,settings:permissions,with,166,1.5,Agent Permissions & Tools
 anthropics/claude-code-action,branch_prefix,with,162,1.5,Output Settings
-anthropics/claude-code-action,anthropic_service_account_id,with,156,1.4,not in the map
+anthropics/claude-code-action,anthropic_service_account_id,with,156,1.4,required
 anthropics/claude-code-action,claude_args:settingsources,with,155,1.4,Agent Permissions & Tools
 anthropics/claude-code-action,base_branch,with,154,1.4,Output Settings
 anthropics/claude-code-action,use_commit_signing,with,137,1.3,Output Settings
@@ -280,9 +280,9 @@ anthropics/claude-code-action,settings,with,128,1.2,Others
 anthropics/claude-code-action,CLAUDE_CODE_SUBPROCESS_ENV_SCRUB,env,126,1.2,Agent Permissions & Tools
 anthropics/claude-code-action,label_trigger,with,114,1.1,Task Triggers & Modes
 anthropics/claude-code-action,settings:env,with,113,1.0,Others
-anthropics/claude-code-action,include_comments_by_actor,with,112,1.0,not in the map
+anthropics/claude-code-action,include_comments_by_actor,with,112,1.0,Input Settings
 anthropics/claude-code-action,bot_name,with,111,1.0,Others
-anthropics/claude-code-action,anthropic_workspace_id,with,108,1.0,not in the map
+anthropics/claude-code-action,anthropic_workspace_id,with,108,1.0,required
 anthropics/claude-code-action,bot_id,with,108,1.0,Others
 anthropics/claude-code-action,GITHUB_TOKEN,env,106,1.0,required
 anthropics/claude-code-action,classify_inline_comments,with,103,1.0,Output Settings
@@ -294,7 +294,7 @@ anthropics/claude-code-action,claude_args:settings,with,85,0.8,Others
 anthropics/claude-code-action,custom_instructions,with,84,0.8,Prompt Customization
 anthropics/claude-code-action,PR_NUMBER,env,81,0.7,Prompt Context Augmentation
 anthropics/claude-code-action,path_to_bun_executable,with,78,0.7,Others
-anthropics/claude-code-action,allow_fork_prs,with,74,0.7,not in the map
+anthropics/claude-code-action,allow_fork_prs,with,74,0.7,Task Triggers & Modes
 anthropics/claude-code-action,settings:hooks,with,72,0.7,Others
 anthropics/claude-code-action,claude_args,with,67,0.6,Others
 anthropics/claude-code-action,ANTHROPIC_DEFAULT_SONNET_MODEL,env,65,0.6,LLM Selection
@@ -309,9 +309,9 @@ anthropics/claude-code-action,assignee_trigger,with,48,0.4,Task Triggers & Modes
 anthropics/claude-code-action,ANTHROPIC_MODEL,env,46,0.4,LLM Selection
 anthropics/claude-code-action,mode,with,44,0.4,Task Triggers & Modes
 anthropics/claude-code-action,GH_REPO,env,43,0.4,Prompt Context Augmentation
-anthropics/claude-code-action,restrict_untrusted_prs,with,41,0.4,not in the map
+anthropics/claude-code-action,restrict_untrusted_prs,with,41,0.4,Task Triggers & Modes
 anthropics/claude-code-action,ISSUE_NUMBER,env,40,0.4,Prompt Context Augmentation
-anthropics/claude-code-action,exclude_comments_by_actor,with,39,0.4,not in the map
+anthropics/claude-code-action,exclude_comments_by_actor,with,39,0.4,Input Settings
 anthropics/claude-code-action,settings:attribution,with,38,0.4,Output Settings
 anthropics/claude-code-action,AWS_REGION,env,37,0.3,LLM Service Settings
 anthropics/claude-code-action,use_vertex,with,35,0.3,LLM Service Settings
@@ -512,7 +512,7 @@ anthropics/claude-code-action,TS_CROSS_REPO_TOKEN,env,3,0.0,required
 anthropics/claude-code-action,WC_BOT_TOKEN,env,3,0.0,required
 anthropics/claude-code-action,WHATSAPP_PROVIDER,env,3,0.0,Prompt Context Augmentation
 anthropics/claude-code-action,anthropic-api-key,with,3,0.0,required
-anthropics/claude-code-action,anthropic_oidc_audience,with,3,0.0,not in the map
+anthropics/claude-code-action,anthropic_oidc_audience,with,3,0.0,required
 anthropics/claude-code-action,claude_args:bare,with,3,0.0,not in the map
 anthropics/claude-code-action,claude_args:safemode,with,3,0.0,not in the map
 anthropics/claude-code-action,commit-message,with,3,0.0,not in the map
@@ -1511,9 +1511,9 @@ google-github-actions/run-gemini-cli,TITLE,env,48,13.9,Prompt Context Augmentati
 google-github-actions/run-gemini-cli,EVENT_NAME,env,47,13.6,Prompt Context Augmentation
 google-github-actions/run-gemini-cli,settings:maxsessionturns,with,46,13.3,LLM Hyperparameters
 google-github-actions/run-gemini-cli,ISSUES_TO_TRIAGE,env,45,13.0,Prompt Context Augmentation
-google-github-actions/run-gemini-cli,github_pr_number,with,45,13.0,not in the map
+google-github-actions/run-gemini-cli,github_pr_number,with,45,13.0,Input Settings
 google-github-actions/run-gemini-cli,GEMINI_API_KEY,env,43,12.4,required
-google-github-actions/run-gemini-cli,github_issue_number,with,40,11.6,not in the map
+google-github-actions/run-gemini-cli,github_issue_number,with,40,11.6,Input Settings
 google-github-actions/run-gemini-cli,settings:coretools,with,36,10.4,Agent Permissions & Tools
 google-github-actions/run-gemini-cli,PR_NUMBER,env,22,6.4,Prompt Context Augmentation
 google-github-actions/run-gemini-cli,extensions,with,22,6.4,Agent Permissions & Tools
@@ -1747,15 +1747,15 @@ openai/codex-action,codex-args:c/project_doc_max_bytes,with,2,0.4,not in the map
 openai/codex-action,codex-args:disable,with,2,0.4,not in the map
 openai/codex-action,codex-args:ignorerules,with,2,0.4,not in the map
 openai/codex-action,codex-args:model,with,2,0.4,LLM Selection
-openai/codex-action,github-oidc,with,2,0.4,not in the map
-openai/codex-action,identity-provider-id,with,2,0.4,not in the map
+openai/codex-action,github-oidc,with,2,0.4,required
+openai/codex-action,identity-provider-id,with,2,0.4,required
 openai/codex-action,npm_config_cache,env,2,0.4,Prompt Context Augmentation
-openai/codex-action,oidc-audience,with,2,0.4,not in the map
+openai/codex-action,oidc-audience,with,2,0.4,required
 openai/codex-action,path,with,2,0.4,not in the map
 openai/codex-action,persist-credentials,with,2,0.4,required
 openai/codex-action,ref,with,2,0.4,not in the map
 openai/codex-action,repository,with,2,0.4,not in the map
-openai/codex-action,service-account-id,with,2,0.4,not in the map
+openai/codex-action,service-account-id,with,2,0.4,required
 openai/codex-action,AI_TEST_USER_BROKER_TOKEN,env,1,0.2,required
 openai/codex-action,APP_URL,env,1,0.2,Prompt Context Augmentation
 openai/codex-action,ARGOCD_AUTH_TOKEN,env,1,0.2,required

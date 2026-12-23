@@ -1,8 +1,8 @@
 subset,unit,action,measure,n,of,percent
 all,file,anthropics/claude-code-action,units,10803,10803,100.0
-all,file,anthropics/claude-code-action,customized at least one,10308,10803,95.4
-all,file,anthropics/claude-code-action,set: Task Triggers & Modes,2282,10803,21.1
-all,file,anthropics/claude-code-action,set: Input Settings,0,10803,0.0
+all,file,anthropics/claude-code-action,customized at least one,10314,10803,95.5
+all,file,anthropics/claude-code-action,set: Task Triggers & Modes,2323,10803,21.5
+all,file,anthropics/claude-code-action,set: Input Settings,149,10803,1.4
 all,file,anthropics/claude-code-action,set: LLM Service Settings,512,10803,4.7
 all,file,anthropics/claude-code-action,set: LLM Selection,3962,10803,36.7
 all,file,anthropics/claude-code-action,set: LLM Hyperparameters,3587,10803,33.2
@@ -11,7 +11,7 @@ all,file,anthropics/claude-code-action,set: Prompt Context Augmentation,780,1080
 all,file,anthropics/claude-code-action,set: Output Settings,2140,10803,19.8
 all,file,anthropics/claude-code-action,set: Others,1528,10803,14.1
 all,file,anthropics/claude-code-action,set: Agent Permissions & Tools,9151,10803,84.7
-all,file,anthropics/claude-code-action,"customized at least one, env rule off",10306,10803,95.4
+all,file,anthropics/claude-code-action,"customized at least one, env rule off",10312,10803,95.5
 all,file,anthropics/claude-code-action,"set: Prompt Context Augmentation, env rule off",0,10803,0.0
 all,file,openai/codex-action,units,561,561,100.0
 all,file,openai/codex-action,customized at least one,557,561,99.3
@@ -30,7 +30,7 @@ all,file,openai/codex-action,"set: Prompt Context Augmentation, env rule off",0,
 all,file,google-github-actions/run-gemini-cli,units,346,346,100.0
 all,file,google-github-actions/run-gemini-cli,customized at least one,339,346,98.0
 all,file,google-github-actions/run-gemini-cli,set: Task Triggers & Modes,0,346,0.0
-all,file,google-github-actions/run-gemini-cli,set: Input Settings,0,346,0.0
+all,file,google-github-actions/run-gemini-cli,set: Input Settings,68,346,19.7
 all,file,google-github-actions/run-gemini-cli,set: LLM Service Settings,226,346,65.3
 all,file,google-github-actions/run-gemini-cli,set: LLM Selection,223,346,64.5
 all,file,google-github-actions/run-gemini-cli,set: LLM Hyperparameters,216,346,62.4
@@ -70,9 +70,9 @@ all,file,The-PR-Agent/pr-agent,set: Agent Permissions & Tools,0,121,0.0
 all,file,The-PR-Agent/pr-agent,"customized at least one, env rule off",113,121,93.4
 all,file,The-PR-Agent/pr-agent,"set: Prompt Context Augmentation, env rule off",16,121,13.2
 all,file,All five,units,11950,11950,100.0
-all,file,All five,customized at least one,11424,11950,95.6
-all,file,All five,set: Task Triggers & Modes,2577,11950,21.6
-all,file,All five,set: Input Settings,40,11950,0.3
+all,file,All five,customized at least one,11430,11950,95.6
+all,file,All five,set: Task Triggers & Modes,2618,11950,21.9
+all,file,All five,set: Input Settings,257,11950,2.2
 all,file,All five,set: LLM Service Settings,923,11950,7.7
 all,file,All five,set: LLM Selection,4636,11950,38.8
 all,file,All five,set: LLM Hyperparameters,4115,11950,34.4
@@ -81,12 +81,12 @@ all,file,All five,set: Prompt Context Augmentation,1236,11950,10.3
 all,file,All five,set: Output Settings,2466,11950,20.6
 all,file,All five,set: Others,2054,11950,17.2
 all,file,All five,set: Agent Permissions & Tools,9928,11950,83.1
-all,file,All five,"customized at least one, env rule off",11422,11950,95.6
+all,file,All five,"customized at least one, env rule off",11428,11950,95.6
 all,file,All five,"set: Prompt Context Augmentation, env rule off",116,11950,1.0
 all,repository,anthropics/claude-code-action,units,6959,6959,100.0
-all,repository,anthropics/claude-code-action,customized at least one,6590,6959,94.7
-all,repository,anthropics/claude-code-action,set: Task Triggers & Modes,1591,6959,22.9
-all,repository,anthropics/claude-code-action,set: Input Settings,0,6959,0.0
+all,repository,anthropics/claude-code-action,customized at least one,6593,6959,94.7
+all,repository,anthropics/claude-code-action,set: Task Triggers & Modes,1622,6959,23.3
+all,repository,anthropics/claude-code-action,set: Input Settings,137,6959,2.0
 all,repository,anthropics/claude-code-action,set: LLM Service Settings,271,6959,3.9
 all,repository,anthropics/claude-code-action,set: LLM Selection,2409,6959,34.6
 all,repository,anthropics/claude-code-action,set: LLM Hyperparameters,2258,6959,32.4
@@ -95,7 +95,7 @@ all,repository,anthropics/claude-code-action,set: Prompt Context Augmentation,51
 all,repository,anthropics/claude-code-action,set: Output Settings,1719,6959,24.7
 all,repository,anthropics/claude-code-action,set: Others,960,6959,13.8
 all,repository,anthropics/claude-code-action,set: Agent Permissions & Tools,5889,6959,84.6
-all,repository,anthropics/claude-code-action,"customized at least one, env rule off",6589,6959,94.7
+all,repository,anthropics/claude-code-action,"customized at least one, env rule off",6592,6959,94.7
 all,repository,anthropics/claude-code-action,"set: Prompt Context Augmentation, env rule off",0,6959,0.0
 all,repository,openai/codex-action,units,411,411,100.0
 all,repository,openai/codex-action,customized at least one,407,411,99.0
@@ -114,7 +114,7 @@ all,repository,openai/codex-action,"set: Prompt Context Augmentation, env rule o
 all,repository,google-github-actions/run-gemini-cli,units,181,181,100.0
 all,repository,google-github-actions/run-gemini-cli,customized at least one,177,181,97.8
 all,repository,google-github-actions/run-gemini-cli,set: Task Triggers & Modes,0,181,0.0
-all,repository,google-github-actions/run-gemini-cli,set: Input Settings,0,181,0.0
+all,repository,google-github-actions/run-gemini-cli,set: Input Settings,39,181,21.5
 all,repository,google-github-actions/run-gemini-cli,set: LLM Service Settings,100,181,55.2
 all,repository,google-github-actions/run-gemini-cli,set: LLM Selection,117,181,64.6
 all,repository,google-github-actions/run-gemini-cli,set: LLM Hyperparameters,106,181,58.6
@@ -154,9 +154,9 @@ all,repository,The-PR-Agent/pr-agent,set: Agent Permissions & Tools,0,121,0.0
 all,repository,The-PR-Agent/pr-agent,"customized at least one, env rule off",113,121,93.4
 all,repository,The-PR-Agent/pr-agent,"set: Prompt Context Augmentation, env rule off",16,121,13.2
 all,repository,All five,units,7790,7790,100.0
-all,repository,All five,customized at least one,7393,7790,94.9
-all,repository,All five,set: Task Triggers & Modes,1819,7790,23.4
-all,repository,All five,set: Input Settings,40,7790,0.5
+all,repository,All five,customized at least one,7396,7790,94.9
+all,repository,All five,set: Task Triggers & Modes,1850,7790,23.7
+all,repository,All five,set: Input Settings,216,7790,2.8
 all,repository,All five,set: LLM Service Settings,522,7790,6.7
 all,repository,All five,set: LLM Selection,2887,7790,37.1
 all,repository,All five,set: LLM Hyperparameters,2622,7790,33.7
@@ -165,12 +165,12 @@ all,repository,All five,set: Prompt Context Augmentation,806,7790,10.3
 all,repository,All five,set: Output Settings,1986,7790,25.5
 all,repository,All five,set: Others,1279,7790,16.4
 all,repository,All five,set: Agent Permissions & Tools,6404,7790,82.2
-all,repository,All five,"customized at least one, env rule off",7392,7790,94.9
+all,repository,All five,"customized at least one, env rule off",7395,7790,94.9
 all,repository,All five,"set: Prompt Context Augmentation, env rule off",115,7790,1.5
 ran on a PR,file,anthropics/claude-code-action,units,6598,6598,100.0
-ran on a PR,file,anthropics/claude-code-action,customized at least one,6313,6598,95.7
-ran on a PR,file,anthropics/claude-code-action,set: Task Triggers & Modes,1370,6598,20.8
-ran on a PR,file,anthropics/claude-code-action,set: Input Settings,0,6598,0.0
+ran on a PR,file,anthropics/claude-code-action,customized at least one,6319,6598,95.8
+ran on a PR,file,anthropics/claude-code-action,set: Task Triggers & Modes,1405,6598,21.3
+ran on a PR,file,anthropics/claude-code-action,set: Input Settings,115,6598,1.7
 ran on a PR,file,anthropics/claude-code-action,set: LLM Service Settings,258,6598,3.9
 ran on a PR,file,anthropics/claude-code-action,set: LLM Selection,2188,6598,33.2
 ran on a PR,file,anthropics/claude-code-action,set: LLM Hyperparameters,1732,6598,26.3
@@ -179,7 +179,7 @@ ran on a PR,file,anthropics/claude-code-action,set: Prompt Context Augmentation,
 ran on a PR,file,anthropics/claude-code-action,set: Output Settings,1448,6598,21.9
 ran on a PR,file,anthropics/claude-code-action,set: Others,755,6598,11.4
 ran on a PR,file,anthropics/claude-code-action,set: Agent Permissions & Tools,5674,6598,86.0
-ran on a PR,file,anthropics/claude-code-action,"customized at least one, env rule off",6312,6598,95.7
+ran on a PR,file,anthropics/claude-code-action,"customized at least one, env rule off",6318,6598,95.8
 ran on a PR,file,anthropics/claude-code-action,"set: Prompt Context Augmentation, env rule off",0,6598,0.0
 ran on a PR,file,openai/codex-action,units,217,217,100.0
 ran on a PR,file,openai/codex-action,customized at least one,215,217,99.1
@@ -198,7 +198,7 @@ ran on a PR,file,openai/codex-action,"set: Prompt Context Augmentation, env rule
 ran on a PR,file,google-github-actions/run-gemini-cli,units,109,109,100.0
 ran on a PR,file,google-github-actions/run-gemini-cli,customized at least one,105,109,96.3
 ran on a PR,file,google-github-actions/run-gemini-cli,set: Task Triggers & Modes,0,109,0.0
-ran on a PR,file,google-github-actions/run-gemini-cli,set: Input Settings,0,109,0.0
+ran on a PR,file,google-github-actions/run-gemini-cli,set: Input Settings,20,109,18.3
 ran on a PR,file,google-github-actions/run-gemini-cli,set: LLM Service Settings,58,109,53.2
 ran on a PR,file,google-github-actions/run-gemini-cli,set: LLM Selection,70,109,64.2
 ran on a PR,file,google-github-actions/run-gemini-cli,set: LLM Hyperparameters,62,109,56.9
@@ -238,9 +238,9 @@ ran on a PR,file,The-PR-Agent/pr-agent,set: Agent Permissions & Tools,0,117,0.0
 ran on a PR,file,The-PR-Agent/pr-agent,"customized at least one, env rule off",110,117,94.0
 ran on a PR,file,The-PR-Agent/pr-agent,"set: Prompt Context Augmentation, env rule off",16,117,13.7
 ran on a PR,file,All five,units,7085,7085,100.0
-ran on a PR,file,All five,customized at least one,6781,7085,95.7
-ran on a PR,file,All five,set: Task Triggers & Modes,1543,7085,21.8
-ran on a PR,file,All five,set: Input Settings,18,7085,0.3
+ran on a PR,file,All five,customized at least one,6787,7085,95.8
+ran on a PR,file,All five,set: Task Triggers & Modes,1578,7085,22.3
+ran on a PR,file,All five,set: Input Settings,153,7085,2.2
 ran on a PR,file,All five,set: LLM Service Settings,415,7085,5.9
 ran on a PR,file,All five,set: LLM Selection,2484,7085,35.1
 ran on a PR,file,All five,set: LLM Hyperparameters,1944,7085,27.4
@@ -249,12 +249,12 @@ ran on a PR,file,All five,set: Prompt Context Augmentation,475,7085,6.7
 ran on a PR,file,All five,set: Output Settings,1591,7085,22.5
 ran on a PR,file,All five,set: Others,942,7085,13.3
 ran on a PR,file,All five,set: Agent Permissions & Tools,5953,7085,84.0
-ran on a PR,file,All five,"customized at least one, env rule off",6780,7085,95.7
+ran on a PR,file,All five,"customized at least one, env rule off",6786,7085,95.8
 ran on a PR,file,All five,"set: Prompt Context Augmentation, env rule off",51,7085,0.7
 ran on a PR,repository,anthropics/claude-code-action,units,5187,5187,100.0
-ran on a PR,repository,anthropics/claude-code-action,customized at least one,4971,5187,95.8
-ran on a PR,repository,anthropics/claude-code-action,set: Task Triggers & Modes,1171,5187,22.6
-ran on a PR,repository,anthropics/claude-code-action,set: Input Settings,0,5187,0.0
+ran on a PR,repository,anthropics/claude-code-action,customized at least one,4974,5187,95.9
+ran on a PR,repository,anthropics/claude-code-action,set: Task Triggers & Modes,1201,5187,23.2
+ran on a PR,repository,anthropics/claude-code-action,set: Input Settings,109,5187,2.1
 ran on a PR,repository,anthropics/claude-code-action,set: LLM Service Settings,190,5187,3.7
 ran on a PR,repository,anthropics/claude-code-action,set: LLM Selection,1736,5187,33.5
 ran on a PR,repository,anthropics/claude-code-action,set: LLM Hyperparameters,1427,5187,27.5
@@ -263,7 +263,7 @@ ran on a PR,repository,anthropics/claude-code-action,set: Prompt Context Augment
 ran on a PR,repository,anthropics/claude-code-action,set: Output Settings,1330,5187,25.6
 ran on a PR,repository,anthropics/claude-code-action,set: Others,640,5187,12.3
 ran on a PR,repository,anthropics/claude-code-action,set: Agent Permissions & Tools,4470,5187,86.2
-ran on a PR,repository,anthropics/claude-code-action,"customized at least one, env rule off",4971,5187,95.8
+ran on a PR,repository,anthropics/claude-code-action,"customized at least one, env rule off",4974,5187,95.9
 ran on a PR,repository,anthropics/claude-code-action,"set: Prompt Context Augmentation, env rule off",0,5187,0.0
 ran on a PR,repository,openai/codex-action,units,194,194,100.0
 ran on a PR,repository,openai/codex-action,customized at least one,192,194,99.0
@@ -282,7 +282,7 @@ ran on a PR,repository,openai/codex-action,"set: Prompt Context Augmentation, en
 ran on a PR,repository,google-github-actions/run-gemini-cli,units,95,95,100.0
 ran on a PR,repository,google-github-actions/run-gemini-cli,customized at least one,92,95,96.8
 ran on a PR,repository,google-github-actions/run-gemini-cli,set: Task Triggers & Modes,0,95,0.0
-ran on a PR,repository,google-github-actions/run-gemini-cli,set: Input Settings,0,95,0.0
+ran on a PR,repository,google-github-actions/run-gemini-cli,set: Input Settings,20,95,21.1
 ran on a PR,repository,google-github-actions/run-gemini-cli,set: LLM Service Settings,47,95,49.5
 ran on a PR,repository,google-github-actions/run-gemini-cli,set: LLM Selection,64,95,67.4
 ran on a PR,repository,google-github-actions/run-gemini-cli,set: LLM Hyperparameters,55,95,57.9
@@ -322,9 +322,9 @@ ran on a PR,repository,The-PR-Agent/pr-agent,set: Agent Permissions & Tools,0,11
 ran on a PR,repository,The-PR-Agent/pr-agent,"customized at least one, env rule off",110,117,94.0
 ran on a PR,repository,The-PR-Agent/pr-agent,"set: Prompt Context Augmentation, env rule off",16,117,13.7
 ran on a PR,repository,All five,units,5636,5636,100.0
-ran on a PR,repository,All five,customized at least one,5402,5636,95.8
-ran on a PR,repository,All five,set: Task Triggers & Modes,1330,5636,23.6
-ran on a PR,repository,All five,set: Input Settings,18,5636,0.3
+ran on a PR,repository,All five,customized at least one,5405,5636,95.9
+ran on a PR,repository,All five,set: Task Triggers & Modes,1360,5636,24.1
+ran on a PR,repository,All five,set: Input Settings,147,5636,2.6
 ran on a PR,repository,All five,set: LLM Service Settings,329,5636,5.8
 ran on a PR,repository,All five,set: LLM Selection,2014,5636,35.7
 ran on a PR,repository,All five,set: LLM Hyperparameters,1626,5636,28.9
@@ -333,12 +333,12 @@ ran on a PR,repository,All five,set: Prompt Context Augmentation,410,5636,7.3
 ran on a PR,repository,All five,set: Output Settings,1470,5636,26.1
 ran on a PR,repository,All five,set: Others,800,5636,14.2
 ran on a PR,repository,All five,set: Agent Permissions & Tools,4722,5636,83.8
-ran on a PR,repository,All five,"customized at least one, env rule off",5402,5636,95.8
+ran on a PR,repository,All five,"customized at least one, env rule off",5405,5636,95.9
 ran on a PR,repository,All five,"set: Prompt Context Augmentation, env rule off",50,5636,0.9
 "paper's rule (one Action, one file)",file,anthropics/claude-code-action,units,4422,4422,100.0
-"paper's rule (one Action, one file)",file,anthropics/claude-code-action,customized at least one,4059,4422,91.8
-"paper's rule (one Action, one file)",file,anthropics/claude-code-action,set: Task Triggers & Modes,708,4422,16.0
-"paper's rule (one Action, one file)",file,anthropics/claude-code-action,set: Input Settings,0,4422,0.0
+"paper's rule (one Action, one file)",file,anthropics/claude-code-action,customized at least one,4062,4422,91.9
+"paper's rule (one Action, one file)",file,anthropics/claude-code-action,set: Task Triggers & Modes,725,4422,16.4
+"paper's rule (one Action, one file)",file,anthropics/claude-code-action,set: Input Settings,56,4422,1.3
 "paper's rule (one Action, one file)",file,anthropics/claude-code-action,set: LLM Service Settings,155,4422,3.5
 "paper's rule (one Action, one file)",file,anthropics/claude-code-action,set: LLM Selection,1332,4422,30.1
 "paper's rule (one Action, one file)",file,anthropics/claude-code-action,set: LLM Hyperparameters,1304,4422,29.5
@@ -347,7 +347,7 @@ ran on a PR,repository,All five,"set: Prompt Context Augmentation, env rule off"
 "paper's rule (one Action, one file)",file,anthropics/claude-code-action,set: Output Settings,877,4422,19.8
 "paper's rule (one Action, one file)",file,anthropics/claude-code-action,set: Others,461,4422,10.4
 "paper's rule (one Action, one file)",file,anthropics/claude-code-action,set: Agent Permissions & Tools,3476,4422,78.6
-"paper's rule (one Action, one file)",file,anthropics/claude-code-action,"customized at least one, env rule off",4058,4422,91.8
+"paper's rule (one Action, one file)",file,anthropics/claude-code-action,"customized at least one, env rule off",4061,4422,91.8
 "paper's rule (one Action, one file)",file,anthropics/claude-code-action,"set: Prompt Context Augmentation, env rule off",0,4422,0.0
 "paper's rule (one Action, one file)",file,openai/codex-action,units,268,268,100.0
 "paper's rule (one Action, one file)",file,openai/codex-action,customized at least one,264,268,98.5
@@ -366,7 +366,7 @@ ran on a PR,repository,All five,"set: Prompt Context Augmentation, env rule off"
 "paper's rule (one Action, one file)",file,google-github-actions/run-gemini-cli,units,85,85,100.0
 "paper's rule (one Action, one file)",file,google-github-actions/run-gemini-cli,customized at least one,83,85,97.6
 "paper's rule (one Action, one file)",file,google-github-actions/run-gemini-cli,set: Task Triggers & Modes,0,85,0.0
-"paper's rule (one Action, one file)",file,google-github-actions/run-gemini-cli,set: Input Settings,0,85,0.0
+"paper's rule (one Action, one file)",file,google-github-actions/run-gemini-cli,set: Input Settings,22,85,25.9
 "paper's rule (one Action, one file)",file,google-github-actions/run-gemini-cli,set: LLM Service Settings,33,85,38.8
 "paper's rule (one Action, one file)",file,google-github-actions/run-gemini-cli,set: LLM Selection,50,85,58.8
 "paper's rule (one Action, one file)",file,google-github-actions/run-gemini-cli,set: LLM Hyperparameters,47,85,55.3
@@ -406,9 +406,9 @@ ran on a PR,repository,All five,"set: Prompt Context Augmentation, env rule off"
 "paper's rule (one Action, one file)",file,The-PR-Agent/pr-agent,"customized at least one, env rule off",106,114,93.0
 "paper's rule (one Action, one file)",file,The-PR-Agent/pr-agent,"set: Prompt Context Augmentation, env rule off",15,114,13.2
 "paper's rule (one Action, one file)",file,All five,units,5002,5002,100.0
-"paper's rule (one Action, one file)",file,All five,customized at least one,4613,5002,92.2
-"paper's rule (one Action, one file)",file,All five,set: Task Triggers & Modes,874,5002,17.5
-"paper's rule (one Action, one file)",file,All five,set: Input Settings,37,5002,0.7
+"paper's rule (one Action, one file)",file,All five,customized at least one,4616,5002,92.3
+"paper's rule (one Action, one file)",file,All five,set: Task Triggers & Modes,891,5002,17.8
+"paper's rule (one Action, one file)",file,All five,set: Input Settings,115,5002,2.3
 "paper's rule (one Action, one file)",file,All five,set: LLM Service Settings,309,5002,6.2
 "paper's rule (one Action, one file)",file,All five,set: LLM Selection,1653,5002,33.0
 "paper's rule (one Action, one file)",file,All five,set: LLM Hyperparameters,1547,5002,30.9
@@ -417,12 +417,12 @@ ran on a PR,repository,All five,"set: Prompt Context Augmentation, env rule off"
 "paper's rule (one Action, one file)",file,All five,set: Output Settings,1059,5002,21.2
 "paper's rule (one Action, one file)",file,All five,set: Others,643,5002,12.9
 "paper's rule (one Action, one file)",file,All five,set: Agent Permissions & Tools,3783,5002,75.6
-"paper's rule (one Action, one file)",file,All five,"customized at least one, env rule off",4612,5002,92.2
+"paper's rule (one Action, one file)",file,All five,"customized at least one, env rule off",4615,5002,92.3
 "paper's rule (one Action, one file)",file,All five,"set: Prompt Context Augmentation, env rule off",110,5002,2.2
 "paper's rule (one Action, one file)",repository,anthropics/claude-code-action,units,4422,4422,100.0
-"paper's rule (one Action, one file)",repository,anthropics/claude-code-action,customized at least one,4059,4422,91.8
-"paper's rule (one Action, one file)",repository,anthropics/claude-code-action,set: Task Triggers & Modes,708,4422,16.0
-"paper's rule (one Action, one file)",repository,anthropics/claude-code-action,set: Input Settings,0,4422,0.0
+"paper's rule (one Action, one file)",repository,anthropics/claude-code-action,customized at least one,4062,4422,91.9
+"paper's rule (one Action, one file)",repository,anthropics/claude-code-action,set: Task Triggers & Modes,725,4422,16.4
+"paper's rule (one Action, one file)",repository,anthropics/claude-code-action,set: Input Settings,56,4422,1.3
 "paper's rule (one Action, one file)",repository,anthropics/claude-code-action,set: LLM Service Settings,155,4422,3.5
 "paper's rule (one Action, one file)",repository,anthropics/claude-code-action,set: LLM Selection,1332,4422,30.1
 "paper's rule (one Action, one file)",repository,anthropics/claude-code-action,set: LLM Hyperparameters,1304,4422,29.5
@@ -431,7 +431,7 @@ ran on a PR,repository,All five,"set: Prompt Context Augmentation, env rule off"
 "paper's rule (one Action, one file)",repository,anthropics/claude-code-action,set: Output Settings,877,4422,19.8
 "paper's rule (one Action, one file)",repository,anthropics/claude-code-action,set: Others,461,4422,10.4
 "paper's rule (one Action, one file)",repository,anthropics/claude-code-action,set: Agent Permissions & Tools,3476,4422,78.6
-"paper's rule (one Action, one file)",repository,anthropics/claude-code-action,"customized at least one, env rule off",4058,4422,91.8
+"paper's rule (one Action, one file)",repository,anthropics/claude-code-action,"customized at least one, env rule off",4061,4422,91.8
 "paper's rule (one Action, one file)",repository,anthropics/claude-code-action,"set: Prompt Context Augmentation, env rule off",0,4422,0.0
 "paper's rule (one Action, one file)",repository,openai/codex-action,units,268,268,100.0
 "paper's rule (one Action, one file)",repository,openai/codex-action,customized at least one,264,268,98.5
@@ -450,7 +450,7 @@ ran on a PR,repository,All five,"set: Prompt Context Augmentation, env rule off"
 "paper's rule (one Action, one file)",repository,google-github-actions/run-gemini-cli,units,85,85,100.0
 "paper's rule (one Action, one file)",repository,google-github-actions/run-gemini-cli,customized at least one,83,85,97.6
 "paper's rule (one Action, one file)",repository,google-github-actions/run-gemini-cli,set: Task Triggers & Modes,0,85,0.0
-"paper's rule (one Action, one file)",repository,google-github-actions/run-gemini-cli,set: Input Settings,0,85,0.0
+"paper's rule (one Action, one file)",repository,google-github-actions/run-gemini-cli,set: Input Settings,22,85,25.9
 "paper's rule (one Action, one file)",repository,google-github-actions/run-gemini-cli,set: LLM Service Settings,33,85,38.8
 "paper's rule (one Action, one file)",repository,google-github-actions/run-gemini-cli,set: LLM Selection,50,85,58.8
 "paper's rule (one Action, one file)",repository,google-github-actions/run-gemini-cli,set: LLM Hyperparameters,47,85,55.3
@@ -490,9 +490,9 @@ ran on a PR,repository,All five,"set: Prompt Context Augmentation, env rule off"
 "paper's rule (one Action, one file)",repository,The-PR-Agent/pr-agent,"customized at least one, env rule off",106,114,93.0
 "paper's rule (one Action, one file)",repository,The-PR-Agent/pr-agent,"set: Prompt Context Augmentation, env rule off",15,114,13.2
 "paper's rule (one Action, one file)",repository,All five,units,5002,5002,100.0
-"paper's rule (one Action, one file)",repository,All five,customized at least one,4613,5002,92.2
-"paper's rule (one Action, one file)",repository,All five,set: Task Triggers & Modes,874,5002,17.5
-"paper's rule (one Action, one file)",repository,All five,set: Input Settings,37,5002,0.7
+"paper's rule (one Action, one file)",repository,All five,customized at least one,4616,5002,92.3
+"paper's rule (one Action, one file)",repository,All five,set: Task Triggers & Modes,891,5002,17.8
+"paper's rule (one Action, one file)",repository,All five,set: Input Settings,115,5002,2.3
 "paper's rule (one Action, one file)",repository,All five,set: LLM Service Settings,309,5002,6.2
 "paper's rule (one Action, one file)",repository,All five,set: LLM Selection,1653,5002,33.0
 "paper's rule (one Action, one file)",repository,All five,set: LLM Hyperparameters,1547,5002,30.9
@@ -501,5 +501,5 @@ ran on a PR,repository,All five,"set: Prompt Context Augmentation, env rule off"
 "paper's rule (one Action, one file)",repository,All five,set: Output Settings,1059,5002,21.2
 "paper's rule (one Action, one file)",repository,All five,set: Others,643,5002,12.9
 "paper's rule (one Action, one file)",repository,All five,set: Agent Permissions & Tools,3783,5002,75.6
-"paper's rule (one Action, one file)",repository,All five,"customized at least one, env rule off",4612,5002,92.2
+"paper's rule (one Action, one file)",repository,All five,"customized at least one, env rule off",4615,5002,92.3
 "paper's rule (one Action, one file)",repository,All five,"set: Prompt Context Augmentation, env rule off",110,5002,2.2
