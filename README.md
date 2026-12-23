@@ -69,9 +69,14 @@ the file after the comment (notebook 07c).
 | Paper: humans | | 60.0% | |
 
 - **Most comments now lead to changes.** People addressed 46–55% of the agentic Actions' comments and 79% of
-  PR-Agent's, against at most 19% for the paper's Actions. Human comments: 64% (paper: 60%).
+  PR-Agent's (most of them on one PR, see below), against at most 19% for the paper's Actions. Human comments: 64%
+  (paper: 60%).
 - **The intervals are wide** because they allow for comments on the same PR being alike. PR-Agent's 764 comments
   come from only 48 PRs, and anc95's 73 from just 5.
+- **PR-Agent's rate rests mostly on one PR.** 610 of its 764 comments come from `bocklabs/datasluice` #85, where
+  people addressed 87.5% of them. On its other 47 PRs, people addressed 43.5% of 154 comments, a little below the
+  agentic Actions. For the other Actions, the largest PR holds at most 19% of an Action's comments, except anc95's
+  (45%, none of them addressed).
 - **Bots fixing the code themselves is rare.** For at most 0.4% of comments, only bots changed the file. But many of
   the commits counted as a person's carry an AI co-author trailer (such as `Co-Authored-By: Claude`). Counting those
   as bot commits lowers Claude Code's share to 33.3% and Codex's to 41.5%.
@@ -313,6 +318,11 @@ Where possible, the code was first run on the paper's own data from its package:
   checked by hand on comments from the agentic Actions.
 - RQ1 reads only the workflow file. PR-Agent and Claude Code can also be configured in files in the repository
   (`.pr_agent.toml`, `.claude/settings.json`).
+- Notebook 07 keeps every comment on a sampled PR, so one PR can dominate. `bocklabs/datasluice` #85 holds 610 of
+  PR-Agent's 764 RQ2 comments, 28.5% of the comments in RQ3's all-comments model and 34.0% of those in the Actions
+  model. RQ3's cross-validation splits comments, not PRs, as the paper's did, so that PR's comments fall in both the
+  training and the test folds. This can make the accuracy look higher than it would be on new PRs, and lift features
+  that are the same for all of a PR's comments, such as the author's earlier commits.
 
 ## Reference
 
