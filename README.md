@@ -101,30 +101,33 @@ the file after the comment (notebook 07c).
 |---|---|
 | `notebooks/` | The notebooks, numbered in the order they run, and the Python modules they import |
 | `data/` | The inputs and outputs that fit in Git (see [Data](#data)) |
+| `data/colab/` | The result files the Colab notebooks saved to Google Drive (`MyDrive/cisc834/`), in the same folders |
 | `data/cache/` | GitHub API answers and Sun et al.'s package. Not in Git; the notebooks fill it as they run |
 | `scripts/kev_gold_eval.slurm` | Notebook 05's steps as a batch job on the Queen's GPU cluster |
-| `requirements.txt` | The packages for the notebooks that run on a Mac |
+| `requirements.txt` | The packages for the notebooks that run locally |
 
 ## The pipeline
 
 Each notebook starts with an introduction: its method, how long it takes, its outputs, and a list headed
-**"Differences from the paper"**.
+**"Differences from the paper"**. The notebooks are saved with the outputs of the runs behind the results, so they
+can be read without running them. Two have no saved outputs: 05 (Kev-9B's results are in
+`data/colab/kev_validation/`) and 07 (its outputs are the `data/rq2_*` files it wrote).
 
 | Notebook | RQ | Runs on | What it does |
 |---|---|---|---|
-| `01_action_usage` | RQ1 | Mac | Counts how often each of the 579 Actions in `data/AI_PR_Review_Tools.csv` is used (GitHub code search), picks the top 5 and lists every repository that uses them |
-| `02_app_usage` | – | Mac | The same for GitHub Apps. An extra outside this study's scope; it was not finished |
-| `03_mature_repos` | RQ1 | Mac | Keeps repositories with more than 50 PRs (GraphQL) |
-| `04_action_prs` | RQ1 | Mac | Lists the runs of every workflow file that uses one of the five Actions, and the PR each run was on |
-| `04b_rq1_config` | RQ1 | Mac | The paper's configuration analysis: what each workflow file sets for the Action, and how that changed after setup |
+| `01_action_usage` | RQ1 | Local | Counts how often each of the 579 Actions in `data/AI_PR_Review_Tools.csv` is used (GitHub code search), picks the top 5 and lists every repository that uses them |
+| `02_app_usage` | – | Local | The same for GitHub Apps. An extra outside this study's scope; it was not finished |
+| `03_mature_repos` | RQ1 | Local | Keeps repositories with more than 50 PRs (GraphQL) |
+| `04_action_prs` | RQ1 | Local | Lists the runs of every workflow file that uses one of the five Actions, and the PR each run was on |
+| `04b_rq1_config` | RQ1 | Local | The paper's configuration analysis: what each workflow file sets for the Action, and how that changed after setup |
 | `05_kev_validation` | RQ2 | GPU (Colab or cluster) | Tests Kev as the judge on the paper's 150 hand-labelled comments |
 | `05b_llm_validation_colab` | RQ2 | Colab, A100 | Tests two open-weight LLMs (gpt-oss-20b, Qwen3.6-27B) as the judge on the same 150 comments, with the package's own pipeline |
 | `05c_api_validation_colab` | RQ2 | Colab, CPU | Tests three API models as the judge on the same comments (optional, billed) |
-| `06_pr_sample` | RQ2 | Mac, no API | Stratified random sample of PRs: the same target number of comments for each Action |
-| `07_rq2_comments` | RQ2 | Mac | Collects the inline review comments on the sampled PRs, applies the paper's filters and builds the judge's input |
+| `06_pr_sample` | RQ2 | Local, no API | Stratified random sample of PRs: the same target number of comments for each Action |
+| `07_rq2_comments` | RQ2 | Local | Collects the inline review comments on the sampled PRs, applies the paper's filters and builds the judge's input |
 | `07b_rq2_judge_colab` | RQ2 | Colab, A100 | Labels every comment with the paper's two-stage judge and the best model from 05b; the paper's Table IX |
-| `07c_rq2_fix_authors` | RQ2 | Mac | Finds who made the change after each comment (a person or a bot), and recomputes 07b's tables with that split |
-| `08_rq3_features` | RQ3 | Mac | Computes the paper's candidate features for every comment from 07 |
+| `07c_rq2_fix_authors` | RQ2 | Local | Finds who made the change after each comment (a person or a bot), and recomputes 07b's tables with that split |
+| `08_rq3_features` | RQ3 | Local | Computes the paper's candidate features for every comment from 07 |
 | `08b_rq3_model_colab` | RQ3 | Colab, CPU | LDA topics, AutoSpearman, Random Forest and SHAP; the paper's Tables XI–XVI |
 
 How they depend on each other:
@@ -140,7 +143,7 @@ How they depend on each other:
 
 | Module | Used by |
 |---|---|
-| `github_search.py` | Every Mac notebook: the GitHub REST and GraphQL client (token, rate limits, retries) |
+| `github_search.py` | Every local notebook: the GitHub REST and GraphQL client (token, rate limits, retries) |
 | `action_runs.py` | 04 |
 | `rq1_config.py` | 04b |
 | `kev_setup.py` | 04b, 05–05c, 07, 07b, 08b: downloads Sun et al.'s replication package; installs and runs Kev for 05 |
@@ -154,9 +157,9 @@ How they depend on each other:
 
 ## Setup
 
-### On a Mac (notebooks 01–04b, 06, 07, 07c, 08)
+### Locally (notebooks 01–04b, 06, 07, 07c, 08)
 
-1. Python 3.9 (the notebooks were run with 3.9.6). Create an environment and install the packages:
+1. Python 3.9 (the notebooks were run with 3.9.6 on macOS). Create an environment and install the packages:
    ```bash
    python3 -m venv .venv
    source .venv/bin/activate
@@ -178,21 +181,33 @@ enough. The large files are read in chunks.
 
 ### On Google Colab (notebooks 05, 05b, 05c, 07b, 08b)
 
-Each Colab notebook clones this repository from GitHub and reads its input files from the clone. It saves
-everything to Google Drive and picks up where it stopped if Colab disconnects.
+Each Colab notebook clones the repository named in its settings cell (`GITHUB_REPO`, `BRANCH`) and reads its input
+files from the clone. To run one on inputs you made yourself (for example after running notebook 07 again), push
+them to a fork and set `GITHUB_REPO` to it. The notebooks save everything to Google Drive, under `MyDrive/cisc834/`,
+and pick up where they stopped if Colab disconnects. Open a notebook in Colab, set the runtime and the secrets
+(key icon, left sidebar, with notebook access on), then **Runtime → Run all**.
 
-| Notebook | Runtime | Colab secrets | Saves to |
-|---|---|---|---|
-| 05 | L4 or A100 GPU, or the cluster (`scripts/kev_gold_eval.slurm`) | none | `MyDrive/cisc834/kev_validation/` |
-| 05b | A100 GPU, High-RAM (80 GB) | `GITHUB_TOKEN` | `MyDrive/cisc834/llm_validation/` |
-| 05c | CPU | `GITHUB_TOKEN`, `DEEPSEEK_API_KEY`, `OPENAI_API_KEY`, `ANTHROPIC_API_KEY` | `MyDrive/cisc834/api_validation/` |
-| 07b | A100 GPU, High-RAM | `GITHUB_TOKEN` (or `GITHUB_API_KEY`) | `MyDrive/cisc834/rq2_judge/` |
-| 08b | CPU | `GITHUB_TOKEN` (or `GITHUB_API_KEY`) | `MyDrive/cisc834/rq3_factors/` |
+| Notebook | Runtime | Colab secrets | Saves to `MyDrive/cisc834/` | Reads from Drive |
+|---|---|---|---|---|
+| 05 | L4 or A100 GPU, or the cluster (`scripts/kev_gold_eval.slurm`) | none | `kev_validation/` | – |
+| 05b | A100 GPU, High-RAM (80 GB) | `GITHUB_TOKEN` | `llm_validation/` | 05's results, if there |
+| 05c | CPU | `GITHUB_TOKEN`, `DEEPSEEK_API_KEY`, `OPENAI_API_KEY`, `ANTHROPIC_API_KEY` | `api_validation/` | 05's and 05b's results, if there |
+| 07b | A100 GPU, High-RAM | `GITHUB_TOKEN` (or `GITHUB_API_KEY`) | `rq2_judge/` | 05b's `results/gold150_comparison.csv`, to pick the judge |
+| 08b | CPU | `GITHUB_TOKEN` (or `GITHUB_API_KEY`) | `rq3_factors/` | 07b's labels, `rq2_judge/results/rq2_labels_<judge>.csv` |
 
-Between Colab and the Mac:
-- After 07b, copy `MyDrive/cisc834/rq2_judge/results/rq2_labels_<judge>.csv` to `data/`. Notebook 07c's last section
-  needs it. The labels used here are `data/rq2_labels_qwen3.6-27b.csv`.
-- 08b reads 07b's labels from Drive, and notebooks 07c's and 08's outputs from GitHub.
+The `GITHUB_TOKEN` secret is needed even when the repository is public, because the clone cell always sends it. Any
+token that can read the repository works.
+
+**Running a Colab notebook without the ones before it.** `data/colab/` holds the result files of this study's Colab
+runs, in the folders they had under `MyDrive/cisc834/`. Copy what a notebook reads into your Drive:
+- for 07b, `data/colab/llm_validation/` to `MyDrive/cisc834/llm_validation/` (or set `JUDGE_MODELS = ["qwen3.6-27b"]`);
+- for 08b, `data/rq2_labels_qwen3.6-27b.csv` to `MyDrive/cisc834/rq2_judge/results/`. To reuse this study's LDA
+  search instead of running it again, also copy `data/colab/rq3_factors/lda_trials_63b2f96e80.csv` to
+  `MyDrive/cisc834/rq3_factors/`.
+
+**Between Colab and the local notebooks.** 07b's labels were copied from `MyDrive/cisc834/rq2_judge/results/` to
+`data/rq2_labels_qwen3.6-27b.csv`, which notebook 07c's section 7 reads. 08b's results were copied from
+`MyDrive/cisc834/rq3_factors/results_fixauthors/` to `data/`.
 
 ## Data
 
@@ -214,19 +229,34 @@ The outputs of each notebook, in `data/`:
 | `rq2_exclusions.csv`, `rq2_fix_authors.csv.gz`, `rq2_fix_authors.json`, `rq2_*_fixauthors.csv`, `rq2_fix_author_by_label_*.csv` | 07c | yes |
 | `rq3_features.csv.gz`, `rq3_features.json` | 08 | yes |
 | `rq3_*` tables, records and SHAP plots | 08b (copied from `MyDrive/cisc834/rq3_factors/results_fixauthors/`) | yes |
+| `colab/kev_validation/` | 05: Kev-9B's labels and scores on the paper's 150 hand-labelled comments | yes |
+| `colab/llm_validation/results/` | 05b: the open-weight judges' scores next to the paper's judges, per-run scores, call statistics, confusion tables, run records (Hugging Face commit, vLLM version) | yes |
+| `colab/api_validation/results/` | 05c: the API judges' scores, per-run scores, spending, confusion tables, settings | yes |
+| `colab/rq2_judge/` | 07b: Table IX, addressed shares, labels by file change, call statistics, run record and settings | yes |
+| `colab/rq3_factors/lda_trials_63b2f96e80.csv` | 08b: the 50 trials of the LDA search | yes |
+
+The Colab notebooks' raw files (prompts and answers, logs) stayed on Google Drive and are not in this repository.
 
 The data was collected in December 2026. GitHub keeps workflow runs for about 400 days, so notebook 04 sees PRs from
 about October 2025 onwards.
 
 ## Reproducing the results
 
-- **From the files in Git alone**, you can rerun the judge validation (05, 05b, 05c), the RQ2 labels (07b) and the
-  RQ3 models (08b).
+- **To check the results**, no run is needed. Every number in this README is in a file in `data/`, and the
+  notebooks show the full tables in their saved outputs.
+- **From the files in Git alone**, you can rerun:
+  - the judge validation: 05 and 05b on a GPU, 05c with API keys (billed; this study's run cost $10.75);
+  - the RQ2 labels: 07b, on an A100;
+  - the RQ3 models: 08b, on a CPU. `data/rq3_record.json` lists the package versions, settings and input checksums
+    of this study's run.
 - **The other notebooks need notebook 04's local files**, which are too large for Git. Running 01 → 03 → 04 again
   makes them (04 alone takes several hours). The results will differ somewhat: GitHub's data changes, older runs
   expire, and repositories are deleted or made private.
-- To redo everything, run the notebooks in this order: 01 → 03 → 04 → 04b; 05b (05 and 05c are optional); 06 → 07 →
-  push → 07b → copy the labels → 07c → push → 08 → push → 08b.
+- **To redo everything**, run the notebooks in this order: 01 → 03 → 04 → 04b; 05b (05 and 05c are optional);
+  06 → 07 → 07b → 07c → 08 → 08b. Before 07b, push 07's outputs to your fork; before 08b, push 07c's and 08's. After
+  07b, copy its labels to `data/` for 07c's section 7 (see [Setup](#on-google-colab-notebooks-05-05b-05c-07b-08b)).
+- **The judge samples** (temperature 0.6, Qwen's recommended setting), and vLLM doesn't promise identical results
+  on a rerun, so a new 07b run gives slightly different labels.
 
 ## Differences from the paper
 
