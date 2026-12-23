@@ -1,0 +1,482 @@
+{
+  "model": {
+    "name": "qwen3.6-27b",
+    "key": "vllm-qwen3.6-27b",
+    "repo": "Qwen/Qwen3.6-27B",
+    "params": {
+      "temperature": 0.6,
+      "top_p": 0.95,
+      "presence_penalty": 0.0,
+      "max_tokens": 32768,
+      "extra_body": {
+        "top_k": 20,
+        "min_p": 0.0,
+        "repetition_penalty": 1.0
+      }
+    },
+    "serve_args": [
+      "--reasoning-parser",
+      "qwen3",
+      "--language-model-only"
+    ],
+    "download_gb": 58,
+    "full_gpu_gib": 70,
+    "low_memory_args": [
+      "--quantization",
+      "fp8"
+    ],
+    "ignore_patterns": [],
+    "revision": null
+  },
+  "sessions": [
+    {
+      "started": "2026-12-12 00:32:46",
+      "hf_repo": "Qwen/Qwen3.6-27B",
+      "hf_commit": "1cda14dd71a3f47115850eb790f416f165da1cb5",
+      "low_memory": true,
+      "serve_args": [
+        "/content/llm_work/hf/hub/models--Qwen--Qwen3.6-27B/snapshots/1cda14dd71a3f47115850eb790f416f165da1cb5",
+        "--served-model-name",
+        "vllm-qwen3.6-27b",
+        "--host",
+        "127.0.0.1",
+        "--port",
+        "8000",
+        "--max-model-len",
+        "65536",
+        "--gpu-memory-utilization",
+        "0.90",
+        "--seed",
+        "0",
+        "--reasoning-parser",
+        "qwen3",
+        "--language-model-only",
+        "--quantization",
+        "fp8"
+      ],
+      "request_params": {
+        "temperature": 0.6,
+        "top_p": 0.95,
+        "presence_penalty": 0.0,
+        "max_tokens": 32768,
+        "extra_body": {
+          "top_k": 20,
+          "min_p": 0.0,
+          "repetition_penalty": 1.0
+        }
+      },
+      "runs": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "gpu": {
+        "name": "NVIDIA A100-SXM4-40GB",
+        "memory_gib": 40.0,
+        "used_gib": 0.0,
+        "driver": "580.82.07"
+      },
+      "vllm": "0.35.0",
+      "code_commit": "74dd5efe3bc92ab4988e1281fd87bef7a6b012c3",
+      "package_md5": "93cabf0873330f4d75d570d5bf5f31b0",
+      "finished": "2026-12-12 00:38:21",
+      "calls": {},
+      "status": [
+        {
+          "run": 1,
+          "source": "file_level",
+          "labelled": 0,
+          "usable": 0
+        },
+        {
+          "run": 1,
+          "source": "hunk_level",
+          "labelled": 0,
+          "usable": 0
+        },
+        {
+          "run": 1,
+          "source": "human",
+          "labelled": 0,
+          "usable": 0
+        },
+        {
+          "run": 2,
+          "source": "file_level",
+          "labelled": 0,
+          "usable": 0
+        },
+        {
+          "run": 2,
+          "source": "hunk_level",
+          "labelled": 0,
+          "usable": 0
+        },
+        {
+          "run": 2,
+          "source": "human",
+          "labelled": 0,
+          "usable": 0
+        },
+        {
+          "run": 3,
+          "source": "file_level",
+          "labelled": 0,
+          "usable": 0
+        },
+        {
+          "run": 3,
+          "source": "hunk_level",
+          "labelled": 0,
+          "usable": 0
+        },
+        {
+          "run": 3,
+          "source": "human",
+          "labelled": 0,
+          "usable": 0
+        },
+        {
+          "run": 4,
+          "source": "file_level",
+          "labelled": 0,
+          "usable": 0
+        },
+        {
+          "run": 4,
+          "source": "hunk_level",
+          "labelled": 0,
+          "usable": 0
+        },
+        {
+          "run": 4,
+          "source": "human",
+          "labelled": 0,
+          "usable": 0
+        },
+        {
+          "run": 5,
+          "source": "file_level",
+          "labelled": 0,
+          "usable": 0
+        },
+        {
+          "run": 5,
+          "source": "hunk_level",
+          "labelled": 0,
+          "usable": 0
+        },
+        {
+          "run": 5,
+          "source": "human",
+          "labelled": 0,
+          "usable": 0
+        }
+      ]
+    },
+    {
+      "started": "2026-12-12 02:42:13",
+      "hf_repo": "Qwen/Qwen3.6-27B",
+      "hf_commit": "1cda14dd71a3f47115850eb790f416f165da1cb5",
+      "low_memory": true,
+      "serve_args": [
+        "/content/llm_work/hf/hub/models--Qwen--Qwen3.6-27B/snapshots/1cda14dd71a3f47115850eb790f416f165da1cb5",
+        "--served-model-name",
+        "vllm-qwen3.6-27b",
+        "--host",
+        "127.0.0.1",
+        "--port",
+        "8000",
+        "--max-model-len",
+        "65536",
+        "--gpu-memory-utilization",
+        "0.90",
+        "--seed",
+        "0",
+        "--reasoning-parser",
+        "qwen3",
+        "--language-model-only",
+        "--quantization",
+        "fp8"
+      ],
+      "request_params": {
+        "temperature": 0.6,
+        "top_p": 0.95,
+        "presence_penalty": 0.0,
+        "max_tokens": 32768,
+        "extra_body": {
+          "top_k": 20,
+          "min_p": 0.0,
+          "repetition_penalty": 1.0
+        }
+      },
+      "runs": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "gpu": {
+        "name": "NVIDIA A100-SXM4-40GB",
+        "memory_gib": 40.0,
+        "used_gib": 0.0,
+        "driver": "580.82.07"
+      },
+      "vllm": "0.35.0",
+      "code_commit": "74dd5efe3bc92ab4988e1281fd87bef7a6b012c3",
+      "package_md5": "93cabf0873330f4d75d570d5bf5f31b0",
+      "finished": "2026-12-12 02:48:28",
+      "calls": {},
+      "status": [
+        {
+          "run": 1,
+          "source": "file_level",
+          "labelled": 0,
+          "usable": 0
+        },
+        {
+          "run": 1,
+          "source": "hunk_level",
+          "labelled": 0,
+          "usable": 0
+        },
+        {
+          "run": 1,
+          "source": "human",
+          "labelled": 0,
+          "usable": 0
+        },
+        {
+          "run": 2,
+          "source": "file_level",
+          "labelled": 0,
+          "usable": 0
+        },
+        {
+          "run": 2,
+          "source": "hunk_level",
+          "labelled": 0,
+          "usable": 0
+        },
+        {
+          "run": 2,
+          "source": "human",
+          "labelled": 0,
+          "usable": 0
+        },
+        {
+          "run": 3,
+          "source": "file_level",
+          "labelled": 0,
+          "usable": 0
+        },
+        {
+          "run": 3,
+          "source": "hunk_level",
+          "labelled": 0,
+          "usable": 0
+        },
+        {
+          "run": 3,
+          "source": "human",
+          "labelled": 0,
+          "usable": 0
+        },
+        {
+          "run": 4,
+          "source": "file_level",
+          "labelled": 0,
+          "usable": 0
+        },
+        {
+          "run": 4,
+          "source": "hunk_level",
+          "labelled": 0,
+          "usable": 0
+        },
+        {
+          "run": 4,
+          "source": "human",
+          "labelled": 0,
+          "usable": 0
+        },
+        {
+          "run": 5,
+          "source": "file_level",
+          "labelled": 0,
+          "usable": 0
+        },
+        {
+          "run": 5,
+          "source": "hunk_level",
+          "labelled": 0,
+          "usable": 0
+        },
+        {
+          "run": 5,
+          "source": "human",
+          "labelled": 0,
+          "usable": 0
+        }
+      ]
+    },
+    {
+      "started": "2026-12-12 16:42:29",
+      "hf_repo": "Qwen/Qwen3.6-27B",
+      "hf_commit": "1cda14dd71a3f47115850eb790f416f165da1cb5",
+      "low_memory": false,
+      "serve_args": [
+        "/content/llm_work/hf/hub/models--Qwen--Qwen3.6-27B/snapshots/1cda14dd71a3f47115850eb790f416f165da1cb5",
+        "--served-model-name",
+        "vllm-qwen3.6-27b",
+        "--host",
+        "127.0.0.1",
+        "--port",
+        "8000",
+        "--max-model-len",
+        "65536",
+        "--gpu-memory-utilization",
+        "0.90",
+        "--seed",
+        "0",
+        "--reasoning-parser",
+        "qwen3",
+        "--language-model-only"
+      ],
+      "request_params": {
+        "temperature": 0.6,
+        "top_p": 0.95,
+        "presence_penalty": 0.0,
+        "max_tokens": 32768,
+        "extra_body": {
+          "top_k": 20,
+          "min_p": 0.0,
+          "repetition_penalty": 1.0
+        }
+      },
+      "runs": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "gpu": {
+        "name": "NVIDIA A100-SXM4-80GB",
+        "memory_gib": 80.0,
+        "used_gib": 0.0,
+        "driver": "580.82.07"
+      },
+      "vllm": "0.35.0",
+      "code_commit": "934f8807809c72c29661abcd4c9079961535b04c",
+      "package_md5": "93cabf0873330f4d75d570d5bf5f31b0",
+      "served_models": [
+        "vllm-qwen3.6-27b"
+      ],
+      "finished": "2026-12-12 18:45:27",
+      "calls": {
+        "calls_stagesmoke": 1,
+        "completion_tokens": 2189597,
+        "no_answer": 0,
+        "cut_at_max_tokens": 0,
+        "calls_stage1": 750,
+        "calls_stage2": 587
+      },
+      "status": [
+        {
+          "run": 1,
+          "source": "file_level",
+          "labelled": 50,
+          "usable": 50
+        },
+        {
+          "run": 1,
+          "source": "hunk_level",
+          "labelled": 50,
+          "usable": 50
+        },
+        {
+          "run": 1,
+          "source": "human",
+          "labelled": 50,
+          "usable": 50
+        },
+        {
+          "run": 2,
+          "source": "file_level",
+          "labelled": 50,
+          "usable": 50
+        },
+        {
+          "run": 2,
+          "source": "hunk_level",
+          "labelled": 50,
+          "usable": 50
+        },
+        {
+          "run": 2,
+          "source": "human",
+          "labelled": 50,
+          "usable": 50
+        },
+        {
+          "run": 3,
+          "source": "file_level",
+          "labelled": 50,
+          "usable": 50
+        },
+        {
+          "run": 3,
+          "source": "hunk_level",
+          "labelled": 50,
+          "usable": 50
+        },
+        {
+          "run": 3,
+          "source": "human",
+          "labelled": 50,
+          "usable": 50
+        },
+        {
+          "run": 4,
+          "source": "file_level",
+          "labelled": 50,
+          "usable": 50
+        },
+        {
+          "run": 4,
+          "source": "hunk_level",
+          "labelled": 50,
+          "usable": 50
+        },
+        {
+          "run": 4,
+          "source": "human",
+          "labelled": 50,
+          "usable": 50
+        },
+        {
+          "run": 5,
+          "source": "file_level",
+          "labelled": 50,
+          "usable": 50
+        },
+        {
+          "run": 5,
+          "source": "hunk_level",
+          "labelled": 50,
+          "usable": 50
+        },
+        {
+          "run": 5,
+          "source": "human",
+          "labelled": 50,
+          "usable": 50
+        }
+      ]
+    }
+  ]
+}

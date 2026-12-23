@@ -1,0 +1,11 @@
+{
+  "shards": 32,
+  "runs": [
+    1
+  ],
+  "judge_models": [
+    "qwen3.6-27b"
+  ],
+  "comments_md5": "e0e738ef10be94408976dd4ecab3d8e8",
+  "code_commit": "2e7190ddd810cc6d874e1d30d0cfac465e3f3f49"
+}

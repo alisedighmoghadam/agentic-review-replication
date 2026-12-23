@@ -1,0 +1,7 @@
+hand label,None,General,Valid-Uncertain,Valid-Unaddressed,Valid-Partially,Valid-Fully
+None,9,0,0,1,1,0
+General,0,18,0,1,0,0
+Valid-Uncertain,0,0,6,0,0,0
+Valid-Unaddressed,3,2,1,35,0,2
+Valid-Partially,0,0,0,0,9,4
+Valid-Fully,2,0,0,1,2,53

@@ -1,0 +1,49 @@
+{
+  "model": "jaredpalmer/kev-9b@v1.0",
+  "kev_ref": "0a7b8d15dbac63baa096feb5893e414df81f48fc",
+  "server": {
+    "name": "kev-latest",
+    "description": "Kev pointer head on Qwen/Qwen3.5-9B-Base, serving jaredpalmer/kev-9b@v1.0 at temperature 2.19",
+    "release_date": "2026-10-01",
+    "run": "jaredpalmer/kev-9b@v1.0",
+    "base": "Qwen/Qwen3.5-9B-Base",
+    "lora": 16,
+    "device": "cuda",
+    "backend": "torch",
+    "dtype": "bfloat16",
+    "temperature": 2.193649959389252,
+    "max_state_tokens": 65536,
+    "truncate_states": false,
+    "cuda_graphs": {
+      "captured": 0,
+      "kept": 0,
+      "pending": 0,
+      "failed": 0
+    },
+    "prefix_cache": {
+      "size": 4,
+      "min_state_tokens": 0,
+      "max_tokens": 65536,
+      "hits": 0,
+      "misses": 0,
+      "cached_states": 0,
+      "oom_retries": 0
+    },
+    "batches": {
+      "count": 0,
+      "requests": 0,
+      "queued": 0
+    }
+  },
+  "left_out": {
+    "missing": 0,
+    "unusable": 0,
+    "n": {
+      "file_level": 50,
+      "hunk_level": 50,
+      "human": 50
+    }
+  },
+  "package_md5": "93cabf0873330f4d75d570d5bf5f31b0",
+  "finished": "2026-12-10 04:21:03"
+}

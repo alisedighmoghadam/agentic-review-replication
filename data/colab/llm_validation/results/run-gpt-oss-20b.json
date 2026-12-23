@@ -1,0 +1,172 @@
+{
+  "model": {
+    "name": "gpt-oss-20b",
+    "key": "vllm-gpt-oss-20b",
+    "repo": "openai/gpt-oss-20b",
+    "params": {
+      "reasoning_effort": "medium",
+      "max_tokens": 32768
+    },
+    "serve_args": [
+      "--reasoning-parser",
+      "openai_gptoss"
+    ],
+    "download_gb": 14,
+    "full_gpu_gib": 0,
+    "low_memory_args": [],
+    "ignore_patterns": [
+      "original/*",
+      "metal/*"
+    ],
+    "revision": null
+  },
+  "sessions": [
+    {
+      "started": "2026-12-12 00:18:41",
+      "hf_repo": "openai/gpt-oss-20b",
+      "hf_commit": "6cee5e81ee83917806bbde320786a8fb61efebee",
+      "low_memory": false,
+      "serve_args": [
+        "/content/llm_work/hf/hub/models--openai--gpt-oss-20b/snapshots/6cee5e81ee83917806bbde320786a8fb61efebee",
+        "--served-model-name",
+        "vllm-gpt-oss-20b",
+        "--host",
+        "127.0.0.1",
+        "--port",
+        "8000",
+        "--max-model-len",
+        "65536",
+        "--gpu-memory-utilization",
+        "0.90",
+        "--seed",
+        "0",
+        "--reasoning-parser",
+        "openai_gptoss"
+      ],
+      "request_params": {
+        "reasoning_effort": "medium",
+        "max_tokens": 32768
+      },
+      "runs": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "gpu": {
+        "name": "NVIDIA A100-SXM4-40GB",
+        "memory_gib": 40.0,
+        "used_gib": 0.0,
+        "driver": "580.82.07"
+      },
+      "vllm": "0.35.0",
+      "code_commit": "74dd5efe3bc92ab4988e1281fd87bef7a6b012c3",
+      "package_md5": "93cabf0873330f4d75d570d5bf5f31b0",
+      "served_models": [
+        "vllm-gpt-oss-20b"
+      ],
+      "finished": "2026-12-12 00:30:10",
+      "calls": {
+        "calls_stagesmoke": 1,
+        "completion_tokens": 666037,
+        "no_answer": 0,
+        "cut_at_max_tokens": 0,
+        "calls_stage1": 750,
+        "calls_stage2": 600
+      },
+      "status": [
+        {
+          "run": 1,
+          "source": "file_level",
+          "labelled": 50,
+          "usable": 50
+        },
+        {
+          "run": 1,
+          "source": "hunk_level",
+          "labelled": 50,
+          "usable": 50
+        },
+        {
+          "run": 1,
+          "source": "human",
+          "labelled": 50,
+          "usable": 50
+        },
+        {
+          "run": 2,
+          "source": "file_level",
+          "labelled": 50,
+          "usable": 50
+        },
+        {
+          "run": 2,
+          "source": "hunk_level",
+          "labelled": 50,
+          "usable": 50
+        },
+        {
+          "run": 2,
+          "source": "human",
+          "labelled": 50,
+          "usable": 50
+        },
+        {
+          "run": 3,
+          "source": "file_level",
+          "labelled": 50,
+          "usable": 50
+        },
+        {
+          "run": 3,
+          "source": "hunk_level",
+          "labelled": 50,
+          "usable": 50
+        },
+        {
+          "run": 3,
+          "source": "human",
+          "labelled": 50,
+          "usable": 50
+        },
+        {
+          "run": 4,
+          "source": "file_level",
+          "labelled": 50,
+          "usable": 50
+        },
+        {
+          "run": 4,
+          "source": "hunk_level",
+          "labelled": 50,
+          "usable": 50
+        },
+        {
+          "run": 4,
+          "source": "human",
+          "labelled": 50,
+          "usable": 50
+        },
+        {
+          "run": 5,
+          "source": "file_level",
+          "labelled": 50,
+          "usable": 50
+        },
+        {
+          "run": 5,
+          "source": "hunk_level",
+          "labelled": 50,
+          "usable": 50
+        },
+        {
+          "run": 5,
+          "source": "human",
+          "labelled": 50,
+          "usable": 50
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,3 @@
+model,stage,calls,re-asked (no answer),cut at max_tokens,"output tokens, median","output tokens, 90th pct","output tokens, max","prompt tokens, max","seconds per call, median"
+qwen3.6-27b,1,2393,0,0,1764.0,2460.8,5087.0,4773.0,89.8
+qwen3.6-27b,2,1836,1,1,1477.5,2378.0000000000014,32768.0,42683.0,101.13499999999999

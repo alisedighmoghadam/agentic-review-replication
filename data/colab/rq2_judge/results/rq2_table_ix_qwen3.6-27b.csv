@@ -1,0 +1,17 @@
+,comments,None,General,Invalid,Valid-Uncertain,Valid-Unaddressed,"Valid, not addressed",Valid-Partially,Valid-Fully,"Valid, addressed"
+anthropics/claude-code-action,462,7.1,0.9,8.0,5.2,30.3,35.5,6.7,49.8,56.5
+openai/codex-action,419,6.0,3.8,9.8,2.9,28.4,31.3,6.2,52.7,58.9
+google-github-actions/run-gemini-cli,232,13.4,2.2,15.5,1.7,37.1,38.8,1.3,44.4,45.7
+anc95/ChatGPT-CodeReview,73,1.4,35.6,37.0,0.0,63.0,63.0,0.0,0.0,0.0
+The-PR-Agent/pr-agent,812,1.5,0.0,1.5,2.7,17.4,20.1,2.2,76.2,78.4
+"Human, on anthropics/claude-code-action PRs",115,7.8,2.6,10.4,3.5,18.3,21.7,1.7,66.1,67.8
+"Human, on openai/codex-action PRs",166,12.0,1.8,13.9,1.2,16.3,17.5,4.8,63.9,68.7
+"Human, on google-github-actions/run-gemini-cli PRs",38,2.6,7.9,10.5,0.0,23.7,23.7,0.0,65.8,65.8
+"Human, on anc95/ChatGPT-CodeReview PRs",6,0.0,0.0,0.0,0.0,33.3,33.3,0.0,66.7,66.7
+"Human, on The-PR-Agent/pr-agent PRs",57,15.8,0.0,15.8,7.0,8.8,15.8,0.0,68.4,68.4
+"Human, all sampled PRs",382,10.2,2.4,12.6,2.6,16.8,19.4,2.6,65.4,68.1
+Sun et al.: anc95/ChatGPT-CodeReview (file level),2831,15.7,24.8,40.4,0.2,55.2,55.4,3.7,0.5,4.2
+Sun et al.: mattzcarey/code-review-gpt (file level),773,1.6,18.1,19.7,0.1,79.3,79.4,0.8,0.1,0.9
+Sun et al.: coderabbitai/ai-pr-reviewer (hunk level),713,15.4,7.4,22.9,2.2,55.7,57.9,4.2,15.0,19.2
+Sun et al.: aidar-freeed/ai-codereviewer (hunk level),169,3.6,2.4,5.9,2.4,85.2,87.6,0.6,5.9,6.5
+Sun et al.: Human,1166,15.9,3.7,19.6,4.2,16.3,20.5,4.0,56.0,60.0

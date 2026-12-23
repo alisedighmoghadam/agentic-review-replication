@@ -1,0 +1,5 @@
+model,stage,calls,re-asked (no answer),cut at max_tokens,"output tokens, median","output tokens, 90th pct","output tokens, max","prompt tokens, max","seconds per call, median"
+gpt-oss-20b,1,750,0,0,368.0,741.3000000000001,3381,2265,3.83
+gpt-oss-20b,2,600,0,0,454.0,973.3000000000001,2967,10442,5.445
+qwen3.6-27b,1,750,0,0,1603.0,2673.3,4502,2250,65.695
+qwen3.6-27b,2,587,0,0,1356.0,2282.0,4527,10610,57.41

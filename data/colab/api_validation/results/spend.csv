@@ -1,0 +1,10 @@
+model,stage,answers,failed attempts,input tokens,cached input tokens,output tokens,reasoning tokens,"output tokens per answer, median",cost USD
+claude-sonnet-5.5,1,750,0,1021485,0,135066,0,160.0,1.7
+claude-sonnet-5.5,2,564,0,1476638,0,116509,0,198.0,2.06
+claude-sonnet-5.5,all,1314,0,2498123,0,251575,0,,3.76
+deepseek-v4-pro,1,750,0,679125,544896,1725348,1667936,995.0,3.52
+deepseek-v4-pro,2,466,465,769905,284928,523603,492305,494.0,1.36
+deepseek-v4-pro,all,1216,465,1449030,829824,2248951,2160241,,4.88
+gpt-6.2-sol,1,750,0,602895,187701,68802,9227,70.0,0.92
+gpt-6.2-sol,2,579,0,934495,177335,44995,1880,68.0,1.19
+gpt-6.2-sol,all,1329,0,1537390,365036,113797,11107,,2.11

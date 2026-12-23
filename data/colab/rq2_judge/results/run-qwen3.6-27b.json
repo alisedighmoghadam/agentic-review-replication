@@ -1,0 +1,321 @@
+{
+  "model": {
+    "name": "qwen3.6-27b",
+    "key": "vllm-qwen3.6-27b",
+    "repo": "Qwen/Qwen3.6-27B",
+    "params": {
+      "temperature": 0.6,
+      "top_p": 0.95,
+      "presence_penalty": 0.0,
+      "max_tokens": 32768,
+      "extra_body": {
+        "top_k": 20,
+        "min_p": 0.0,
+        "repetition_penalty": 1.0
+      }
+    },
+    "serve_args": [
+      "--reasoning-parser",
+      "qwen3",
+      "--language-model-only"
+    ],
+    "download_gb": 58,
+    "full_gpu_gib": 70,
+    "low_memory_args": [
+      "--quantization",
+      "fp8"
+    ],
+    "ignore_patterns": [],
+    "revision": null
+  },
+  "sessions": [
+    {
+      "started": "2026-12-14 00:45:44",
+      "hf_repo": "Qwen/Qwen3.6-27B",
+      "hf_commit": "1cda14dd71a3f47115850eb790f416f165da1cb5",
+      "low_memory": false,
+      "serve_args": [
+        "/content/rq2_work/hf/hub/models--Qwen--Qwen3.6-27B/snapshots/1cda14dd71a3f47115850eb790f416f165da1cb5",
+        "--served-model-name",
+        "vllm-qwen3.6-27b",
+        "--host",
+        "127.0.0.1",
+        "--port",
+        "8000",
+        "--max-model-len",
+        "65536",
+        "--gpu-memory-utilization",
+        "0.90",
+        "--seed",
+        "0",
+        "--reasoning-parser",
+        "qwen3",
+        "--language-model-only"
+      ],
+      "request_params": {
+        "temperature": 0.6,
+        "top_p": 0.95,
+        "presence_penalty": 0.0,
+        "max_tokens": 32768,
+        "extra_body": {
+          "top_k": 20,
+          "min_p": 0.0,
+          "repetition_penalty": 1.0
+        }
+      },
+      "runs": [
+        1
+      ],
+      "comments": 2393,
+      "shards": 32,
+      "gpu": {
+        "name": "NVIDIA A100-SXM4-80GB",
+        "memory_gib": 80.0,
+        "used_gib": 0.0,
+        "driver": "580.82.07"
+      },
+      "vllm": "0.35.0",
+      "code_commit": "2e7190ddd810cc6d874e1d30d0cfac465e3f3f49",
+      "package_md5": "93cabf0873330f4d75d570d5bf5f31b0",
+      "served_models": [
+        "vllm-qwen3.6-27b"
+      ],
+      "finished": "2026-12-14 05:28:31",
+      "calls": {
+        "calls_stagesmoke": 1,
+        "completion_tokens": 7287963,
+        "no_answer": 1,
+        "cut_at_max_tokens": 1,
+        "calls_stage1": 2393,
+        "calls_stage2": 1836,
+        "rejected": 26
+      },
+      "status": [
+        {
+          "run": 1,
+          "shard": "rq2_shard_00",
+          "comments": 77,
+          "labelled": 77,
+          "usable": 77
+        },
+        {
+          "run": 1,
+          "shard": "rq2_shard_01",
+          "comments": 85,
+          "labelled": 85,
+          "usable": 84
+        },
+        {
+          "run": 1,
+          "shard": "rq2_shard_02",
+          "comments": 72,
+          "labelled": 72,
+          "usable": 72
+        },
+        {
+          "run": 1,
+          "shard": "rq2_shard_03",
+          "comments": 63,
+          "labelled": 63,
+          "usable": 63
+        },
+        {
+          "run": 1,
+          "shard": "rq2_shard_04",
+          "comments": 70,
+          "labelled": 70,
+          "usable": 70
+        },
+        {
+          "run": 1,
+          "shard": "rq2_shard_05",
+          "comments": 80,
+          "labelled": 80,
+          "usable": 80
+        },
+        {
+          "run": 1,
+          "shard": "rq2_shard_06",
+          "comments": 83,
+          "labelled": 83,
+          "usable": 82
+        },
+        {
+          "run": 1,
+          "shard": "rq2_shard_07",
+          "comments": 74,
+          "labelled": 74,
+          "usable": 74
+        },
+        {
+          "run": 1,
+          "shard": "rq2_shard_08",
+          "comments": 70,
+          "labelled": 70,
+          "usable": 68
+        },
+        {
+          "run": 1,
+          "shard": "rq2_shard_09",
+          "comments": 87,
+          "labelled": 87,
+          "usable": 86
+        },
+        {
+          "run": 1,
+          "shard": "rq2_shard_10",
+          "comments": 67,
+          "labelled": 67,
+          "usable": 67
+        },
+        {
+          "run": 1,
+          "shard": "rq2_shard_11",
+          "comments": 91,
+          "labelled": 91,
+          "usable": 91
+        },
+        {
+          "run": 1,
+          "shard": "rq2_shard_12",
+          "comments": 70,
+          "labelled": 70,
+          "usable": 70
+        },
+        {
+          "run": 1,
+          "shard": "rq2_shard_13",
+          "comments": 74,
+          "labelled": 74,
+          "usable": 74
+        },
+        {
+          "run": 1,
+          "shard": "rq2_shard_14",
+          "comments": 70,
+          "labelled": 70,
+          "usable": 70
+        },
+        {
+          "run": 1,
+          "shard": "rq2_shard_15",
+          "comments": 86,
+          "labelled": 86,
+          "usable": 86
+        },
+        {
+          "run": 1,
+          "shard": "rq2_shard_16",
+          "comments": 73,
+          "labelled": 73,
+          "usable": 73
+        },
+        {
+          "run": 1,
+          "shard": "rq2_shard_17",
+          "comments": 86,
+          "labelled": 86,
+          "usable": 84
+        },
+        {
+          "run": 1,
+          "shard": "rq2_shard_18",
+          "comments": 74,
+          "labelled": 74,
+          "usable": 74
+        },
+        {
+          "run": 1,
+          "shard": "rq2_shard_19",
+          "comments": 83,
+          "labelled": 83,
+          "usable": 83
+        },
+        {
+          "run": 1,
+          "shard": "rq2_shard_20",
+          "comments": 75,
+          "labelled": 75,
+          "usable": 75
+        },
+        {
+          "run": 1,
+          "shard": "rq2_shard_21",
+          "comments": 81,
+          "labelled": 81,
+          "usable": 81
+        },
+        {
+          "run": 1,
+          "shard": "rq2_shard_22",
+          "comments": 87,
+          "labelled": 87,
+          "usable": 87
+        },
+        {
+          "run": 1,
+          "shard": "rq2_shard_23",
+          "comments": 76,
+          "labelled": 76,
+          "usable": 75
+        },
+        {
+          "run": 1,
+          "shard": "rq2_shard_24",
+          "comments": 81,
+          "labelled": 81,
+          "usable": 80
+        },
+        {
+          "run": 1,
+          "shard": "rq2_shard_25",
+          "comments": 71,
+          "labelled": 71,
+          "usable": 71
+        },
+        {
+          "run": 1,
+          "shard": "rq2_shard_26",
+          "comments": 63,
+          "labelled": 63,
+          "usable": 60
+        },
+        {
+          "run": 1,
+          "shard": "rq2_shard_27",
+          "comments": 72,
+          "labelled": 72,
+          "usable": 72
+        },
+        {
+          "run": 1,
+          "shard": "rq2_shard_28",
+          "comments": 57,
+          "labelled": 57,
+          "usable": 57
+        },
+        {
+          "run": 1,
+          "shard": "rq2_shard_29",
+          "comments": 78,
+          "labelled": 78,
+          "usable": 77
+        },
+        {
+          "run": 1,
+          "shard": "rq2_shard_30",
+          "comments": 52,
+          "labelled": 52,
+          "usable": 52
+        },
+        {
+          "run": 1,
+          "shard": "rq2_shard_31",
+          "comments": 65,
+          "labelled": 65,
+          "usable": 65
+        }
+      ]
+    }
+  ]
+}
