@@ -108,7 +108,7 @@ the file after the comment (notebook 07c).
 ## The pipeline
 
 Each notebook starts with an introduction: its method, how long it takes, its outputs, and a list headed
-**"Differences from the paper, to report"**.
+**"Differences from the paper"**.
 
 | Notebook | RQ | Runs on | What it does |
 |---|---|---|---|
@@ -178,9 +178,8 @@ enough. The large files are read in chunks.
 
 ### On Google Colab (notebooks 05, 05b, 05c, 07b, 08b)
 
-Each Colab notebook clones this repository from GitHub, so **commit and push the files it needs first** (for
-example `data/rq2_comments.csv.gz` before 07b). It saves everything to Google Drive and picks up where it stopped
-if Colab disconnects.
+Each Colab notebook clones this repository from GitHub and reads its input files from the clone. It saves
+everything to Google Drive and picks up where it stopped if Colab disconnects.
 
 | Notebook | Runtime | Colab secrets | Saves to |
 |---|---|---|---|
