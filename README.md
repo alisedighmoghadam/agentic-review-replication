@@ -115,7 +115,7 @@ the file after the comment (notebook 07c).
 
 Each notebook starts with an introduction: its method, how long it takes, its outputs, and a list headed
 **"Differences from the paper"**. The notebooks are saved with the outputs of the runs behind the results, so they
-can be read without running them. Two have no saved outputs: 05 (Kev-9B's results are in
+can be read without running them. Two have no saved outputs: 05 (Kev's results are in
 `data/colab/kev_validation/`) and 07 (its outputs are the `data/rq2_*` files it wrote).
 
 | Notebook | RQ | Runs on | What it does |
@@ -234,7 +234,7 @@ The outputs of each notebook, in `data/`:
 | `rq2_exclusions.csv`, `rq2_fix_authors.csv.gz`, `rq2_fix_authors.json`, `rq2_*_fixauthors.csv`, `rq2_fix_author_by_label_*.csv` | 07c | yes |
 | `rq3_features.csv.gz`, `rq3_features.json` | 08 | yes |
 | `rq3_*` tables, records and SHAP plots | 08b (copied from `MyDrive/cisc834/rq3_factors/results_fixauthors/`) | yes |
-| `colab/kev_validation/` | 05: Kev-9B's labels and scores on the paper's 150 hand-labelled comments | yes |
+| `colab/kev_validation/` | 05: Kev-4B's and Kev-9B's labels and scores on the paper's 150 hand-labelled comments | yes |
 | `colab/llm_validation/results/` | 05b: the open-weight judges' scores next to the paper's judges, per-run scores, call statistics, confusion tables, run records (Hugging Face commit, vLLM version) | yes |
 | `colab/api_validation/results/` | 05c: the API judges' scores, per-run scores, spending, confusion tables, settings | yes |
 | `colab/rq2_judge/` | 07b: Table IX, addressed shares, labels by file change, call statistics, run record and settings | yes |

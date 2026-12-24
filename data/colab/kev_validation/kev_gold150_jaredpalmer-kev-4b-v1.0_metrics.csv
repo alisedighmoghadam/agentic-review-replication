@@ -1,0 +1,15 @@
+,,6-class,6-class,Stage-1 (validity),Stage-1 (validity),Stage-2 (addressing),Stage-2 (addressing),Addressed vs. rest,Addressed vs. rest
+,,OA,Macro-F1,OA,Macro-F1,OA,Macro-F1,OA,Macro-F1
+judge,source,,,,,,,,
+Kev (jaredpalmer/kev-4b@v1.0),File-level action,46.0,55.2,86.0,81.3,50.0,46.2,52.0,52.0
+Kev (jaredpalmer/kev-4b@v1.0),Hunk-level action,64.0,51.7,86.0,64.2,85.4,85.1,78.0,77.3
+Kev (jaredpalmer/kev-4b@v1.0),Human,68.0,42.0,90.0,80.4,90.0,80.4,82.0,77.2
+Kev (jaredpalmer/kev-4b@v1.0),Average of three,59.3,49.6,87.3,75.3,75.1,70.6,70.7,68.8
+gpt-4.1 -> o3-mini (paper's choice),File-level action,83.6,78.1,94.4,93.5,88.5,88.4,92.0,90.5
+gpt-4.1 -> o3-mini (paper's choice),Hunk-level action,89.2,83.4,95.2,90.8,93.2,93.1,91.6,91.2
+gpt-4.1 -> o3-mini (paper's choice),Human,85.6,62.4,94.0,88.0,93.7,83.9,90.8,87.6
+gpt-4.1 -> o3-mini (paper's choice),Average of three,86.1,74.6,94.5,90.8,91.8,88.5,91.5,89.8
+DeepSeek-V3 -> DeepSeek-R1 (open weights),File-level action,82.0,73.4,94.0,92.7,88.2,88.1,88.0,86.2
+DeepSeek-V3 -> DeepSeek-R1 (open weights),Hunk-level action,78.4,72.9,93.2,86.3,86.8,86.8,84.4,84.0
+DeepSeek-V3 -> DeepSeek-R1 (open weights),Human,88.4,73.6,94.8,87.0,96.3,90.7,93.2,90.0
+DeepSeek-V3 -> DeepSeek-R1 (open weights),Average of three,82.9,73.3,94.0,88.7,90.4,88.5,88.5,86.8
