@@ -254,9 +254,10 @@ about October 2025 onwards.
   - the RQ2 labels: 07b, on an A100;
   - the RQ3 models: 08b, on a CPU. `data/rq3_record.json` lists the package versions, settings and input checksums
     of this study's run.
-- **The other notebooks need notebook 04's local files**, which are too large for Git. Running 01 → 03 → 04 again
-  makes them (04 alone takes several hours). The results will differ somewhat: GitHub's data changes, older runs
-  expire, and repositories are deleted or made private.
+- **The other notebooks need three local files that are too large for Git:** notebook 04's `action_prs.csv` and
+  `action_workflow_runs.csv.gz`, and notebook 06's `rq2_pr_sample.csv`. Running 01 → 03 → 04 → 06 again makes them
+  (04 alone takes several hours). The results will differ somewhat: GitHub's data changes, older runs expire, and
+  repositories are deleted or made private.
 - **To redo everything**, run the notebooks in this order: 01 → 03 → 04 → 04b; 05b (05 and 05c are optional);
   06 → 07 → 07b → 07c → 08 → 08b. Before 07b, push 07's outputs to your fork; before 08b, push 07c's and 08's. After
   07b, copy its labels to `data/` for 07c's section 7 (see [Setup](#on-google-colab-notebooks-05-05b-05c-07b-08b)).
