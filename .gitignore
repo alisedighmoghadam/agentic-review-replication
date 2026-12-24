@@ -232,3 +232,6 @@ data/cache/
 data/action_prs.csv
 data/action_workflow_runs.csv.gz
 data/rq2_pr_sample.csv
+
+# The course report is submitted separately and is not part of this package
+Claude outputs/
