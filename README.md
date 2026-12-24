@@ -110,6 +110,7 @@ the file after the comment (notebook 07c).
 | `data/cache/` | GitHub API answers and Sun et al.'s package. Not in Git; the notebooks fill it as they run |
 | `scripts/kev_gold_eval.slurm` | Notebook 05's steps as a batch job on the Queen's GPU cluster |
 | `requirements.txt` | The packages for the notebooks that run locally |
+| `LICENSE`, `data/LICENSE.md` | The licenses: MIT for the code, CC BY 4.0 for the data (see [License](#license)) |
 
 ## The pipeline
 
@@ -324,6 +325,14 @@ Where possible, the code was first run on the paper's own data from its package:
   model. RQ3's cross-validation splits comments, not PRs, as the paper's did, so that PR's comments fall in both the
   training and the test folds. This can make the accuracy look higher than it would be on new PRs, and lift features
   that are the same for all of a PR's comments, such as the author's earlier commits.
+
+## License
+
+- **Code** (notebooks, Python modules, scripts): [MIT](LICENSE).
+- **Data** (`data/`): [CC BY 4.0](data/LICENSE.md). Text and code taken from GitHub repositories (review comments,
+  diff hunks, workflow files) stay under their authors' terms.
+- Sun et al.'s replication package is not included. The notebooks download it from Zenodo, and it stays under its
+  own terms.
 
 ## Reference
 
